@@ -1,5 +1,8 @@
 # Hermes API Server 0.18.2 只读能力合同
 
+> **历史冻结证据，不是现役接口合同或 NEXT。** 本文只描述 2026-07-15 的 0.18.2
+> 观察；当前 local-trust/chat/same-chat 边界从 [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md) 进入。
+
 > **当前合同（2026-07-15）：READ-ONLY / FAIL-CLOSED。** 这是 D-31 当前采用的
 > Hermes 接入面。它只授权平台服务端 GET-only BFF 读取本机 Hermes 已持久化会话并由
 > Next 页面展示；不授权
@@ -7,7 +10,7 @@
 
 本文冻结本机 Hermes 0.18.2 official API Server 的已观察能力，不承诺较新提交或其他
 安装拥有相同语义。旧 `tui_gateway/server.py` WebSocket JSON-RPC 合同只保留为历史审计，
-见 [`hermes-gateway-0.18.2.md`](hermes-gateway-0.18.2.md)。
+见 [`hermes-gateway-0.18.2.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/contracts/hermes-gateway-0.18.2.md)。
 
 ## 冻结身份
 
@@ -110,9 +113,9 @@ execution=false
 ## 无模型调用的复核命令
 
 ```bash
-git -C /Users/sunyibo/.hermes/hermes-agent rev-parse HEAD
+git -C ${HOME}/.hermes/hermes-agent rev-parse HEAD
 shasum -a 256 \
-  /Users/sunyibo/.hermes/hermes-agent/gateway/platforms/api_server.py
+  ${HOME}/.hermes/hermes-agent/gateway/platforms/api_server.py
 curl --fail --silent http://127.0.0.1:8642/health
 ```
 

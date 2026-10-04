@@ -1,0 +1,9 @@
+
+ RUN  v4.1.8 <platform-repository>/src/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  09:07:29
+   Duration  185ms (transform 47ms, setup 0ms, import 91ms, tests 19ms, environment 0ms)
+

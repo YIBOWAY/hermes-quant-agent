@@ -1,9 +1,8 @@
 """Fail-closed loopback HTTP Hermes *run* surface for Agent v0.2 (V2.10).
 
-This is the write-capable upstream seam — the reviewed counterpart to
-``hqa/hermes_read_bridge.py`` (which is read-only by design). It speaks the
-reviewed V2 ``/v1/runs`` HTTP contract implemented in Hermes (V2.2–V2.9) and
-exposes the nine durable-run semantics to the platform.
+This is the write-capable upstream seam. It speaks the reviewed V2
+``/v1/runs`` HTTP contract implemented in Hermes (V2.2–V2.9) and exposes the
+nine durable-run semantics to the platform.
 
 Per plan §4.3 the production ``OfficialHermesHttpAdapter`` and the
 ``ScriptedFakeHermesAdapter`` implement the SAME ``HermesRunPort`` interface;
@@ -12,10 +11,10 @@ restart, event gap, quota/fallback, approval stale, partial stop) for contract
 and acceptance tests. The fake is a hermetic test double — not a product path
 and never exposed to users via a feature flag.
 
-Red lines: loopback-only, stdlib-only (``urllib.request``, mirroring the read
-bridge's dependency-free discipline), and fail-closed. No live provider /
-paper / live / broker. Live submit/approval/stop are never exercised from
-unit tests; tests inject hermetic fakes or a loopback ``http.server``.
+Red lines: loopback-only, stdlib-only (``urllib.request``), and fail-closed.
+No live provider / paper / live / broker. Live submit/approval/stop are never
+exercised from unit tests; tests inject hermetic fakes or a loopback
+``http.server``.
 """
 
 from __future__ import annotations
@@ -24,6 +23,7 @@ import json
 import os
 import threading
 import time
+import urllib.request
 import uuid
 from dataclasses import dataclass, field
 from enum import Enum
@@ -868,8 +868,8 @@ class UrllibLoopbackHttpTransport:
     """Synchronous loopback-only HTTP transport (stdlib ``urllib``).
 
     Refuses non-loopback / non-http / port-less base URLs at construction
-    (fail closed), mirroring the read bridge's endpoint discipline. Auth is a
-    bearer token. Never used against a live Hermes from unit tests.
+    (fail closed). Auth is a bearer token. Never used against a live Hermes
+    from unit tests.
     """
 
     def __init__(self, *, base_url: str, api_key: Optional[str] = None, timeout_s: float = 10.0) -> None:
@@ -879,6 +879,7 @@ class UrllibLoopbackHttpTransport:
         self._base = f"http://{authority}:{parsed.port}"
         self._api_key = api_key
         self._timeout = timeout_s
+        self._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
     @staticmethod
     def _validate_base_url(base_url: str):
@@ -919,10 +920,8 @@ class UrllibLoopbackHttpTransport:
 
     def _open(self, request) -> bytes:
         import urllib.error
-        import urllib.request
-
         try:
-            with urllib.request.urlopen(request, timeout=self._timeout) as resp:  # noqa: S310 (loopback only)
+            with self._opener.open(request, timeout=self._timeout) as resp:
                 return resp.read()
         except urllib.error.HTTPError as exc:
             body = exc.read()
@@ -945,14 +944,10 @@ class UrllibLoopbackHttpTransport:
         raise HermesRunError(code, message, http_status=status)
 
     def get_json(self, path: str, *, headers: Optional[Mapping[str, str]] = None) -> Mapping[str, Any]:
-        import urllib.request
-
         req = urllib.request.Request(self._base + path, headers=self._headers(headers), method="GET")
         return json.loads(self._open(req) or b"{}")
 
     def post_json(self, path: str, body: Mapping[str, Any], *, headers: Optional[Mapping[str, str]] = None) -> Tuple[int, Mapping[str, Any]]:
-        import urllib.request
-
         data = json.dumps(body).encode()
         all_headers = self._headers({"Content-Type": "application/json"})
         if headers:
@@ -974,11 +969,9 @@ class UrllibLoopbackHttpTransport:
         """
         import socket
         import urllib.error
-        import urllib.request
-
         req = urllib.request.Request(self._base + path, headers=self._headers(headers), method="GET")
         try:
-            with urllib.request.urlopen(req, timeout=self._timeout) as resp:  # noqa: S310 (loopback only)
+            with self._opener.open(req, timeout=self._timeout) as resp:
                 chunks: List[str] = []
                 while True:
                     try:

@@ -1,10 +1,14 @@
 # Phase 1a-0 — Platform Wiring (Real-Data Spine) Implementation Plan
 
+> **历史实施计划，不是现行施工队列。** 唯一现行计划见
+> [`2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)。
+> 保留本文当时事实；不要按 checkbox 续写。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Close the two platform-side dead ends that block Scenes A/B on real data — wire `--provider` through `experiment run-config`, and give approved candidate factors a loader into the `FactorRegistry` — then stand up the ops prerequisites and a one-week futu scan-distribution collection that Phase 1a-1 thresholds will be derived from.
 
-**Architecture:** Tasks 1–3 modify **ai-quant-platform** (repo `/Users/sunyibo/programs/ai-quant-platform`, its own git + `.venv/bin/pytest`): a new `agent/promotion.py` module becomes the first consumer of `SafetyGate.allow_promotion` (exec-loads *human-approved* candidate factor sources into a registry), and `experiment run-config` gains `--provider` / `--include-approved-candidates` passthrough into the already-existing `run_experiment(provider=..., data_source=...)` seam. Task 4 adds a Hermes-side collection wrapper (`options daily-task --provider futu`). Task 5 is a human-gated ops runbook (keys, OpenD, collection cron, threshold review).
+**Architecture:** Tasks 1–3 modify **ai-quant-platform** (repo `${HOME}/programs/ai-quant-platform`, its own git + `.venv/bin/pytest`): a new `agent/promotion.py` module becomes the first consumer of `SafetyGate.allow_promotion` (exec-loads *human-approved* candidate factor sources into a registry), and `experiment run-config` gains `--provider` / `--include-approved-candidates` passthrough into the already-existing `run_experiment(provider=..., data_source=...)` seam. Task 4 adds a Hermes-side collection wrapper (`options daily-task --provider futu`). Task 5 is a human-gated ops runbook (keys, OpenD, collection cron, threshold review).
 
 **Tech Stack:** Platform: Python 3.11+/typer/pydantic/pandas, tests via `./.venv/bin/pytest`. Hermes: bash wrapper only (no new `hqa` code). Futu OpenD local gateway · Tiingo EOD REST.
 
@@ -16,7 +20,7 @@
 - **Credentials:** `QS_TIINGO_API_TOKEN` is typed by the human into the platform `.env`; never pasted into chat, never committed, never in LLM context. (`QS_OPENAI_API_KEY` was dropped by D-19 — factor-code generation happens inside Hermes sessions on the Codex subscription; the platform receives deterministic artifacts only.)
 - **Platform test convention:** run `./.venv/bin/python -m pytest -q` from the platform repo root (the `python -m pytest` form is required — some test modules use `from tests...` / `from scripts...` imports that only resolve with the repo root on `sys.path`; the bare `./.venv/bin/pytest` console-script fails to collect them). Record the baseline count before Task 1 and require baseline+new at the end (platform suite is large — never skip the full run). Note: the platform `main` baseline carries 3 pre-existing, unrelated failures (a Python 3.12 `FakeThread(name=...)` signature mismatch in `test_api_options_radar.py`, and a frontend schema-export drift in `test_frontend_backend_response_type_exports.py`) plus 2 skipped; these predate Phase 1a-0 and are out of scope — acceptance is "baseline + new, no NEW failures", not literal zero failures.
 - **Hermes repo baseline:** Phase 0b executed → `42 passed, 1 skipped` (the skip is `test_run_doctor_integration_real`, gated to manual because it needs a working `quant-system` environment). Task 4 modifies `tests/test_install.py` (wrapper list grows to 3); the adversarial-review remediation added one regression-guard test, so post-1a-0 the Hermes count is `43 passed, 1 skipped`.
-- **Absolute paths:** platform = `/Users/sunyibo/programs/ai-quant-platform`; Hermes repo = `/Users/sunyibo/programs/Hermes-quant-agent`; CLI = `<platform>/ai-quant/bin/quant-system`.
+- **Absolute paths:** platform = `${HOME}/programs/ai-quant-platform`; Hermes repo = `${HOME}/programs/Hermes-quant-agent`; CLI = `<platform>/ai-quant/bin/quant-system`.
 
 ---
 
@@ -51,7 +55,7 @@ Hermes-quant-agent/                                 (Task 4, Hermes git)
 
 - [ ] **Step 0: Record the platform baseline**
 
-Run: `cd /Users/sunyibo/programs/ai-quant-platform && ./.venv/bin/pytest -q 2>&1 | tail -1`
+Run: `cd ${HOME}/programs/ai-quant-platform && ./.venv/bin/pytest -q 2>&1 | tail -1`
 Note the exact `N passed` figure; final acceptance requires N + new tests.
 
 - [ ] **Step 1: Write the failing test**
@@ -202,7 +206,7 @@ Expected: PASS — `2 passed`.
 - [ ] **Step 5: Commit (platform repo)**
 
 ```bash
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 git add src/quant_system/cli.py tests/test_cli_experiment_provider.py
 git commit -q -m "feat(experiment): wire --provider through run-config to run_experiment"
 ```
@@ -496,7 +500,7 @@ git commit -q -m "feat(experiment): factor_registry injection + --include-approv
 **Files:**
 - Create: `scripts/hermes/hqa-options-collect.sh`
 - Modify: `tests/test_install.py`
-- **Implementation deviation (recorded by adversarial review):** `scripts/install.sh` was ALSO modified — against this plan's original "no installer change" note — to substitute a new `__HQA_PLATFORM_DIR__` placeholder (resolved from `HQA_AIQP_DIR`, matching `hqa/config.py`) in addition to `__HQA_REPO_DIR__`. This made the collect wrapper portable instead of hardcoding `/Users/sunyibo/...`, consistent with the existing `__HQA_REPO_DIR__` convention. The deviation is strictly better than the plan's hardcoded-paths prescription and was committed in `167f407`; a regression-guard test now locks in that both placeholders are substituted at deploy time.
+- **Implementation deviation (recorded by adversarial review):** `scripts/install.sh` was ALSO modified — against this plan's original "no installer change" note — to substitute a new `__HQA_PLATFORM_DIR__` placeholder (resolved from `HQA_AIQP_DIR`, matching `hqa/config.py`) in addition to `__HQA_REPO_DIR__`. This made the collect wrapper portable instead of hardcoding `${HOME}/...`, consistent with the existing `__HQA_REPO_DIR__` convention. The deviation is strictly better than the plan's hardcoded-paths prescription and was committed in `167f407`; a regression-guard test now locks in that both placeholders are substituted at deploy time.
 
 **Interfaces:**
 - Consumes: `scripts/install.sh` `hqa-*.sh` glob (auto-picks new wrappers; now also substitutes `__HQA_PLATFORM_DIR__` — see deviation note above).
@@ -517,7 +521,7 @@ and extend the escape-check loop to the same three names.
 
 - [ ] **Step 2: Run to verify it fails**
 
-Run: `cd /Users/sunyibo/programs/Hermes-quant-agent && ./.venv/bin/pytest tests/test_install.py -q`
+Run: `cd ${HOME}/programs/Hermes-quant-agent && ./.venv/bin/pytest tests/test_install.py -q`
 Expected: FAIL — glob finds only 2 wrappers.
 
 - [ ] **Step 3: Create `scripts/hermes/hqa-options-collect.sh`:**
@@ -526,8 +530,8 @@ Expected: FAIL — glob finds only 2 wrappers.
 #!/bin/bash
 # HQA options scan collection (real futu chains; requires OpenD running).
 set -euo pipefail
-cd /Users/sunyibo/programs/ai-quant-platform
-exec /Users/sunyibo/programs/ai-quant-platform/ai-quant/bin/quant-system \
+cd ${HOME}/programs/ai-quant-platform
+exec ${HOME}/programs/ai-quant-platform/ai-quant/bin/quant-system \
   options daily-task --provider futu "$@"
 ```
 
@@ -541,7 +545,7 @@ Run: `./.venv/bin/pytest -q -o addopts=""` → `43 passed` (0b baseline; test_in
 - [ ] **Step 5: Commit (Hermes repo)**
 
 ```bash
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 git add scripts/hermes/hqa-options-collect.sh tests/test_install.py
 git commit -q -m "feat: futu options-scan collection wrapper"
 ```
@@ -554,7 +558,7 @@ git commit -q -m "feat: futu options-scan collection wrapper"
 
 - [ ] **Step 1: Configure platform credentials (human types values)**
 
-In `/Users/sunyibo/programs/ai-quant-platform/.env` set: `QS_TIINGO_API_TOKEN=<human>`. Verify with `quant-system config show` (key must appear masked). (`QS_OPENAI_API_KEY` no longer needed — D-19.)
+In `${HOME}/programs/ai-quant-platform/.env` set: `QS_TIINGO_API_TOKEN=<human>`. Verify with `quant-system config show` (key must appear masked). (`QS_OPENAI_API_KEY` no longer needed — D-19.)
 
 - [ ] **Step 2: OpenD availability during US market hours**
 
@@ -565,11 +569,11 @@ In `/Users/sunyibo/programs/ai-quant-platform/.env` set: `QS_TIINGO_API_TOKEN=<h
 - [ ] **Step 3: Deploy + schedule the collection cron (user confirms)**
 
 ```bash
-bash /Users/sunyibo/programs/Hermes-quant-agent/scripts/install.sh
+bash ${HOME}/programs/Hermes-quant-agent/scripts/install.sh
 # Once per trading day, mid-session (Beijing 23:00, Mon–Fri):
 hermes cron create '0 23 * * 1-5' --name hqa-options-collect \
   --script hqa-options-collect.sh --no-agent --deliver local \
-  --workdir /Users/sunyibo/programs/Hermes-quant-agent
+  --workdir ${HOME}/programs/Hermes-quant-agent
 hermes cron list
 ```
 
@@ -589,7 +593,7 @@ Rollback: `hermes cron delete hqa-options-collect`.
 - [ ] **Step 4: After ≥4 trading days — distribution review (threshold decision, D-15)**
 
 ```bash
-cd /Users/sunyibo/programs/ai-quant-platform && python3 - <<'EOF'
+cd ${HOME}/programs/ai-quant-platform && python3 - <<'EOF'
 import json, glob, statistics
 rows = [json.loads(l) for f in sorted(glob.glob("data/options_scans/*.jsonl"))
         for l in open(f, encoding="utf-8") if l.strip()]
@@ -605,7 +609,7 @@ EOF
 Choose `--min-score` / `--min-iv-rank` (recommended starting point: p90 of each — alerts ≈ top-decile setups only), then **record the decision in the 0b review log**:
 
 ```bash
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 python3 -m hqa.review_cli draft --kind manual --event "Scene-A thresholds chosen" \
   --data min_score=<X> --data min_iv_rank=<Y> --data basis_days=<N>
 python3 -m hqa.review_cli confirm <id> --judgment "top-decile alerts only" \

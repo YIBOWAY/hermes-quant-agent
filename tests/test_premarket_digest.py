@@ -55,6 +55,32 @@ def test_meta_as_summary_missing_returns_empty(tmp_path):
     assert pd.meta_as_summary(tmp_path, "2026-07-03") == ""
 
 
+def test_latest_scan_date_selects_the_latest_completed_meta(tmp_path):
+    assert pd.latest_scan_date(tmp_path, "2026-08-29") == "2026-08-29"
+    for name in (
+        "2026-08-27_meta.json",
+        "2026-08-28_meta.json",
+        "not-a-date_meta.json",
+    ):
+        (tmp_path / name).write_text("{}", encoding="utf-8")
+
+    assert pd.latest_scan_date(tmp_path, "2026-08-29") == "2026-08-28"
+
+
+def test_latest_scan_date_prefers_today_over_yesterday(tmp_path):
+    (tmp_path / "2026-08-28_meta.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "2026-08-29_meta.json").write_text("{}", encoding="utf-8")
+
+    assert pd.latest_scan_date(tmp_path, "2026-08-29") == "2026-08-29"
+
+
+def test_latest_scan_date_ignores_metas_older_than_yesterday(tmp_path):
+    (tmp_path / "2026-08-20_meta.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "2026-08-21_meta.json").write_text("{}", encoding="utf-8")
+
+    assert pd.latest_scan_date(tmp_path, "2026-08-29") == "2026-08-29"
+
+
 def test_build_digest_nominal_mentions_counts_and_safety():
     from hqa.doctor_watchdog import parse_safety
 
@@ -84,6 +110,21 @@ def test_run_writes_log_and_returns_digest(tmp_path):
     record = json.loads(log_path.read_text().splitlines()[0])
     assert record["job"] == "premarket-digest"
     assert record["options"]["candidates"] == "1000"
+
+
+def test_nonzero_commands_cannot_render_nominal_or_normal_scan_summary(tmp_path):
+    text = pd.run(
+        run_doctor=lambda: (9, DOCTOR_SAMPLE),
+        run_scan=lambda: (7, SCAN_SAMPLE),
+        now_iso=lambda: "2026-07-01T00:00:00Z",
+        log_path=tmp_path / "digest.jsonl",
+        provider="futu",
+    )
+
+    assert "DEGRADED — doctor exited 9" in text
+    assert "DEGRADED: scan exited 7" in text
+    assert "Safety baseline: NOMINAL" not in text
+    assert "candidates=1000" not in text
 
 
 def test_main_survives_exception_and_returns_zero(tmp_path, monkeypatch):

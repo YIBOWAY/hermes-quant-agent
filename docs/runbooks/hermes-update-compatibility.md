@@ -27,7 +27,7 @@ database roles, starts a worker, or authorizes public write.
 ## Frozen desired cron entry
 
 The versioned desired state is
-[`config/hermes-cron.v1.json`](../../config/hermes-cron.v1.json):
+[`config/hermes-cron.v1.json`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/config/hermes-cron.v1.json):
 
 ```json
 {
@@ -43,7 +43,7 @@ The versioned desired state is
 Install the physical wrapper with the normal HQA installer:
 
 ```bash
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 HQA_HERMES_SOURCE_DIR=/absolute/path/to/the/installed/hermes-worktree \
   HQA_HERMES_COMPAT_HERMES_API_KEY_FILE=/absolute/path/to/hermes-api.key \
   bash scripts/install.sh
@@ -230,7 +230,7 @@ the next cron tick until a compatible check succeeds.
    python3 -m hqa.hermes_compatibility_cli check \
      --no-agent \
      --profile local_agent_v0_2 \
-     --platform-root /Users/sunyibo/programs/ai-quant-platform
+     --platform-root ${HOME}/programs/ai-quant-platform
    ```
 
 6. Require a new `compatible` local-Agent report before treating the observed

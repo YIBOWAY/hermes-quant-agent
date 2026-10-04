@@ -76,7 +76,7 @@ tests/factors/test_agent_candidate_wave2_sceneb_mom20_v3.py
 ## 后续权威入口
 
 - official API 只读合同：
-  [`../contracts/hermes-api-server-0.18.2.md`](../contracts/hermes-api-server-0.18.2.md)
+  [`../contracts/hermes-api-server-0.18.2.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/contracts/hermes-api-server-0.18.2.md)
 - 下一计划：
-  [`../superpowers/plans/2026-07-15-d31-wave3-official-api-bff.md`](../superpowers/plans/2026-07-15-d31-wave3-official-api-bff.md)
-- 当前状态导航：[`../README.md`](../README.md)
+  [`../superpowers/plans/2026-07-15-d31-wave3-official-api-bff.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/superpowers/plans/2026-07-15-d31-wave3-official-api-bff.md)
+- 当前状态导航：[`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md)

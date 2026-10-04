@@ -9,6 +9,22 @@ umask 077
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PLATFORM_DIR="${HQA_AIQP_DIR:-/Users/sunyibo/programs/ai-quant-platform}"
 HERMES_ROOT="${HERMES_HOME:-$HOME/.hermes}"
+/usr/bin/python3 - "$REPO_DIR" "$PLATFORM_DIR" <<'PY'
+import os
+import re
+import sys
+
+
+for label, path in zip(("REPO_DIR", "HQA_AIQP_DIR"), sys.argv[1:]):
+    if (
+        not os.path.isabs(path)
+        or path != os.path.abspath(path)
+        or any(part in {"", ".", ".."} for part in path.split(os.path.sep)[1:])
+        or re.fullmatch(r"/[A-Za-z0-9._/@%+=:,-]+", path) is None
+    ):
+        print(f"{label} must be a canonical safe absolute path", file=sys.stderr)
+        raise SystemExit(2)
+PY
 case "$HERMES_ROOT" in
   /*) ;;
   *)
@@ -680,6 +696,12 @@ def fail(message):
 root = os.path.abspath(sys.argv[1])
 staging_name = sys.argv[2]
 skip_native = sys.argv[3] == "1"
+retired_scripts = (
+    "hqa-factor-automation.sh",
+    "hqa-factor-repro.sh",
+    "hqa-paper-gate-show.py",
+    "hqa-paper-source-stage.py",
+)
 flags = os.O_RDONLY | os.O_DIRECTORY
 flags |= getattr(os, "O_CLOEXEC", 0)
 flags |= getattr(os, "O_NOFOLLOW", 0)
@@ -802,6 +824,25 @@ try:
             if parent_fd != root_fd:
                 os.close(parent_fd)
 
+    try:
+        scripts_fd = os.open("scripts", flags, dir_fd=root_fd)
+    except FileNotFoundError:
+        scripts_fd = None
+    if scripts_fd is not None:
+        opened.append(scripts_fd)
+        for name in retired_scripts:
+            try:
+                meta = os.stat(name, dir_fd=scripts_fd, follow_symlinks=False)
+            except FileNotFoundError:
+                continue
+            if (
+                not stat.S_ISREG(meta.st_mode)
+                or meta.st_uid != os.geteuid()
+                or meta.st_nlink != 1
+                or stat.S_IMODE(meta.st_mode) & 0o022
+            ):
+                fail("retired install file is not owner-controlled and physical")
+
     # Create missing final directories only after the complete preflight passes.
     for relative in sorted(required_dirs, key=lambda item: (item.count("/"), item)):
         parent_fd = root_fd
@@ -819,6 +860,10 @@ try:
         finally:
             if parent_fd != root_fd:
                 os.close(parent_fd)
+
+    if scripts_fd is None:
+        scripts_fd = os.open("scripts", flags, dir_fd=root_fd)
+        opened.append(scripts_fd)
 
     for directory, name, mode in staged:
         source_parent = stage_fd
@@ -855,6 +900,13 @@ try:
         finally:
             for descriptor in reversed(source_opened + destination_opened):
                 os.close(descriptor)
+
+    for name in retired_scripts:
+        try:
+            os.unlink(name, dir_fd=scripts_fd)
+        except FileNotFoundError:
+            continue
+    os.fsync(scripts_fd)
 finally:
     for descriptor in reversed(opened):
         try:

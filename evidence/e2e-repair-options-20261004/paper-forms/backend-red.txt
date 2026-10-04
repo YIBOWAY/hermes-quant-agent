@@ -1,0 +1,1146 @@
+FFFFFFFFFFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+__ test_config_catalog_retains_historical_source_mismatch_without_enabling_it __
+
+tmp_path = PosixPath('<temporary-path>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13a316310>
+
+    def test_config_catalog_retains_historical_source_mismatch_without_enabling_it(
+        tmp_path, monkeypatch,
+    ):
+        from quant_system.research import strategy_definition
+    
+        storage = PaperStrategySleeveStorage(tmp_path)
+        historical = config_for(definition())
+        current = make_config()
+        storage.save_strategy_config(historical)
+        storage.save_strategy_config(current)
+        original = strategy_definition.current_source_fingerprints
+        monkeypatch.setattr(
+            strategy_definition, "current_source_fingerprints",
+            lambda value: {**original(value), "synthetic_source_change": "different"},
+        )
+        before = snapshot(tmp_path)
+        response = TestClient(create_app(output_dir=tmp_path)).get("/api/paper/strategy-configs")
+    
+        assert response.status_code == 200
+        rows = {row["strategy_config_id"]: row for row in response.json()["configs"]}
+>       assert rows[current.strategy_config_id]["source_status"] == "compatible"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'strategy-config-fe892d8be8bc'
+
+tests/test_api_paper_config_catalog.py:39: KeyError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:21.749830+00:00"}
+_ test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[missing_config] _
+
+tmp_path = PosixPath('<temporary-path>
+failure = 'missing_config'
+
+    @pytest.mark.parametrize("failure", [
+        "missing_config", "corrupt_config", "missing_metadata", "corrupt_metadata",
+        "metadata_identity", "config_identity", "invalid_version", "tampered_digest",
+    ])
+    def test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings(tmp_path, failure):
+        storage = PaperStrategySleeveStorage(tmp_path)
+        broken = config_for(definition())
+        current = make_config()
+        storage.save_strategy_config(broken)
+        storage.save_strategy_config(current)
+        path = storage.strategy_config_path(broken.strategy_config_id, broken.version)
+        metadata = storage.strategy_config_metadata_path(broken.strategy_config_id)
+        if failure == "missing_config":
+            path.unlink()
+        elif failure == "corrupt_config":
+            path.write_text("{broken")
+        elif failure == "missing_metadata":
+            metadata.unlink()
+        elif failure == "corrupt_metadata":
+            metadata.write_text("[]")
+        elif failure == "metadata_identity":
+            data = json.loads(metadata.read_text())
+            data["strategy_config_id"] = current.strategy_config_id
+            metadata.write_text(json.dumps(data))
+        elif failure == "invalid_version":
+            data = json.loads(metadata.read_text())
+            data["latest_version"] = "../config"
+            metadata.write_text(json.dumps(data))
+        else:
+            data = json.loads(path.read_text())
+            if failure == "config_identity":
+                data["strategy_config_id"] = current.strategy_config_id
+            else:
+                data["strategy_definition"]["content_digest"] = "0" * 64
+            path.write_text(json.dumps(data))
+        before = snapshot(tmp_path)
+    
+        response = TestClient(create_app(output_dir=tmp_path)).get("/api/paper/strategy-configs")
+    
+        assert response.status_code == 200
+>       assert [row["strategy_config_id"] for row in response.json()["configs"]] == [
+            current.strategy_config_id,
+        ]
+E       AssertionError: assert [] == ['strategy-co...24c0364c4076']
+E         
+E         Right contains one more item: 'strategy-config-24c0364c4076'
+E         Use -v to get more diff
+
+tests/test_api_paper_config_catalog.py:91: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:21.913712+00:00"}
+_ test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[corrupt_config] _
+
+tmp_path = PosixPath('<temporary-path>
+failure = 'corrupt_config'
+
+    @pytest.mark.parametrize("failure", [
+        "missing_config", "corrupt_config", "missing_metadata", "corrupt_metadata",
+        "metadata_identity", "config_identity", "invalid_version", "tampered_digest",
+    ])
+    def test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings(tmp_path, failure):
+        storage = PaperStrategySleeveStorage(tmp_path)
+        broken = config_for(definition())
+        current = make_config()
+        storage.save_strategy_config(broken)
+        storage.save_strategy_config(current)
+        path = storage.strategy_config_path(broken.strategy_config_id, broken.version)
+        metadata = storage.strategy_config_metadata_path(broken.strategy_config_id)
+        if failure == "missing_config":
+            path.unlink()
+        elif failure == "corrupt_config":
+            path.write_text("{broken")
+        elif failure == "missing_metadata":
+            metadata.unlink()
+        elif failure == "corrupt_metadata":
+            metadata.write_text("[]")
+        elif failure == "metadata_identity":
+            data = json.loads(metadata.read_text())
+            data["strategy_config_id"] = current.strategy_config_id
+            metadata.write_text(json.dumps(data))
+        elif failure == "invalid_version":
+            data = json.loads(metadata.read_text())
+            data["latest_version"] = "../config"
+            metadata.write_text(json.dumps(data))
+        else:
+            data = json.loads(path.read_text())
+            if failure == "config_identity":
+                data["strategy_config_id"] = current.strategy_config_id
+            else:
+                data["strategy_definition"]["content_digest"] = "0" * 64
+            path.write_text(json.dumps(data))
+        before = snapshot(tmp_path)
+    
+        response = TestClient(create_app(output_dir=tmp_path)).get("/api/paper/strategy-configs")
+    
+        assert response.status_code == 200
+>       assert [row["strategy_config_id"] for row in response.json()["configs"]] == [
+            current.strategy_config_id,
+        ]
+E       AssertionError: assert [] == ['strategy-co...6ca34804db05']
+E         
+E         Right contains one more item: 'strategy-config-6ca34804db05'
+E         Use -v to get more diff
+
+tests/test_api_paper_config_catalog.py:91: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:22.081783+00:00"}
+_ test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[missing_metadata] _
+
+tmp_path = PosixPath('<temporary-path>
+failure = 'missing_metadata'
+
+    @pytest.mark.parametrize("failure", [
+        "missing_config", "corrupt_config", "missing_metadata", "corrupt_metadata",
+        "metadata_identity", "config_identity", "invalid_version", "tampered_digest",
+    ])
+    def test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings(tmp_path, failure):
+        storage = PaperStrategySleeveStorage(tmp_path)
+        broken = config_for(definition())
+        current = make_config()
+        storage.save_strategy_config(broken)
+        storage.save_strategy_config(current)
+        path = storage.strategy_config_path(broken.strategy_config_id, broken.version)
+        metadata = storage.strategy_config_metadata_path(broken.strategy_config_id)
+        if failure == "missing_config":
+            path.unlink()
+        elif failure == "corrupt_config":
+            path.write_text("{broken")
+        elif failure == "missing_metadata":
+            metadata.unlink()
+        elif failure == "corrupt_metadata":
+            metadata.write_text("[]")
+        elif failure == "metadata_identity":
+            data = json.loads(metadata.read_text())
+            data["strategy_config_id"] = current.strategy_config_id
+            metadata.write_text(json.dumps(data))
+        elif failure == "invalid_version":
+            data = json.loads(metadata.read_text())
+            data["latest_version"] = "../config"
+            metadata.write_text(json.dumps(data))
+        else:
+            data = json.loads(path.read_text())
+            if failure == "config_identity":
+                data["strategy_config_id"] = current.strategy_config_id
+            else:
+                data["strategy_definition"]["content_digest"] = "0" * 64
+            path.write_text(json.dumps(data))
+        before = snapshot(tmp_path)
+    
+        response = TestClient(create_app(output_dir=tmp_path)).get("/api/paper/strategy-configs")
+    
+        assert response.status_code == 200
+>       assert [row["strategy_config_id"] for row in response.json()["configs"]] == [
+            current.strategy_config_id,
+        ]
+E       AssertionError: assert [] == ['strategy-co...fbb4cd5290fe']
+E         
+E         Right contains one more item: 'strategy-config-fbb4cd5290fe'
+E         Use -v to get more diff
+
+tests/test_api_paper_config_catalog.py:91: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:22.211755+00:00"}
+_ test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[corrupt_metadata] _
+
+tmp_path = PosixPath('<temporary-path>
+failure = 'corrupt_metadata'
+
+    @pytest.mark.parametrize("failure", [
+        "missing_config", "corrupt_config", "missing_metadata", "corrupt_metadata",
+        "metadata_identity", "config_identity", "invalid_version", "tampered_digest",
+    ])
+    def test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings(tmp_path, failure):
+        storage = PaperStrategySleeveStorage(tmp_path)
+        broken = config_for(definition())
+        current = make_config()
+        storage.save_strategy_config(broken)
+        storage.save_strategy_config(current)
+        path = storage.strategy_config_path(broken.strategy_config_id, broken.version)
+        metadata = storage.strategy_config_metadata_path(broken.strategy_config_id)
+        if failure == "missing_config":
+            path.unlink()
+        elif failure == "corrupt_config":
+            path.write_text("{broken")
+        elif failure == "missing_metadata":
+            metadata.unlink()
+        elif failure == "corrupt_metadata":
+            metadata.write_text("[]")
+        elif failure == "metadata_identity":
+            data = json.loads(metadata.read_text())
+            data["strategy_config_id"] = current.strategy_config_id
+            metadata.write_text(json.dumps(data))
+        elif failure == "invalid_version":
+            data = json.loads(metadata.read_text())
+            data["latest_version"] = "../config"
+            metadata.write_text(json.dumps(data))
+        else:
+            data = json.loads(path.read_text())
+            if failure == "config_identity":
+                data["strategy_config_id"] = current.strategy_config_id
+            else:
+                data["strategy_definition"]["content_digest"] = "0" * 64
+            path.write_text(json.dumps(data))
+        before = snapshot(tmp_path)
+    
+        response = TestClient(create_app(output_dir=tmp_path)).get("/api/paper/strategy-configs")
+    
+        assert response.status_code == 200
+>       assert [row["strategy_config_id"] for row in response.json()["configs"]] == [
+            current.strategy_config_id,
+        ]
+E       AssertionError: assert [] == ['strategy-co...cc955b074615']
+E         
+E         Right contains one more item: 'strategy-config-cc955b074615'
+E         Use -v to get more diff
+
+tests/test_api_paper_config_catalog.py:91: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:22.345088+00:00"}
+_ test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[metadata_identity] _
+
+tmp_path = PosixPath('<temporary-path>
+failure = 'metadata_identity'
+
+    @pytest.mark.parametrize("failure", [
+        "missing_config", "corrupt_config", "missing_metadata", "corrupt_metadata",
+        "metadata_identity", "config_identity", "invalid_version", "tampered_digest",
+    ])
+    def test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings(tmp_path, failure):
+        storage = PaperStrategySleeveStorage(tmp_path)
+        broken = config_for(definition())
+        current = make_config()
+        storage.save_strategy_config(broken)
+        storage.save_strategy_config(current)
+        path = storage.strategy_config_path(broken.strategy_config_id, broken.version)
+        metadata = storage.strategy_config_metadata_path(broken.strategy_config_id)
+        if failure == "missing_config":
+            path.unlink()
+        elif failure == "corrupt_config":
+            path.write_text("{broken")
+        elif failure == "missing_metadata":
+            metadata.unlink()
+        elif failure == "corrupt_metadata":
+            metadata.write_text("[]")
+        elif failure == "metadata_identity":
+            data = json.loads(metadata.read_text())
+            data["strategy_config_id"] = current.strategy_config_id
+            metadata.write_text(json.dumps(data))
+        elif failure == "invalid_version":
+            data = json.loads(metadata.read_text())
+            data["latest_version"] = "../config"
+            metadata.write_text(json.dumps(data))
+        else:
+            data = json.loads(path.read_text())
+            if failure == "config_identity":
+                data["strategy_config_id"] = current.strategy_config_id
+            else:
+                data["strategy_definition"]["content_digest"] = "0" * 64
+            path.write_text(json.dumps(data))
+        before = snapshot(tmp_path)
+    
+        response = TestClient(create_app(output_dir=tmp_path)).get("/api/paper/strategy-configs")
+    
+        assert response.status_code == 200
+>       assert [row["strategy_config_id"] for row in response.json()["configs"]] == [
+            current.strategy_config_id,
+        ]
+E       AssertionError: assert [] == ['strategy-co...efca5bbfb413']
+E         
+E         Right contains one more item: 'strategy-config-efca5bbfb413'
+E         Use -v to get more diff
+
+tests/test_api_paper_config_catalog.py:91: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:22.474364+00:00"}
+_ test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[config_identity] _
+
+tmp_path = PosixPath('<temporary-path>
+failure = 'config_identity'
+
+    @pytest.mark.parametrize("failure", [
+        "missing_config", "corrupt_config", "missing_metadata", "corrupt_metadata",
+        "metadata_identity", "config_identity", "invalid_version", "tampered_digest",
+    ])
+    def test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings(tmp_path, failure):
+        storage = PaperStrategySleeveStorage(tmp_path)
+        broken = config_for(definition())
+        current = make_config()
+        storage.save_strategy_config(broken)
+        storage.save_strategy_config(current)
+        path = storage.strategy_config_path(broken.strategy_config_id, broken.version)
+        metadata = storage.strategy_config_metadata_path(broken.strategy_config_id)
+        if failure == "missing_config":
+            path.unlink()
+        elif failure == "corrupt_config":
+            path.write_text("{broken")
+        elif failure == "missing_metadata":
+            metadata.unlink()
+        elif failure == "corrupt_metadata":
+            metadata.write_text("[]")
+        elif failure == "metadata_identity":
+            data = json.loads(metadata.read_text())
+            data["strategy_config_id"] = current.strategy_config_id
+            metadata.write_text(json.dumps(data))
+        elif failure == "invalid_version":
+            data = json.loads(metadata.read_text())
+            data["latest_version"] = "../config"
+            metadata.write_text(json.dumps(data))
+        else:
+            data = json.loads(path.read_text())
+            if failure == "config_identity":
+                data["strategy_config_id"] = current.strategy_config_id
+            else:
+                data["strategy_definition"]["content_digest"] = "0" * 64
+            path.write_text(json.dumps(data))
+        before = snapshot(tmp_path)
+    
+        response = TestClient(create_app(output_dir=tmp_path)).get("/api/paper/strategy-configs")
+    
+        assert response.status_code == 200
+>       assert [row["strategy_config_id"] for row in response.json()["configs"]] == [
+            current.strategy_config_id,
+        ]
+E       AssertionError: assert [] == ['strategy-co...ab7e23deb974']
+E         
+E         Right contains one more item: 'strategy-config-ab7e23deb974'
+E         Use -v to get more diff
+
+tests/test_api_paper_config_catalog.py:91: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:22.606599+00:00"}
+_ test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[invalid_version] _
+
+tmp_path = PosixPath('<temporary-path>
+failure = 'invalid_version'
+
+    @pytest.mark.parametrize("failure", [
+        "missing_config", "corrupt_config", "missing_metadata", "corrupt_metadata",
+        "metadata_identity", "config_identity", "invalid_version", "tampered_digest",
+    ])
+    def test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings(tmp_path, failure):
+        storage = PaperStrategySleeveStorage(tmp_path)
+        broken = config_for(definition())
+        current = make_config()
+        storage.save_strategy_config(broken)
+        storage.save_strategy_config(current)
+        path = storage.strategy_config_path(broken.strategy_config_id, broken.version)
+        metadata = storage.strategy_config_metadata_path(broken.strategy_config_id)
+        if failure == "missing_config":
+            path.unlink()
+        elif failure == "corrupt_config":
+            path.write_text("{broken")
+        elif failure == "missing_metadata":
+            metadata.unlink()
+        elif failure == "corrupt_metadata":
+            metadata.write_text("[]")
+        elif failure == "metadata_identity":
+            data = json.loads(metadata.read_text())
+            data["strategy_config_id"] = current.strategy_config_id
+            metadata.write_text(json.dumps(data))
+        elif failure == "invalid_version":
+            data = json.loads(metadata.read_text())
+            data["latest_version"] = "../config"
+            metadata.write_text(json.dumps(data))
+        else:
+            data = json.loads(path.read_text())
+            if failure == "config_identity":
+                data["strategy_config_id"] = current.strategy_config_id
+            else:
+                data["strategy_definition"]["content_digest"] = "0" * 64
+            path.write_text(json.dumps(data))
+        before = snapshot(tmp_path)
+    
+        response = TestClient(create_app(output_dir=tmp_path)).get("/api/paper/strategy-configs")
+    
+        assert response.status_code == 200
+>       assert [row["strategy_config_id"] for row in response.json()["configs"]] == [
+            current.strategy_config_id,
+        ]
+E       AssertionError: assert [] == ['strategy-co...86fba928661a']
+E         
+E         Right contains one more item: 'strategy-config-86fba928661a'
+E         Use -v to get more diff
+
+tests/test_api_paper_config_catalog.py:91: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:22.738765+00:00"}
+_ test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[tampered_digest] _
+
+tmp_path = PosixPath('<temporary-path>
+failure = 'tampered_digest'
+
+    @pytest.mark.parametrize("failure", [
+        "missing_config", "corrupt_config", "missing_metadata", "corrupt_metadata",
+        "metadata_identity", "config_identity", "invalid_version", "tampered_digest",
+    ])
+    def test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings(tmp_path, failure):
+        storage = PaperStrategySleeveStorage(tmp_path)
+        broken = config_for(definition())
+        current = make_config()
+        storage.save_strategy_config(broken)
+        storage.save_strategy_config(current)
+        path = storage.strategy_config_path(broken.strategy_config_id, broken.version)
+        metadata = storage.strategy_config_metadata_path(broken.strategy_config_id)
+        if failure == "missing_config":
+            path.unlink()
+        elif failure == "corrupt_config":
+            path.write_text("{broken")
+        elif failure == "missing_metadata":
+            metadata.unlink()
+        elif failure == "corrupt_metadata":
+            metadata.write_text("[]")
+        elif failure == "metadata_identity":
+            data = json.loads(metadata.read_text())
+            data["strategy_config_id"] = current.strategy_config_id
+            metadata.write_text(json.dumps(data))
+        elif failure == "invalid_version":
+            data = json.loads(metadata.read_text())
+            data["latest_version"] = "../config"
+            metadata.write_text(json.dumps(data))
+        else:
+            data = json.loads(path.read_text())
+            if failure == "config_identity":
+                data["strategy_config_id"] = current.strategy_config_id
+            else:
+                data["strategy_definition"]["content_digest"] = "0" * 64
+            path.write_text(json.dumps(data))
+        before = snapshot(tmp_path)
+    
+        response = TestClient(create_app(output_dir=tmp_path)).get("/api/paper/strategy-configs")
+    
+        assert response.status_code == 200
+>       assert [row["strategy_config_id"] for row in response.json()["configs"]] == [
+            current.strategy_config_id,
+        ]
+E       AssertionError: assert [] == ['strategy-co...b106536a2da6']
+E         
+E         Right contains one more item: 'strategy-config-b106536a2da6'
+E         Use -v to get more diff
+
+tests/test_api_paper_config_catalog.py:91: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:22.930188+00:00"}
+_ test_backtest_rejects_invalid_dates_before_provider_or_job_submission[2024-02-01-2024-01-01-start must be on or before end-False] _
+
+tmp_path = PosixPath('<temporary-path>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13a797250>
+jobs_enabled = False, start = '2024-02-01', end = '2024-01-01'
+reason = 'start must be on or before end'
+
+    @pytest.mark.parametrize("jobs_enabled", [False, True])
+    @pytest.mark.parametrize("start,end,reason", [
+        ("2024-02-01", "2024-01-01", "start must be on or before end"),
+        ("2024-02-30", "2024-03-01", "date must be YYYY-MM-DD"),
+        ("20240101", "2024-03-01", "date must be YYYY-MM-DD"),
+    ])
+    def test_backtest_rejects_invalid_dates_before_provider_or_job_submission(
+        tmp_path, monkeypatch, jobs_enabled, start, end, reason,
+    ) -> None:
+        settings = Settings(
+            data=_isolated_data_settings(tmp_path),
+            backtest_jobs=BacktestJobSettings(enabled=jobs_enabled),
+        )
+        calls = []
+        monkeypatch.setattr(
+            "quant_system.api.routes.backtest.execute_backtest_run",
+            lambda **kwargs: calls.append(kwargs),
+        )
+        monkeypatch.setattr(
+            "quant_system.api.jobs.backtest_jobs.BacktestJobRunner.submit",
+            lambda self, request: calls.append(request),
+        )
+>       response = TestClient(create_app(settings=settings, output_dir=tmp_path)).post(
+            "/api/backtests/run", json={"start": start, "end": end, "provider": "sample"},
+        )
+
+tests/test_api_backtest.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/starlette/testclient.py:555: in post
+    return super().post(
+.venv/lib/python3.11/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+.venv/lib/python3.11/site-packages/starlette/testclient.py:454: in request
+    return super().request(
+.venv/lib/python3.11/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+.venv/lib/python3.11/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv/lib/python3.11/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/starlette/testclient.py:356: in handle_request
+    raise exc
+.venv/lib/python3.11/site-packages/starlette/testclient.py:353: in handle_request
+    portal.call(self.app, scope, receive, send)
+.venv/lib/python3.11/site-packages/anyio/from_thread.py:338: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+.venv/lib/python3.11/site-packages/anyio/from_thread.py:263: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/fastapi/applications.py:1163: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.11/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.11/site-packages/starlette/middleware/base.py:193: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/quant_system/api/safety/middleware.py:33: in attach_safety_footer
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/starlette/middleware/base.py:168: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv/lib/python3.11/site-packages/starlette/middleware/base.py:144: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv/lib/python3.11/site-packages/starlette/middleware/cors.py:88: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:2531: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:1700: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:2586: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:1720: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:1239: in handle
+    await app(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:150: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:136: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/fastapi/routing.py:690: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.11/site-packages/fastapi/routing.py:346: in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/anyio/to_thread.py:63: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py:2592: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py:1029: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+src/quant_system/api/routes/backtest.py:69: in run_backtest
+    return persist_run(run_dir, "backtest", metadata, settings=settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('<temporary-path>
+kind = 'backtest', payload = None
+settings = Settings(app_name='AI Quant Research Platform', environment='local', log_level='INFO', api_cors_origins=['http://127.0...s(python_executable=None, hqa_root=PosixPath('/__quant_system_unconfigured__/hqa-runtime-root'), timeout_seconds=15.0))
+status = <RunStatus.COMPLETED: 'completed'>, index = True
+
+    def persist_run(
+        run_dir: Path,
+        kind: str,
+        payload: dict[str, Any],
+        *,
+        settings: Settings,
+        status: RunStatus = RunStatus.COMPLETED,
+        index: bool = True,
+    ) -> dict[str, Any]:
+        """Write a run's ``metadata.json`` atomically under a unified schema.
+    
+        Every run producer (backtest / paper / factor / experiment / replication)
+        routes its metadata through here so the on-disk ``metadata.json`` always
+        carries the shared core fields — ``run_id``, ``kind``, ``status`` and
+        ``created_at`` — alongside its kind-specific fields. The filesystem stays
+        the source of truth; the optional PostgreSQL index is updated as a best-effort
+        mirror when ``index`` is true and the kind is indexable.
+    
+        ``payload`` is not mutated; the merged metadata dict (with core fields
+        filled in) is returned so the caller can echo it back in the HTTP response.
+        The run_id defaults to the run directory name when absent, and created_at is
+        derived from the run_id timestamp, then falls back to now.
+        """
+        run_dir = Path(run_dir)
+>       metadata = dict(payload)
+                   ^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not iterable
+
+src/quant_system/storage/runs_repository.py:77: TypeError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:23.056238+00:00"}
+_ test_backtest_rejects_invalid_dates_before_provider_or_job_submission[2024-02-01-2024-01-01-start must be on or before end-True] _
+
+tmp_path = PosixPath('<temporary-path>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13ab77350>
+jobs_enabled = True, start = '2024-02-01', end = '2024-01-01'
+reason = 'start must be on or before end'
+
+    @pytest.mark.parametrize("jobs_enabled", [False, True])
+    @pytest.mark.parametrize("start,end,reason", [
+        ("2024-02-01", "2024-01-01", "start must be on or before end"),
+        ("2024-02-30", "2024-03-01", "date must be YYYY-MM-DD"),
+        ("20240101", "2024-03-01", "date must be YYYY-MM-DD"),
+    ])
+    def test_backtest_rejects_invalid_dates_before_provider_or_job_submission(
+        tmp_path, monkeypatch, jobs_enabled, start, end, reason,
+    ) -> None:
+        settings = Settings(
+            data=_isolated_data_settings(tmp_path),
+            backtest_jobs=BacktestJobSettings(enabled=jobs_enabled),
+        )
+        calls = []
+        monkeypatch.setattr(
+            "quant_system.api.routes.backtest.execute_backtest_run",
+            lambda **kwargs: calls.append(kwargs),
+        )
+        monkeypatch.setattr(
+            "quant_system.api.jobs.backtest_jobs.BacktestJobRunner.submit",
+            lambda self, request: calls.append(request),
+        )
+        response = TestClient(create_app(settings=settings, output_dir=tmp_path)).post(
+            "/api/backtests/run", json={"start": start, "end": end, "provider": "sample"},
+        )
+>       assert response.status_code == 422
+E       assert 202 == 422
+E        +  where 202 = <Response [202 Accepted]>.status_code
+
+tests/test_api_backtest.py:43: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:23.374667+00:00"}
+_ test_backtest_rejects_invalid_dates_before_provider_or_job_submission[2024-02-30-2024-03-01-date must be YYYY-MM-DD-False] _
+
+tmp_path = PosixPath('<temporary-path>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13a875c90>
+jobs_enabled = False, start = '2024-02-30', end = '2024-03-01'
+reason = 'date must be YYYY-MM-DD'
+
+    @pytest.mark.parametrize("jobs_enabled", [False, True])
+    @pytest.mark.parametrize("start,end,reason", [
+        ("2024-02-01", "2024-01-01", "start must be on or before end"),
+        ("2024-02-30", "2024-03-01", "date must be YYYY-MM-DD"),
+        ("20240101", "2024-03-01", "date must be YYYY-MM-DD"),
+    ])
+    def test_backtest_rejects_invalid_dates_before_provider_or_job_submission(
+        tmp_path, monkeypatch, jobs_enabled, start, end, reason,
+    ) -> None:
+        settings = Settings(
+            data=_isolated_data_settings(tmp_path),
+            backtest_jobs=BacktestJobSettings(enabled=jobs_enabled),
+        )
+        calls = []
+        monkeypatch.setattr(
+            "quant_system.api.routes.backtest.execute_backtest_run",
+            lambda **kwargs: calls.append(kwargs),
+        )
+        monkeypatch.setattr(
+            "quant_system.api.jobs.backtest_jobs.BacktestJobRunner.submit",
+            lambda self, request: calls.append(request),
+        )
+>       response = TestClient(create_app(settings=settings, output_dir=tmp_path)).post(
+            "/api/backtests/run", json={"start": start, "end": end, "provider": "sample"},
+        )
+
+tests/test_api_backtest.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/starlette/testclient.py:555: in post
+    return super().post(
+.venv/lib/python3.11/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+.venv/lib/python3.11/site-packages/starlette/testclient.py:454: in request
+    return super().request(
+.venv/lib/python3.11/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+.venv/lib/python3.11/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv/lib/python3.11/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/starlette/testclient.py:356: in handle_request
+    raise exc
+.venv/lib/python3.11/site-packages/starlette/testclient.py:353: in handle_request
+    portal.call(self.app, scope, receive, send)
+.venv/lib/python3.11/site-packages/anyio/from_thread.py:338: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+.venv/lib/python3.11/site-packages/anyio/from_thread.py:263: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/fastapi/applications.py:1163: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.11/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.11/site-packages/starlette/middleware/base.py:193: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/quant_system/api/safety/middleware.py:33: in attach_safety_footer
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/starlette/middleware/base.py:168: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv/lib/python3.11/site-packages/starlette/middleware/base.py:144: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv/lib/python3.11/site-packages/starlette/middleware/cors.py:88: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:2531: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:1700: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:2586: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:1720: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:1239: in handle
+    await app(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:150: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:136: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/fastapi/routing.py:690: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.11/site-packages/fastapi/routing.py:346: in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/anyio/to_thread.py:63: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py:2592: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py:1029: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+src/quant_system/api/routes/backtest.py:69: in run_backtest
+    return persist_run(run_dir, "backtest", metadata, settings=settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('<temporary-path>
+kind = 'backtest', payload = None
+settings = Settings(app_name='AI Quant Research Platform', environment='local', log_level='INFO', api_cors_origins=['http://127.0...s(python_executable=None, hqa_root=PosixPath('/__quant_system_unconfigured__/hqa-runtime-root'), timeout_seconds=15.0))
+status = <RunStatus.COMPLETED: 'completed'>, index = True
+
+    def persist_run(
+        run_dir: Path,
+        kind: str,
+        payload: dict[str, Any],
+        *,
+        settings: Settings,
+        status: RunStatus = RunStatus.COMPLETED,
+        index: bool = True,
+    ) -> dict[str, Any]:
+        """Write a run's ``metadata.json`` atomically under a unified schema.
+    
+        Every run producer (backtest / paper / factor / experiment / replication)
+        routes its metadata through here so the on-disk ``metadata.json`` always
+        carries the shared core fields — ``run_id``, ``kind``, ``status`` and
+        ``created_at`` — alongside its kind-specific fields. The filesystem stays
+        the source of truth; the optional PostgreSQL index is updated as a best-effort
+        mirror when ``index`` is true and the kind is indexable.
+    
+        ``payload`` is not mutated; the merged metadata dict (with core fields
+        filled in) is returned so the caller can echo it back in the HTTP response.
+        The run_id defaults to the run directory name when absent, and created_at is
+        derived from the run_id timestamp, then falls back to now.
+        """
+        run_dir = Path(run_dir)
+>       metadata = dict(payload)
+                   ^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not iterable
+
+src/quant_system/storage/runs_repository.py:77: TypeError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:23.493667+00:00"}
+_ test_backtest_rejects_invalid_dates_before_provider_or_job_submission[2024-02-30-2024-03-01-date must be YYYY-MM-DD-True] _
+
+tmp_path = PosixPath('<temporary-path>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13afbd190>
+jobs_enabled = True, start = '2024-02-30', end = '2024-03-01'
+reason = 'date must be YYYY-MM-DD'
+
+    @pytest.mark.parametrize("jobs_enabled", [False, True])
+    @pytest.mark.parametrize("start,end,reason", [
+        ("2024-02-01", "2024-01-01", "start must be on or before end"),
+        ("2024-02-30", "2024-03-01", "date must be YYYY-MM-DD"),
+        ("20240101", "2024-03-01", "date must be YYYY-MM-DD"),
+    ])
+    def test_backtest_rejects_invalid_dates_before_provider_or_job_submission(
+        tmp_path, monkeypatch, jobs_enabled, start, end, reason,
+    ) -> None:
+        settings = Settings(
+            data=_isolated_data_settings(tmp_path),
+            backtest_jobs=BacktestJobSettings(enabled=jobs_enabled),
+        )
+        calls = []
+        monkeypatch.setattr(
+            "quant_system.api.routes.backtest.execute_backtest_run",
+            lambda **kwargs: calls.append(kwargs),
+        )
+        monkeypatch.setattr(
+            "quant_system.api.jobs.backtest_jobs.BacktestJobRunner.submit",
+            lambda self, request: calls.append(request),
+        )
+        response = TestClient(create_app(settings=settings, output_dir=tmp_path)).post(
+            "/api/backtests/run", json={"start": start, "end": end, "provider": "sample"},
+        )
+>       assert response.status_code == 422
+E       assert 202 == 422
+E        +  where 202 = <Response [202 Accepted]>.status_code
+
+tests/test_api_backtest.py:43: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:23.829640+00:00"}
+_ test_backtest_rejects_invalid_dates_before_provider_or_job_submission[20240101-2024-03-01-date must be YYYY-MM-DD-False] _
+
+tmp_path = PosixPath('<temporary-path>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108ab4e10>
+jobs_enabled = False, start = '20240101', end = '2024-03-01'
+reason = 'date must be YYYY-MM-DD'
+
+    @pytest.mark.parametrize("jobs_enabled", [False, True])
+    @pytest.mark.parametrize("start,end,reason", [
+        ("2024-02-01", "2024-01-01", "start must be on or before end"),
+        ("2024-02-30", "2024-03-01", "date must be YYYY-MM-DD"),
+        ("20240101", "2024-03-01", "date must be YYYY-MM-DD"),
+    ])
+    def test_backtest_rejects_invalid_dates_before_provider_or_job_submission(
+        tmp_path, monkeypatch, jobs_enabled, start, end, reason,
+    ) -> None:
+        settings = Settings(
+            data=_isolated_data_settings(tmp_path),
+            backtest_jobs=BacktestJobSettings(enabled=jobs_enabled),
+        )
+        calls = []
+        monkeypatch.setattr(
+            "quant_system.api.routes.backtest.execute_backtest_run",
+            lambda **kwargs: calls.append(kwargs),
+        )
+        monkeypatch.setattr(
+            "quant_system.api.jobs.backtest_jobs.BacktestJobRunner.submit",
+            lambda self, request: calls.append(request),
+        )
+>       response = TestClient(create_app(settings=settings, output_dir=tmp_path)).post(
+            "/api/backtests/run", json={"start": start, "end": end, "provider": "sample"},
+        )
+
+tests/test_api_backtest.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/starlette/testclient.py:555: in post
+    return super().post(
+.venv/lib/python3.11/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+.venv/lib/python3.11/site-packages/starlette/testclient.py:454: in request
+    return super().request(
+.venv/lib/python3.11/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+.venv/lib/python3.11/site-packages/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+.venv/lib/python3.11/site-packages/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/starlette/testclient.py:356: in handle_request
+    raise exc
+.venv/lib/python3.11/site-packages/starlette/testclient.py:353: in handle_request
+    portal.call(self.app, scope, receive, send)
+.venv/lib/python3.11/site-packages/anyio/from_thread.py:338: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.11.15-macos-aarch64-none/lib/python3.11/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+.venv/lib/python3.11/site-packages/anyio/from_thread.py:263: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/fastapi/applications.py:1163: in __call__
+    await super().__call__(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.11/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.11/site-packages/starlette/middleware/base.py:193: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/quant_system/api/safety/middleware.py:33: in attach_safety_footer
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/starlette/middleware/base.py:168: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+.venv/lib/python3.11/site-packages/starlette/middleware/base.py:144: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+.venv/lib/python3.11/site-packages/starlette/middleware/cors.py:88: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:2531: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:1700: in handle
+    await self.original_router.handle(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:2586: in handle
+    await included_router._handle_selected(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:1720: in _handle_selected
+    await original_route.handle(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:1239: in handle
+    await app(scope, receive, send)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:150: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.11/site-packages/fastapi/routing.py:136: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/fastapi/routing.py:690: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.11/site-packages/fastapi/routing.py:346: in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/anyio/to_thread.py:63: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py:2592: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py:1029: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+src/quant_system/api/routes/backtest.py:69: in run_backtest
+    return persist_run(run_dir, "backtest", metadata, settings=settings)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run_dir = PosixPath('<temporary-path>
+kind = 'backtest', payload = None
+settings = Settings(app_name='AI Quant Research Platform', environment='local', log_level='INFO', api_cors_origins=['http://127.0...s(python_executable=None, hqa_root=PosixPath('/__quant_system_unconfigured__/hqa-runtime-root'), timeout_seconds=15.0))
+status = <RunStatus.COMPLETED: 'completed'>, index = True
+
+    def persist_run(
+        run_dir: Path,
+        kind: str,
+        payload: dict[str, Any],
+        *,
+        settings: Settings,
+        status: RunStatus = RunStatus.COMPLETED,
+        index: bool = True,
+    ) -> dict[str, Any]:
+        """Write a run's ``metadata.json`` atomically under a unified schema.
+    
+        Every run producer (backtest / paper / factor / experiment / replication)
+        routes its metadata through here so the on-disk ``metadata.json`` always
+        carries the shared core fields — ``run_id``, ``kind``, ``status`` and
+        ``created_at`` — alongside its kind-specific fields. The filesystem stays
+        the source of truth; the optional PostgreSQL index is updated as a best-effort
+        mirror when ``index`` is true and the kind is indexable.
+    
+        ``payload`` is not mutated; the merged metadata dict (with core fields
+        filled in) is returned so the caller can echo it back in the HTTP response.
+        The run_id defaults to the run directory name when absent, and created_at is
+        derived from the run_id timestamp, then falls back to now.
+        """
+        run_dir = Path(run_dir)
+>       metadata = dict(payload)
+                   ^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not iterable
+
+src/quant_system/storage/runs_repository.py:77: TypeError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:23.955932+00:00"}
+_ test_backtest_rejects_invalid_dates_before_provider_or_job_submission[20240101-2024-03-01-date must be YYYY-MM-DD-True] _
+
+tmp_path = PosixPath('<temporary-path>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13b342c10>
+jobs_enabled = True, start = '20240101', end = '2024-03-01'
+reason = 'date must be YYYY-MM-DD'
+
+    @pytest.mark.parametrize("jobs_enabled", [False, True])
+    @pytest.mark.parametrize("start,end,reason", [
+        ("2024-02-01", "2024-01-01", "start must be on or before end"),
+        ("2024-02-30", "2024-03-01", "date must be YYYY-MM-DD"),
+        ("20240101", "2024-03-01", "date must be YYYY-MM-DD"),
+    ])
+    def test_backtest_rejects_invalid_dates_before_provider_or_job_submission(
+        tmp_path, monkeypatch, jobs_enabled, start, end, reason,
+    ) -> None:
+        settings = Settings(
+            data=_isolated_data_settings(tmp_path),
+            backtest_jobs=BacktestJobSettings(enabled=jobs_enabled),
+        )
+        calls = []
+        monkeypatch.setattr(
+            "quant_system.api.routes.backtest.execute_backtest_run",
+            lambda **kwargs: calls.append(kwargs),
+        )
+        monkeypatch.setattr(
+            "quant_system.api.jobs.backtest_jobs.BacktestJobRunner.submit",
+            lambda self, request: calls.append(request),
+        )
+        response = TestClient(create_app(settings=settings, output_dir=tmp_path)).post(
+            "/api/backtests/run", json={"start": start, "end": end, "provider": "sample"},
+        )
+>       assert response.status_code == 422
+E       assert 202 == 422
+E        +  where 202 = <Response [202 Accepted]>.status_code
+
+tests/test_api_backtest.py:43: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:30:24.266940+00:00"}
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  <platform-repository>/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_api_paper_config_catalog.py::test_config_catalog_retains_historical_source_mismatch_without_enabling_it
+FAILED tests/test_api_paper_config_catalog.py::test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[missing_config]
+FAILED tests/test_api_paper_config_catalog.py::test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[corrupt_config]
+FAILED tests/test_api_paper_config_catalog.py::test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[missing_metadata]
+FAILED tests/test_api_paper_config_catalog.py::test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[corrupt_metadata]
+FAILED tests/test_api_paper_config_catalog.py::test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[metadata_identity]
+FAILED tests/test_api_paper_config_catalog.py::test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[config_identity]
+FAILED tests/test_api_paper_config_catalog.py::test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[invalid_version]
+FAILED tests/test_api_paper_config_catalog.py::test_config_catalog_exposes_unreadable_entry_and_keeps_good_siblings[tampered_digest]
+FAILED tests/test_api_backtest.py::test_backtest_rejects_invalid_dates_before_provider_or_job_submission[2024-02-01-2024-01-01-start must be on or before end-False]
+FAILED tests/test_api_backtest.py::test_backtest_rejects_invalid_dates_before_provider_or_job_submission[2024-02-01-2024-01-01-start must be on or before end-True]
+FAILED tests/test_api_backtest.py::test_backtest_rejects_invalid_dates_before_provider_or_job_submission[2024-02-30-2024-03-01-date must be YYYY-MM-DD-False]
+FAILED tests/test_api_backtest.py::test_backtest_rejects_invalid_dates_before_provider_or_job_submission[2024-02-30-2024-03-01-date must be YYYY-MM-DD-True]
+FAILED tests/test_api_backtest.py::test_backtest_rejects_invalid_dates_before_provider_or_job_submission[20240101-2024-03-01-date must be YYYY-MM-DD-False]
+FAILED tests/test_api_backtest.py::test_backtest_rejects_invalid_dates_before_provider_or_job_submission[20240101-2024-03-01-date must be YYYY-MM-DD-True]

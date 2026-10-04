@@ -1,0 +1,35 @@
+[1A[2K[2m[WebServer] [22m(node:14243) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:14266) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:14294) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:14297) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22mBrowserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+[2m[WebServer] [22m  npx update-browserslist-db@latest
+[2m[WebServer] [22m  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+
+Running 4 tests using 1 worker
+
+[1A[2K(node:14357) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:14357) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/4] [chromium] › tests/e2e/hermes-lifecycle.spec.ts:357:7 › @lifecycle-fixture Hermes active lifecycle › fresh browser initializes the owner session before workspace follow
+[1A[2K[2/4] [chromium] › tests/e2e/hermes-lifecycle.spec.ts:581:7 › @lifecycle-fixture Hermes active lifecycle › submits multiple turns and reconnects to the exact managed session
+[1A[2K[3/4] [chromium] › tests/e2e/hermes-lifecycle.spec.ts:731:7 › @lifecycle-fixture Hermes active lifecycle › forks one exact historical cursor and preserves immutable lineage
+[1A[2K[2m[WebServer] [22m(node:14380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[4/4] [chromium] › tests/e2e/hermes-session-switch.spec.ts:5:5 › new chat never returns to the old session while route navigation is delayed
+[1A[2K  4 passed (12.1s)

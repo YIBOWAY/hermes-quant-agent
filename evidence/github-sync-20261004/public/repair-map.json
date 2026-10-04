@@ -1,0 +1,124 @@
+{
+  "schema": "hqa.public_repair_map/v1",
+  "scope": "Historical failures and later repair evidence are separate layers",
+  "issues": [
+    {
+      "id": "E01",
+      "original_cases": [
+        "H05"
+      ],
+      "original_problem": "新对话快速发送写入旧会话",
+      "later_repair": "修复深链反向覆盖；切换及资格核验完成前禁止提交。隔离延迟路由测试和后续正式只读标记对照均通过。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/components/hermes/ComposerSubmitController.tsx",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/sessions/red-session-switch.log",
+      "evidence_after": "evidence/e2e-repair-options-20261004/sessions/green-exact-binding.log",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E02",
+      "original_cases": [
+        "P01"
+      ],
+      "original_problem": "旧配置失配导致整个配置列表500",
+      "later_repair": "历史目录逐项报告失配和缺坏原件；执行读取继续严格拒绝。正式列表及浏览器复验通过。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/quant_system/execution/paper_strategy_sleeve_storage.py",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/paper-forms/backend-red.txt",
+      "evidence_after": "evidence/e2e-repair-options-20261004/paper-forms/paper-api-final.xml",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E03",
+      "original_cases": [
+        "browser-secondary/O01"
+      ],
+      "original_problem": "最低年化条件未实际筛选",
+      "later_repair": "用户选定条件参与筛选，合格、观察和排除原因分开；默认阈值未降低。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/quant_system/options/screener.py",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/options/comparison.json",
+      "evidence_after": "evidence/e2e-repair-options-20261004/options/pytest-options.xml",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E04",
+      "original_cases": [
+        "C03"
+      ],
+      "original_problem": "切换因子残留上一策略源码",
+      "later_repair": "来源对象使用独立key，详情随条目身份重建；自动浏览器与正式复验通过。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/components/collection/CollectionWorkbench.tsx",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/frontend/collection-e2e.log",
+      "evidence_after": "evidence/e2e-repair-options-20261004/frontend/collection-e2e.log",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E05",
+      "original_cases": [
+        "H13"
+      ],
+      "original_problem": "风险失败原件被详情合同拒收",
+      "later_repair": "合法失败记录仍可读且保持失败；错误身份、损坏和超大载荷继续拒绝。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/lib/hermes/resultsReadModel.ts",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/sessions/red-results.log",
+      "evidence_after": "evidence/e2e-repair-options-20261004/sessions/green-hermes-suite.log",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E06",
+      "original_cases": [
+        "browser-secondary-isolated/IS02"
+      ],
+      "original_problem": "保存策略详情未恢复当次参数",
+      "later_repair": "从完整保存请求恢复表单；缺字段或元数据时只读；原参数及边界反例通过。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/components/forms/StrategyCatalogWorkbench.tsx",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/frontend/strategy-red.log",
+      "evidence_after": "evidence/e2e-repair-options-20261004/frontend/strategy-green.log",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E07",
+      "original_cases": [
+        "H15"
+      ],
+      "original_problem": "不支持的历史分支仍显示可操作",
+      "later_repair": "官方模式明确不可精确分支，入口和页脚同步说明；正常历史阅读和新空会话保留。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/quant_system/api/routes/hermes.py",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/sessions/red-fork.log",
+      "evidence_after": "evidence/e2e-repair-options-20261004/sessions/green-backend.log",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E08",
+      "original_cases": [
+        "P07",
+        "browser-secondary/R03"
+      ],
+      "original_problem": "账户到地图链接偶发不跳转",
+      "later_repair": "局部切换改用原生链接；隔离3次及正式2次Document导航通过。底层Next竞态唯一根因仍未证明，属于兼容修复。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/app/paper-trading/page.tsx",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/paper-forms/frontend-red.txt",
+      "evidence_after": "evidence/e2e-repair-options-20261004/paper-forms/frontend-green.txt",
+      "later_outcome": "compatibility_change_reverified_underlying_cause_unproven"
+    },
+    {
+      "id": "E09",
+      "original_cases": [
+        "I02"
+      ],
+      "original_problem": "逆序日期被误报为数据源错误",
+      "later_repair": "前端指出日期关系，后端在数据访问和入队前返回422；正式浏览器无POST，隔离同步/异步反例通过。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/quant_system/api/routes/backtest.py",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/paper-forms/backend-red.txt",
+      "evidence_after": "evidence/e2e-repair-options-20261004/paper-forms/paper-api-final.xml",
+      "later_outcome": "repaired_and_locally_reverified"
+    }
+  ]
+}

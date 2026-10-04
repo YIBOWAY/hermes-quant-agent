@@ -175,7 +175,7 @@ Workbench also reported: **系统部分降级** · automation **3/4** normal · 
 - **Experiments:** empty-state honest, research-only disclosure.
 
 ### Paper trading
-- Paper account metrics, positions (SNDK/MU/DRAM), ledger activity.
+- Paper account metrics, positions and ledger activity were checked; private holdings are omitted from this public edition.
 - Historical replay kill_switch-disabled 运行模拟交易.
 - Manual order/rebalance **disabled on paper-trading page**.
 - Position-map tabs: positions / empty open orders / order-history 7 / trade-log 12 + freeze filter.

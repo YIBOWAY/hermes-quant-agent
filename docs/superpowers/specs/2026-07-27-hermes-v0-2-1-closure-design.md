@@ -1,5 +1,8 @@
 # Hermes v0.2.1 Closure Design
 
+> **历史 release 规格，不是当前 closure gate、NEXT 或授权来源。** 当前 source 状态与
+> 施工边界从 [`../../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md) 进入；不要重跑本文 finite closure。
+
 **Status:** normative implementation specification  
 **Scope:** v0.2.1 closure only  
 **Operating mode:** local, single operator, research and paper simulation only  
@@ -68,8 +71,8 @@ Every closure record, command record, environment record, test result, runtime r
 
 | Repository | Canonical publication URL | Authoritative release checkout | Release branch | Published baseline |
 |---|---|---|---|---|
-| HQA | `https://github.com/YIBOWAY/hermes-quant-agent.git` | `/Users/sunyibo/programs/Hermes-quant-agent/data/_runtime/agent-v02-work/Hermes-quant-agent` | `codex/agent-v0-2-release` | `a5589ba0626e76bc99b55bd1a126d578196c51f4` |
-| Platform | `https://github.com/YIBOWAY/ai-quant-platform.git` | `/Users/sunyibo/programs/Hermes-quant-agent/data/_runtime/agent-v02-work/ai-quant-platform` | `codex/agent-v0-2-release` | `e19087e1580a21ccc9160bc664167972e322021c` |
+| HQA | `https://github.com/YIBOWAY/hermes-quant-agent.git` | `${HOME}/programs/Hermes-quant-agent/data/_runtime/agent-v02-work/Hermes-quant-agent` | `codex/agent-v0-2-release` | `a5589ba0626e76bc99b55bd1a126d578196c51f4` |
+| Platform | `https://github.com/YIBOWAY/ai-quant-platform.git` | `${HOME}/programs/Hermes-quant-agent/data/_runtime/agent-v02-work/ai-quant-platform` | `codex/agent-v0-2-release` | `e19087e1580a21ccc9160bc664167972e322021c` |
 
 The release checkouts currently name the canonical publication remote `github` and use a local-path `origin`. Therefore `github` is the publication authority in those checkouts. A local-path remote is never publication evidence.
 

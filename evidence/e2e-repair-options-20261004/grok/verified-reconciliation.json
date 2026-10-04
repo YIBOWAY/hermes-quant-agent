@@ -1,0 +1,36 @@
+{
+  "verified_at": "2026-10-04T00:49:51.163240+00:00",
+  "scope": "cloud acknowledgement of ef022 publish, not the new repair release",
+  "sent_at_local": "2026-10-04T08:30:47+08:00",
+  "cloud_generated_at": "2026-10-04T00:32:08.423748+00:00",
+  "same_content_sha256": "38d402c2e99fa30e551bace7bac0e12a372dff8707e49896d30d2fd5966be129",
+  "jobs_compared": 55,
+  "changed_full_items": [],
+  "same_policy": true,
+  "counts": {
+    "quality_rejected": 54,
+    "completed": 1
+  },
+  "files": [
+    {
+      "name": "capabilities_raw.json",
+      "bytes": 50293,
+      "sha256": "45ae2dae7c94a9e5ea77190956ffabf0fc132a2abffdfe4a92902d2ffd0556d4"
+    },
+    {
+      "name": "sync-report_raw.json",
+      "bytes": 100326,
+      "sha256": "9a83ba8d7108e7728f945abc5e89ed3ddca9f99e616cf7f5197fa6cf739028d1"
+    },
+    {
+      "name": "compare.json",
+      "bytes": 3076,
+      "sha256": "8e90aa7b6643bbcd9f6a5f97d7216b2bb5d40cca587aa95aac150d10ea80fa49"
+    }
+  ],
+  "last_known_note": "Grok日结基线指针未改；本次LIVE原件另存，不把旧指针冒充本次",
+  "no_new_research_requested": true,
+  "final_local_generated_at": "2026-10-04T01:19:52.753997+00:00",
+  "final_full_items_equal": true,
+  "final_local_source_commit": "67b526e16ca418ec012ad4029a00fed413c794a9"
+}

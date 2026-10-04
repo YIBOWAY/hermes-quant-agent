@@ -1,8 +1,8 @@
 # Full 9H operations runbook
 
 This runbook operates the read-only/proposal-only automation delivered by
-[`2026-07-12-full-9h-automation-notifications.md`](../superpowers/plans/2026-07-12-full-9h-automation-notifications.md).
-The versioned desired state is [`config/hermes-cron.v1.json`](../../config/hermes-cron.v1.json).
+[`2026-07-12-full-9h-automation-notifications.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/superpowers/plans/2026-07-12-full-9h-automation-notifications.md).
+The versioned desired state is [`config/hermes-cron.v1.json`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/config/hermes-cron.v1.json).
 
 ## Safety contract
 
@@ -20,7 +20,7 @@ The versioned desired state is [`config/hermes-cron.v1.json`](../../config/herme
 ## Install wrappers
 
 ```bash
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 bash scripts/install.sh
 ```
 

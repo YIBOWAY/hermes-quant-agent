@@ -1,5 +1,8 @@
 # Agent Workspace v1 ADR
 
+> **历史 ADR / 冻结证据，不是现役施工队列。** 当前产品合同和 source/runtime 边界
+> 从 [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md) 进入；下文旧 action union 不得覆盖现役 same-chat 合同。
+
 > **状态：SOURCE + FORMAL EVIDENCE + INDEPENDENT CLOSE-OUT DONE（2026-07-19）。** HQA
 > executable action/cardinality/auth/retention 合同、三仓 source identity、fresh validation binding
 > 与 independent `CLEAR` 已闭合。verdict 明确 `release_authorized=false`；本 ADR 不授权任何 live

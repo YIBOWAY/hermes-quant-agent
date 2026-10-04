@@ -1,0 +1,19 @@
+{
+  "base_sha": "ef022b724b25dabf6719b5dccc7da9c802bbc488",
+  "source_root": "<platform-repository>",
+  "files": {
+    "docs/guides/hermes-sessions.md": "9c44aed2ed73aa0246e2eaabf1e7d99bcfb674b8837968ff1da859029b3ff6d7",
+    "src/frontend/components/hermes/ComposerSubmitController.tsx": "03a9528ca15026625ecbb50d67c300137a0fc15032885971cf170f81fecc75ae",
+    "src/frontend/components/hermes/sessions/HermesSessionDeepLinkBinder.tsx": "c6dcbe16a08034905030ae1ef174f5f93d342074da99400a73e99d0f76363ff5",
+    "src/frontend/components/hermes/sessions/HermesSessionForkController.tsx": "8f79b9ba73b70f704a8fbfe73a7055f02e23454d5a97504b8bc978e0a69022e4",
+    "src/frontend/components/hermes/results/UnifiedResultDetail.tsx": "4aa0fbbeb5db1e9e7b712354d010f239b008090cd6700093b563ed6f17449948",
+    "src/frontend/lib/hermes/resultsReadModel.ts": "3aa7ab70212256f46c5a2728e03f45ced6d7d2fa2debb2a3fd842e816a5986c4",
+    "src/frontend/lib/hermes/resultsReadModel.test.ts": "8ad0bc15f1da817cb2326d75e670ecf65e9e15c7efc2882ca9a469a61c18b05e",
+    "src/frontend/lib/hermes/sessionForkUi.test.ts": "43070dc6cd4139c37946dc469ed547a4e14ad0078d7578b5adf17a1a6d2502ce",
+    "src/frontend/tests/e2e/hermes-session-switch.spec.ts": "c8294f4e774e0975cb93786d08978b546d2cdefc0f685d2ee18738a1ef8b94d6",
+    "src/quant_system/api/routes/hermes.py": "234118b0f102c3ec5d114e40cd38e71237f483742e7c10c5d7bc1d588c005e4c",
+    "tests/test_api_hermes_gateway.py": "110be4cfea6fe3e05a523c158b489813dfe8739155cc0d785f7eaaa923bb13fd"
+  },
+  "formal_data_mutations": false,
+  "deployment": false
+}

@@ -1,0 +1,115 @@
+{
+  "captured_at": "2026-10-03T18:50:42.782650+00:00",
+  "source_sha": "ef022b724b25dabf6719b5dccc7da9c802bbc488",
+  "product_edits": 0,
+  "findings": [
+    {
+      "id": "new-session-fast-send-crosswrite",
+      "severity": "high",
+      "status": "confirmed_single_failure_with_successful_waited_control",
+      "user_impact": "点击新对话后立即发消息，URL显示新会话但请求实际绑定并写入旧会话；新会话为空",
+      "evidence": [
+        "hermes-session-binding/binding-verdict.json",
+        "hermes-session-binding/dispatch-summary.json",
+        "hermes-session-binding/dispatch-summary-session3.json"
+      ],
+      "cause": "已定位至Platform发送到官方Hermes前就选中旧session；时序竞态迹象，唯一源码根因尚未确定",
+      "recommendation": "新会话切换全程锁定提交和当前session身份，回执/URL/输入目标严格一致；新增异步时序反例验证，保持历史消息不迁移不删除"
+    },
+    {
+      "id": "paper-configs-500",
+      "severity": "high",
+      "status": "confirmed",
+      "user_impact": "模拟交易页顶部500且策略配置列表不可用；其他账户和仓详情仍可读",
+      "request": "GET /api/paper/strategy-configs",
+      "response_status": 500,
+      "exact_bad_config": "strategy-config-59a8612a1684/config.v1.json",
+      "exception": "ValidationError: strategy_algorithm_source_mismatch",
+      "cause": "配置列表用执行时严格身份加载器；历史Grok失配配置使整个列表中断",
+      "source": [
+        "src/quant_system/api/routes/paper.py:1276",
+        "src/quant_system/execution/paper_strategy_sleeve_storage.py:175",
+        "src/quant_system/execution/paper_strategy_sleeve_storage.py:198",
+        "src/quant_system/execution/paper_strategy_sleeves.py:124"
+      ],
+      "evidence": [
+        "paper-configs-500.json",
+        "paper-configs-500-traceback.txt",
+        "paper-configs-identity-audit.json"
+      ],
+      "recommendation": "历史配置浏览可报告失配且保留身份，执行资格继续严格拒绝；不要修改历史签名来消除500"
+    },
+    {
+      "id": "options-min-apr-soft",
+      "severity": "medium",
+      "status": "confirmed_source_and_browser_observation",
+      "user_impact": "输入最低年化15%后，候选表仍出现9.26%、9.72%等低于阈值合约",
+      "cause": "min_apr正确作为百分数提交；后端只追加APR below minimum备注，非HARD_FAILURES；因此评级Watch，前后端仍纳入候选",
+      "source": [
+        "src/frontend/components/forms/OptionsScreenerForm.tsx:224",
+        "src/quant_system/options/screener.py:657",
+        "src/quant_system/options/screener.py:703",
+        "src/quant_system/options/screener.py:721",
+        "src/quant_system/options/screener.py:190",
+        "src/frontend/components/forms/OptionsScreenerResults.tsx:190"
+      ],
+      "evidence": [
+        "../browser-secondary/22-options-screen-result.txt",
+        "../browser-secondary/22-options-screen-result.jpg"
+      ],
+      "recommendation": "将用户填的最低年化真正纳入筛选；或若产品有意只提示，应明确改字段说明，避免称最低筛选阈值"
+    },
+    {
+      "id": "collection-stale-source-refs",
+      "severity": "medium",
+      "status": "api_and_source_correlated_with_parent_browser_reproduction",
+      "user_impact": "从反转动量模板切换到动量因子后，详情保留旧模板源码条目",
+      "cause": "后端反转模板4个对象共享同一path；前端source_refs以ref.path为React key而重复，ItemDetail未按item身份重建。当前momentum API仅有1条MomentumFactor，与浏览器额外旧条目不符",
+      "source": [
+        "src/quant_system/research/collection_catalog.py:123",
+        "src/frontend/components/collection/CollectionWorkbench.tsx:406",
+        "src/frontend/components/collection/CollectionWorkbench.tsx:407",
+        "src/frontend/components/collection/CollectionWorkbench.tsx:615"
+      ],
+      "evidence": [
+        "collection-source-refs.json"
+      ],
+      "recommendation": "使用唯一且稳定的source ref key，并为切换条目定义清晰的详情组件身份；保持后端原件准确"
+    },
+    {
+      "id": "hermes-risk-detail-contract",
+      "severity": "medium",
+      "status": "confirmed",
+      "user_impact": "已有风险报告的失败原因不能正常展示，页面报results_response_invalid",
+      "request": "GET /api/hermes/results/portfolio_risk/portfolio-risk%3A99801128b23c464d63b1ff2b",
+      "response_status": 200,
+      "cause": "后端read_status=unavailable但保留非空item/resource（历史事实：paper_account_snapshot_http_503）；前端要求unavailable时二者null而拒绝整份响应",
+      "source": [
+        "src/quant_system/hermes/results_catalog.py:2021",
+        "src/frontend/lib/hermes/resultsReadModel.ts:329"
+      ],
+      "evidence": [
+        "hermes-risk-detail-api.json",
+        "hermes-risk-detail-request.json"
+      ],
+      "recommendation": "统一详情接口状态合同，使用户能读到真实历史失败原因；不能把旧失败投影成ready"
+    },
+    {
+      "id": "factor-lab-get-side-effect",
+      "severity": "medium",
+      "status": "confirmed",
+      "user_impact": "仅打开因子实验室即计算并追加正式探索观察账，读页面有写副作用",
+      "cause": "server page calls getFactorLabDashboard; GET route builds dashboard on cache miss, then writes a skipped exploratory trial",
+      "source": [
+        "src/frontend/app/factor-lab/page.tsx:42",
+        "src/quant_system/api/routes/factors.py:129",
+        "src/quant_system/factors/lab.py:148"
+      ],
+      "evidence": [
+        "formal-trial-read-side-effect.json",
+        "formal-trials-added-by-page-read.jsonl"
+      ],
+      "recommendation": "报告本次真实90到91变化；历史90不删不改，新增观察非DSR族；后续可将计算与只读浏览界面区分"
+    }
+  ]
+}

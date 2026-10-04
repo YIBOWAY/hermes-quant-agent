@@ -1,0 +1,13 @@
+
+> ai-quant-platform-frontend@0.1.0 test
+> vitest run components/forms/formValidationMessages.test.ts components/forms/PaperStrategySleevesPanel.test.ts
+
+
+ RUN  v4.1.8 <platform-repository>/src/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  08:33:56
+   Duration  363ms (transform 221ms, setup 0ms, import 318ms, tests 9ms, environment 0ms)
+

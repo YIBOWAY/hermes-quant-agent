@@ -15,6 +15,15 @@ def test_final_returns_full_end_and_empty_note():
     assert note == ""
 
 
+@pytest.mark.parametrize(
+    ("start", "end"),
+    [("not-a-date", "2026-06-30"), ("2026-06-30", "2026-01-01")],
+)
+def test_final_still_validates_the_requested_window(start, end):
+    with pytest.raises(ValueError):
+        holdout.effective_backtest_end(start, end, final=True)
+
+
 def test_non_final_cuts_183_days_and_returns_note():
     end, note = holdout.effective_backtest_end("2020-01-02", "2026-06-30", final=False)
     assert end == "2025-12-29"

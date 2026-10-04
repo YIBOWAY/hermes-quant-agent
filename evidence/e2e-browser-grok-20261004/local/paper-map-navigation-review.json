@@ -1,0 +1,30 @@
+{
+  "captured_at": "2026-10-03T19:07:51.826334+00:00",
+  "status": "intermittent_browser_navigation_failure_cause_not_confirmed",
+  "observations": [
+    "main earlier formal click at browser033 succeeded",
+    "secondary mobile formal click twice no navigation",
+    "main browser087 formal click no navigation, actually desktop viewport",
+    "isolated browser027 click succeeded"
+  ],
+  "href": "/zh/paper-trading?view=map",
+  "source_findings": [
+    {
+      "path": "src/frontend/app/paper-trading/page.tsx:488",
+      "finding": "Link target is correct query view=map"
+    },
+    {
+      "path": "src/frontend/app/paper-trading/page.tsx:259",
+      "finding": "Server uses exact view=map to render PositionMapPageContent"
+    },
+    {
+      "path": "src/frontend/components/ui/Tabs.tsx:38",
+      "finding": "Local useState only; no URL synchronization effect or router replace"
+    },
+    {
+      "path": "src/frontend/components/position-map/PositionMapWorkspace.tsx:278",
+      "finding": "switchTab on explicit click constructs current URLSearchParams and explicitly sets view=map; does not drop it; no automatic mount effect"
+    }
+  ],
+  "assessment": "No evidence for query-sync effect removing view in inspected current account/map components. Browser-level failed navigation confirmed but root cause not identified; do not label mobile-only or fixed."
+}

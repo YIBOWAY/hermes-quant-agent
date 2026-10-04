@@ -1,0 +1,487 @@
+{
+  "schema": "hqa.public_evidence_validation/v1",
+  "checked_at": "2026-10-04T06:04:25.546778+00:00",
+  "status": "passed",
+  "scope": "public E2E evidence tree and derived audit, plus current receipt evidence links if exported",
+  "selected_copies": 64,
+  "created_files_before_this_verification": 82,
+  "bytes_before_this_verification": 1420602,
+  "json_parsed": 39,
+  "xml_case_counts": {
+    "evidence/e2e-repair-options-20261004/options/pytest-options.xml": 263,
+    "evidence/e2e-repair-options-20261004/paper-forms/paper-api-final.xml": 53
+  },
+  "local_markdown_links_checked": 145,
+  "broken_links": [],
+  "current_receipt_links": [
+    {
+      "target": "../../evidence/e2e-repair-options-20261004/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../evidence/e2e-repair-options-20261004/runtime/THIRD_PARTY_REVIEW.md",
+      "exists": true
+    },
+    {
+      "target": "../../evidence/e2e-repair-options-20261004/grok/verified-reconciliation.json",
+      "exists": true
+    },
+    {
+      "target": "../../evidence/e2e-repair-options-20261004/deployment/release-result.json",
+      "exists": true
+    },
+    {
+      "target": "../../evidence/e2e-repair-options-20261004/deployment/copy-followup/recovery-result.json",
+      "exists": true
+    },
+    {
+      "target": "../../evidence/e2e-repair-options-20261004/deployment/footer-followup/release-result.json",
+      "exists": true
+    },
+    {
+      "target": "../../evidence/e2e-repair-options-20261004/deployment/account-comparison.json",
+      "exists": true
+    }
+  ],
+  "original_case_statuses_preserved": true,
+  "case_count": 147,
+  "actual_account_values_or_private_transcript_originals_included": false,
+  "sensitive_files_included": false,
+  "secret_pattern_hits": [],
+  "machine_absolute_path_hits": [],
+  "withheld_manifest_entries": 833,
+  "withheld_paths_exposed": false,
+  "selected_source_originals_hashes_unchanged": true,
+  "public_copy_hashes_verified": true,
+  "limitations": [
+    "Text and schema checks do not replace broad secret review of root-owned repository files.",
+    "Source links target GitHub main as instructed; remote existence after snapshot push is root-agent responsibility.",
+    "Public packet preserves outcomes and hash provenance; withheld raw originals are not downloadable proof.",
+    "Only the four selected images were reviewed for public disclosure."
+  ],
+  "files": [
+    {
+      "path": "docs/audits/2026-10-04-browser-e2e-and-grok.md",
+      "bytes": 6714,
+      "sha256": "0c9faa76a86a192033b6468a56eef447a6fb07d2df062ed89acfe4c684e182cc"
+    },
+    {
+      "path": "evidence/README.md",
+      "bytes": 537,
+      "sha256": "91f620bf04fe8c82b277251bf2626c4bff4d05dc469bdc1d5caa1a8780f24705"
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/CASE_MATRIX.md",
+      "bytes": 51111,
+      "sha256": "f6f25c605d95fbf5b6c4da229b80e7dd3b88f34c95f38fe0e4cb4d3b3b35f63b"
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/browser-secondary/22-options-screen-result.jpg",
+      "bytes": 163025,
+      "sha256": "9ffe0f48b8086feb2a99ceead363b671ebf5ca63439640aca0d43c0142c5fd70"
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/case-matrix.json",
+      "bytes": 161056,
+      "sha256": "81343820e504ab55ce4bc552f87c3464f92651b1cfbe713a9f9145c89e87fb80"
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/feature-inventory.json",
+      "bytes": 13036,
+      "sha256": "11c36e3b252a1e8b6dc37be550bb491d7af38a3d6ea80cad497e4207510f0633"
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/local/diagnostic-findings.json",
+      "bytes": 6004,
+      "sha256": "cf723795dd1bf7cba76ab9f273237db6405bf005843e3f7db5c16f9555bf6bd3"
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/local/formal-final-state.json",
+      "bytes": 1191,
+      "sha256": "2a2ffc9dbddad97261d5c603f91bc6e39706bc71d649adac37b494dfb9f52b0f"
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/local/formal-trial-read-side-effect.json",
+      "bytes": 2478,
+      "sha256": "cdeebea9433ca69b0a646d8fe503225018c76d6434832940fb2aaf6742480a37"
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/local/paper-map-navigation-review.json",
+      "bytes": 1369,
+      "sha256": "a596a8db42cd584b7507ced923f7eae777f11a86191e4f67aab0bfe0d3393b56"
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/route-coverage.json",
+      "bytes": 30846,
+      "sha256": "6b377a376f88f2ef931c0572edf5a936ee03d31af661e7075a0cb1984e1d49ac"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/README.md",
+      "bytes": 1567,
+      "sha256": "754ff0d8da56c3b5b4874bd904b95ea0a1e2cd4b1a3cd6cc5b6c17ec49d8b9a7"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/browser/live/14-final-screener-copy.png",
+      "bytes": 131641,
+      "sha256": "19a1bcc7d3357a43e8b558bdafce9975ae9aaf6dd71453657d7cc0fb498ce1cb"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/account-comparison.json",
+      "bytes": 248,
+      "sha256": "9dca315364d4ddee801c6742df8f6ffd178703a1526507ac09ac09b44983d91b"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/commit-binding.json",
+      "bytes": 2560,
+      "sha256": "2eccac457ccdbd642de5e5c53c769744dd959ec73a4506efc3f754a4acaaefec"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/copy-commit-binding.json",
+      "bytes": 371,
+      "sha256": "4ca682551782160aad67a84b9725ee01fa319b9912944e3cf0f34ea5390c4834"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/copy-followup/recovery-result.json",
+      "bytes": 841,
+      "sha256": "d3ff5401120d9f50a14b6f9b3a62103f79b135f6c507d4a4360d211c59f4fc32"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/copy-followup/release-result.json",
+      "bytes": 1227,
+      "sha256": "f8cbc96611ed4fa878339538f6ad0272ec76ee7e4e032d6e2207c81962b16f75"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/final-protected-state.json",
+      "bytes": 678,
+      "sha256": "476089fca179a60cbaac73d42f306f60bf2ffeb84046b0421a24bcaac5e7833b"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/footer-commit-binding.json",
+      "bytes": 234,
+      "sha256": "d1a8c51953b44b7fa405eb7c3a16a245b3e54413e07649a33a8c26cc06f680bd"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/footer-followup/release-result.json",
+      "bytes": 1264,
+      "sha256": "f5de5521f90623e1185c80936863cde5a1c34b61757a351ceff1d055c1d27eda"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/release-result.json",
+      "bytes": 1944,
+      "sha256": "1884afc3f01d3b8727710cc4210688a02ef155a0df4a607504a44ff907d5c386"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/frontend/collection-e2e.log",
+      "bytes": 547,
+      "sha256": "dfe0f7d2da4a214b9e5e86ae6f2caa450067ea1cab91459e59cce436af2b8c3c"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/frontend/strategy-green.log",
+      "bytes": 219,
+      "sha256": "607b5060e71fc13ae84d9ffaa9c1ca9ff0391f85a89e628819c72a5121118ea1"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/frontend/strategy-red.log",
+      "bytes": 17190,
+      "sha256": "9d9a1e8586a506a219096de820e92658e7860ddefb0634e93383e52cec4c79d2"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/frontend/strategy-review-red.log",
+      "bytes": 59416,
+      "sha256": "855b1dbc1129675bb9e04ac98604be046758896db6ae3cf6a0dba15a080d6907"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/grok/verified-reconciliation.json",
+      "bytes": 1276,
+      "sha256": "5bd3cfe06274f86e3577ef8fc9c8e1b66eae1b59ee6101dd2494b2c88a81bc44"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/README.md",
+      "bytes": 1914,
+      "sha256": "22df4d7561d8ab59de545337638d389f795e8ff3315b1a83f6633628064ae549"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/comparison.json",
+      "bytes": 476,
+      "sha256": "4f79f6c9a38a646a83f27bbce33deac7bc7c71e00a2cbf54f4ba299285b07512"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/pytest-options.xml",
+      "bytes": 38961,
+      "sha256": "3047b90472244ae036049cd85378b5e347ef909b7f00d174c6af75f61826ec78"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/python311-roundoff.json",
+      "bytes": 3476,
+      "sha256": "5b43647d849673d6bec4e012970c007979b709f3a33fe29d293e18696e79b84e"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/python312-roundoff.json",
+      "bytes": 3474,
+      "sha256": "bd6d427368fe38b0254355a7a6f6f6d188f98d62f9b3f7cc471ecae56bc2aa4c"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/snapshot-diagnosis.json",
+      "bytes": 3978,
+      "sha256": "c474a9c9ed1b2e32c88a0e1a0a657e4feac8da12a42b6d3ca566fc3ca5f92587"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/snapshot-readback.json",
+      "bytes": 390,
+      "sha256": "03a7ab952506262f500dbb522daaa49934ece03e36fa50a2a89e1bc9f2c8c284"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/vitest-results.json",
+      "bytes": 5199,
+      "sha256": "6505a591370218fec3321ba3569b72bc4769b2a1b1f3ce8597d71763c267b670"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/README.md",
+      "bytes": 1142,
+      "sha256": "e2c7b89f2747d7cc959b26555c533ea24ba76b3651785a244c1a9044ef55fcc1"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/backend-green.txt",
+      "bytes": 639,
+      "sha256": "edefad5e38817c6d0d212b80e58bd77ef898b14d93bed967202ed4d179f5557b"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/backend-red.txt",
+      "bytes": 61058,
+      "sha256": "f9f0ebb3db8c86eba57ff965619c55e36e8d8c2bdcecd35528c6cf755bc2732d"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/backtest-existing-lint-comparison.json",
+      "bytes": 154,
+      "sha256": "3985904ca6836c059703d93a43dd98dfe7b896f84caaed3b1b5816b44b0df7fd"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/frontend-green.txt",
+      "bytes": 372,
+      "sha256": "0b640b78a073af5873f88a08cde3945913b94d8fce92f6253c10ec7daeecd9a9"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/frontend-red.txt",
+      "bytes": 1468,
+      "sha256": "db986321e3a212887bafd8bea806540002b065c9a08c8e03722352c90d9ebb9d"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/paper-api-final.xml",
+      "bytes": 8457,
+      "sha256": "64ff919e95b28031c5d21dd1d9740e550ef205605edf3ce21c6f6c757ce503b5"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/ruff-green.txt",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/review/copy-followup-review.json",
+      "bytes": 2786,
+      "sha256": "b50bb9b9e01b6ec86e3c3d32599a9f0317d85f820e9ba839b4b48e82d5d03107"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/review/final-local-release-review.json",
+      "bytes": 19510,
+      "sha256": "f8f9ae20b63d061c561f85aeed28a97d56c038aca959ef5f408d3437db5c3ed2"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/review/fork-footer-review.json",
+      "bytes": 1392,
+      "sha256": "ae4937fd005a438242850fe12937da1af002fa9d90c42279634c38ec0dfb8ae4"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/review/options-independent-invariants.json",
+      "bytes": 1442,
+      "sha256": "2a6bcd09dda33ea6285ff903308246be86ca329c1385b275a4553f6913bf48e3"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/review/options-independent-tests.log",
+      "bytes": 160,
+      "sha256": "6674452e653bfb530342ae4a12971ba9538f6465c6ef2a5c3b8904713e1c32c9"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/review/options-review.json",
+      "bytes": 4154,
+      "sha256": "1da77b967a2f17560c377df3691526f116cbfb7d1cc26a33ca8821dbed0921ca"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/runtime/THIRD_PARTY_REVIEW.md",
+      "bytes": 1296,
+      "sha256": "5740e708d8e81fa2eb9ee3962d7f0382638f847c4cb7ccdc5ac523c869fe003d"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/runtime/intake-sync-summary.json",
+      "bytes": 864,
+      "sha256": "9df6bae0b06abd309de7f098d90d5527b6f0677eebd572f55580e9fc644d1ab1"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/runtime/source-crosscheck.json",
+      "bytes": 596,
+      "sha256": "0860592526557682cedab4be728e2bd1a65d8a4ca4c2f127ac807a97acf0a8be"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/README.md",
+      "bytes": 1669,
+      "sha256": "6bd0739da6c2a8590547b23b82623d7db7b9298f96678e79ef92fe53620a19a9"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/cleanup.json",
+      "bytes": 868,
+      "sha256": "6320420909344b96fe46e179d230b7f395fcac5998c3ca249bf6179927817205"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/eslint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-backend.log",
+      "bytes": 559,
+      "sha256": "76ba9b923492c4ed13fd1cd0764b12a679c29719a0999ab2817b566db02e22dd"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-exact-binding.log",
+      "bytes": 1682,
+      "sha256": "dd14fa54706fbc4fc26c813526b5eb9615ef5c75cbcb3c9db1835a6e81914644"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-frontend.log",
+      "bytes": 567,
+      "sha256": "2b0d5fdc92cc916fc62ccbd1c543016dc668162d67be77237c870e824ac992a5"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-hermes-suite.log",
+      "bytes": 499,
+      "sha256": "fde6ef650dff43727821a76e97e729398b336463f27b1cef4481a9433c62b4a3"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-lifecycle.log",
+      "bytes": 2463,
+      "sha256": "68d288d508b95c02f4bd507ac1db42546aff808332a0b5c352e174da9069cd8a"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-session-switch-artifacts/exact-session-binding.json",
+      "bytes": 852,
+      "sha256": "994612ad4d7885f0767b2f93811344ee127461e89b5fedd9541ca85c18d4044e"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-session-switch-artifacts/new-session-submitted.png",
+      "bytes": 113581,
+      "sha256": "94609dd2ede96d60568a290df7d83b15feeb02e948ad1a2f2ab1395b0bb50143"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/red-fork.log",
+      "bytes": 4051,
+      "sha256": "2381186e22724a52fa6a97557d8bd276b63609860df01295d1a2031d4a37e540"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/red-results.log",
+      "bytes": 2167,
+      "sha256": "efaf48d7c6445240684e5c1d88bb11a402a40801374c894a40228e90a52f665f"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/red-session-switch-artifacts/test-failed-1.png",
+      "bytes": 120397,
+      "sha256": "d31500a8fe98f503d8a6973767bc5f0da40dc2e42c8d5f058983fc9d086e1d8c"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/red-session-switch.log",
+      "bytes": 4406,
+      "sha256": "ca654449943d58f859a01d90cebe8161b1ae9a631f0a68a167db9405f70fec3d"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/root-ui-review.json",
+      "bytes": 4026,
+      "sha256": "be555be3dd5754514edb332ec0bff338c59fa50393362b9dc0f3576ec0daefba"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/root-ui-type-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/source-manifest.json",
+      "bytes": 1563,
+      "sha256": "5d31259138bd8e57aa5532e989574d06543e05d40d1ac4ab6f79ff679f1ab85f"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/type-check.log",
+      "bytes": 913,
+      "sha256": "13a248ac238a05125fb30b1b52ae839ca249531944308a2054df7a52fb2b90eb"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/verification/build-source.log",
+      "bytes": 3538,
+      "sha256": "bb1f717fa173b6cbcb58aa575fa46ece37a66f822c1a5b3f4f342b892dd42387"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/verification/fork-footer-green.log",
+      "bytes": 415,
+      "sha256": "eec607b14d8ecb958adba6835f46b8f944866d771f6ae232041546b93f513b4e"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/verification/frontend-all.log",
+      "bytes": 418,
+      "sha256": "e9c9212a52d893629b6c2bcb814cff0e290cd2daa718035a5676ab6da9e08b57"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/verification/frontend-final.log",
+      "bytes": 415,
+      "sha256": "55885c6305f7c0bbeb57a3b86e51b575e4eba0286b8578ac7036f6be41421125"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/verification/options-copy-green.log",
+      "bytes": 217,
+      "sha256": "af5bc3ed6ad42c06349a4a493b254a64115ae5d57c7ecd3c2ff722bf2d6aab37"
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/verification/type-check.log",
+      "bytes": 63,
+      "sha256": "0170cf9392dcc13ccf5c8df373f3e3e4d75dbbcd96b574e8166bfc70e14dcdf7"
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/README.md",
+      "bytes": 1811,
+      "sha256": "9c54d343fff581c7af95c3acf72f6583a23529fe6b039c7aee9eb0118742e8d4"
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/evidence-index.md",
+      "bytes": 10491,
+      "sha256": "31d04655a9f7bf6b8cfb02c36cada5dbd1b065ad4f9c6aa21309e7676b63376a"
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/local-originals-manifest.json",
+      "bytes": 281677,
+      "sha256": "9cac0bb379a9df85e9d27a897e573a871d7285a5bac2246128e0c1a933866464"
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/publication-build.json",
+      "bytes": 1110,
+      "sha256": "ee9c45492a52cb6d60a02c428f2bfb06444720473e687701a31311e9ab8835cf"
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/repair-map.json",
+      "bytes": 7148,
+      "sha256": "c0d83da80ed172f586343493f571183fdd611cc0feae5e14520e6ccd08d1e293"
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/selected-copy-provenance.json",
+      "bytes": 31069,
+      "sha256": "5dad0cdac82e4c20ce18e850c99901af6c63ffba1dfb6863d93692e3309ad4f9"
+    }
+  ],
+  "github_main_code_links_checked": [
+    "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/app/paper-trading/page.tsx",
+    "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/components/collection/CollectionWorkbench.tsx",
+    "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/components/forms/StrategyCatalogWorkbench.tsx",
+    "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/components/hermes/ComposerSubmitController.tsx",
+    "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/components/hermes/sessions/HermesSessionDeepLinkBinder.tsx",
+    "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/lib/hermes/resultsReadModel.ts",
+    "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/quant_system/api/routes/backtest.py",
+    "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/quant_system/api/routes/hermes.py",
+    "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/quant_system/execution/paper_strategy_sleeve_storage.py",
+    "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/quant_system/options/screener.py"
+  ],
+  "github_main_code_link_targets_exist_in_public_worktrees": true
+}

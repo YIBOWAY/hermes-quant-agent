@@ -1,5 +1,9 @@
 # Phase 1a-2 — Advanced Digital Employees Implementation Plan
 
+> **历史实施计划，不是现行施工队列。** 唯一现行计划见
+> [`2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)。
+> 保留本文当时事实；不要按 checkbox 续写。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship the advanced research employees — the Scene-B paper-factor reproduction pipeline (real LLM translation + mandatory human gates + real-data backtest), an options-radar summary, and an AI-HOT alerts watchdog — all proposal-only, nothing auto-promoted.
@@ -45,7 +49,7 @@ tests/
 
 ### Task 0 (PLATFORM repo): `agent propose-factor --source-file` seam (D-19)
 
-**Repo:** `/Users/sunyibo/programs/ai-quant-platform` (its own git + `./.venv/bin/python -m pytest -q`; record baseline first, acceptance = baseline + new, no NEW failures).
+**Repo:** `${HOME}/programs/ai-quant-platform` (its own git + `./.venv/bin/python -m pytest -q`; record baseline first, acceptance = baseline + new, no NEW failures).
 
 **Files:**
 - Modify: `src/quant_system/agent/runner.py` (or the CLI layer in `src/quant_system/cli.py` where `--llm` is parsed — whichever is the smaller diff)
@@ -717,7 +721,7 @@ Expected: FAIL — the glob finds only 5 wrappers.
 #!/bin/bash
 # HQA options-radar summary wrapper.
 set -euo pipefail
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 exec /usr/bin/env python3 -m hqa.options_radar "$@"
 ```
 
@@ -727,7 +731,7 @@ exec /usr/bin/env python3 -m hqa.options_radar "$@"
 #!/bin/bash
 # HQA AI-HOT alerts watchdog wrapper.
 set -euo pipefail
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 exec /usr/bin/env python3 -m hqa.aihot_alerts "$@"
 ```
 
@@ -749,17 +753,17 @@ git commit -q -m "feat: options-radar + aihot-alerts wrappers"
 - [ ] **Step 6: Deploy runbook (requires user confirmation before creating cron jobs)**
 
 ```bash
-bash /Users/sunyibo/programs/Hermes-quant-agent/scripts/install.sh
+bash ${HOME}/programs/Hermes-quant-agent/scripts/install.sh
 
 # Options radar: daily after the scan, Beijing 21:00 (pre-US-open); to #期权radar
 hermes cron create '0 21 * * *' --name hqa-options-radar \
   --script hqa-options-radar.sh --no-agent \
-  --deliver discord:<CH_OPTIONS>  --workdir /Users/sunyibo/programs/Hermes-quant-agent
+  --deliver discord:<CH_OPTIONS>  --workdir ${HOME}/programs/Hermes-quant-agent
 
 # AI-HOT alerts: every 2h; [SILENT] unless notable; to a news channel
 hermes cron create 'every 2h' --name hqa-aihot-alerts \
   --script hqa-aihot-alerts.sh --no-agent \
-  --deliver discord:<CH_NEWS>  --workdir /Users/sunyibo/programs/Hermes-quant-agent
+  --deliver discord:<CH_NEWS>  --workdir ${HOME}/programs/Hermes-quant-agent
 
 hermes cron list
 ```
@@ -778,12 +782,12 @@ GATE 1 — paper→goal distillation + code generation (in the Hermes chat sessi
 ```
 
 ```bash
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 # Deterministic ingestion of the Hermes-generated code (D-19) — inert candidate + audit log:
 python3 -m hqa.factor_repro_cli propose --goal "<confirmed goal string>" --source-file /tmp/factor_src.py
 
 # GATE 2 — read the generated code before approving:
-#   cat /Users/sunyibo/programs/ai-quant-platform/data/agent/candidates/<id>/factor.py.candidate
+#   cat ${HOME}/programs/ai-quant-platform/data/agent/candidates/<id>/factor.py.candidate
 #   note the factor_id defined inside — you need it for the backtest step
 python3 -m hqa.factor_repro_cli approve --candidate-id <id> --note "translation confirmed"
 

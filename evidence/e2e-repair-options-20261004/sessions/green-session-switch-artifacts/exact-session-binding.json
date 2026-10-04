@@ -1,0 +1,22 @@
+{
+  "created": {
+    "status": "accepted",
+    "client_action_id": "f1e29628-f4bd-41d4-9a38-f846a27c7a7b",
+    "action_digest": "d8b5f74a0c703302752c05185c4cf26c810ecb9f4963b3215742c71689ceae52",
+    "workspace": {
+      "workspace_id": "ws-local-main"
+    },
+    "mutation_enabled": true,
+    "platform_session_id": "opaque-session-or-run-332e1e6d1c4b",
+    "session_ref": "session:opaque-session-or-run-332e1e6d1c4b",
+    "hermes_session_id": "opaque-session-or-run-8e605ef87636"
+  },
+  "submittedBody": {
+    "workspace_id": "ws-local-main",
+    "managed_session_ref": "session:opaque-session-or-run-332e1e6d1c4b",
+    "client_action_id": "ef427be5-a2d9-4c19-b4ca-2064fe1e5cb5",
+    "prompt": "Message belonging exclusively to the new conversation"
+  },
+  "previousSession": "opaque-session-or-run-ac537ed9526d",
+  "previousSessionUnchanged": true
+}

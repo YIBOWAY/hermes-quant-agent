@@ -1,0 +1,30 @@
+{
+  "status": "completed_after_bootstrap_retry",
+  "at": "2026-10-04T01:13:43.807533+00:00",
+  "retry_command": [
+    "launchctl",
+    "bootstrap",
+    "gui/501",
+    "<local-home>/Library/LaunchAgents/com.aiquant.frontend.plist"
+  ],
+  "retry_exit_code": 0,
+  "failed_attempt_preserved": "release-result.json",
+  "source_commit": "2d528c7412eb7807fac994e2247e378c9ff83bec",
+  "build_id": "-5LP2W6FBvAxBRsUKlsJE",
+  "frontend_pids": [
+    "27281"
+  ],
+  "backend_pids": [
+    "23408"
+  ],
+  "frontend_http": 200,
+  "updated_copy_in_html": true,
+  "launchd": [
+    "state = running",
+    "program = <platform-runtime>/scripts/run_quant_frontend.sh",
+    "pid = 27281",
+    "state = active",
+    "state = active"
+  ],
+  "failure_cause": "first bootstrap returned EIO after bootout; identical retry succeeded, deeper OS cause not established"
+}

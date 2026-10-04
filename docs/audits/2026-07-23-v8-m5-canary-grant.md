@@ -1,5 +1,9 @@
 # V8-M5 — Hermetic canary grant + dual-vertical owner-accept (G5/G6)
 
+> **历史审计快照。** 下方 ACCEPT 只绑定 2026-07-23 的 hermetic candidate 证据，
+> 不是当前 canary、public、release、push 或施工授权。现役入口见
+> [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md)。
+
 **Date:** 2026-07-23  
 **Verdict:** **ACCEPT**  
 **Platform tip:** `codex/agent-v0-2-platform-v1@bb67fa3` (feat `013a2dc` + honesty-stamp fix; parent freeze `b570f94`)  

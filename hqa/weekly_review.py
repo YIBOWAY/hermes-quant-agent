@@ -157,11 +157,13 @@ def build_weekly_artifact(
             records = row.get("signal_records")
             if not isinstance(records, list):
                 raise ValueError("signal records are invalid")
+            row_signal_ids: set[str] = set()
             for record in records:
                 signal_id = record.get("signal_id") if isinstance(record, dict) else None
                 if not isinstance(signal_id, str) or not signal_id:
                     raise ValueError("signal identity is invalid")
-                signal_ids.add(signal_id)
+                row_signal_ids.add(signal_id)
+            signal_ids.update(row_signal_ids)
         except (TypeError, ValueError, OverflowError, OSError):
             reasons.add("weekly_signal_source_invalid")
 
@@ -172,11 +174,17 @@ def build_weekly_artifact(
         try:
             if not isinstance(row, dict):
                 raise ValueError("prediction row is not an object")
-            if _row_in_window(row.get("created_at"), start=start, end=end):
-                prediction_created_count += 1
-            if row.get("status") == "scored" and _row_in_window(
+            status = row.get("status")
+            if status not in {"open", "scored"}:
+                raise ValueError("prediction status is invalid")
+            created_in_window = _row_in_window(
+                row.get("created_at"), start=start, end=end
+            )
+            scored_in_window = status == "scored" and _row_in_window(
                 row.get("scored_at"), start=start, end=end
-            ):
+            )
+            scored_result: tuple[bool, float] | None = None
+            if scored_in_window:
                 correct = row.get("direction_correct")
                 brier = row.get("direction_brier")
                 if (
@@ -187,8 +195,11 @@ def build_weekly_artifact(
                     or not 0 <= float(brier) <= 1
                 ):
                     raise ValueError("prediction score is invalid")
-                prediction_hit_count += int(correct)
-                scored_briers.append(float(brier))
+                scored_result = correct, float(brier)
+            prediction_created_count += int(created_in_window)
+            if scored_result is not None:
+                prediction_hit_count += int(scored_result[0])
+                scored_briers.append(scored_result[1])
         except (TypeError, ValueError, OverflowError, OSError):
             reasons.add("weekly_prediction_source_invalid")
 
@@ -205,22 +216,32 @@ def build_weekly_artifact(
             observed_in_window = _row_in_window(
                 signal.get("observed_at"), start=start, end=end
             )
+            resolution = row.get("resolution")
+            if resolution not in _RESOLUTIONS:
+                raise ValueError("opportunity resolution is invalid")
+            signal_id: str | None = None
+            coverage_unknown = False
             if observed_in_window:
-                opportunity_observed_count += 1
                 signal_id = row.get("signal_id")
                 if not isinstance(signal_id, str) or not signal_id:
                     raise ValueError("opportunity identity is invalid")
-                signal_ids.add(signal_id)
-                if row.get("resolution") == "expired_coverage_unknown":
-                    opportunity_coverage_unknown_count += 1
+                coverage_unknown = resolution == "expired_coverage_unknown"
             missed = row.get("missed_assessment")
+            if (resolution == "missed") != (missed is not None):
+                raise ValueError("opportunity missed assessment is inconsistent")
+            missed_in_window = False
             if missed is not None:
                 if not isinstance(missed, dict):
                     raise ValueError("missed assessment is invalid")
                 if _row_in_window(missed.get("assessed_at"), start=start, end=end):
                     if missed.get("reason_code") not in _MISSED_REASONS:
                         raise ValueError("missed reason is invalid")
-                    opportunity_missed_count += 1
+                    missed_in_window = True
+            if observed_in_window:
+                opportunity_observed_count += 1
+                signal_ids.add(signal_id)
+                opportunity_coverage_unknown_count += int(coverage_unknown)
+            opportunity_missed_count += int(missed_in_window)
         except (TypeError, ValueError, OverflowError, OSError):
             reasons.add("weekly_opportunity_source_invalid")
 
@@ -295,6 +316,11 @@ def build_opportunity_summary(
         "proposal_only": True,
         "trading_allowed": False,
     }
+    total = data["total_count"]
+    if total and resolution_counts["not_actionable"] == total:
+        # A window where every opportunity is not_actionable carries no
+        # decision signal; keep it out of the headline as degraded, not green.
+        reasons.add("no_actionable_opportunities")
     return _artifact(
         kind="opportunity_summary",
         generated_at=end_text,

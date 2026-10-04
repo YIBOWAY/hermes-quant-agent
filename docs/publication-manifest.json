@@ -1,0 +1,3784 @@
+{
+  "schema": "public-source-snapshot/v1",
+  "prepared_at": "2026-10-04T06:17:12.041741+00:00",
+  "repository": "YIBOWAY/hermes-quant-agent",
+  "source_local_main": "aabec1003538bb1a9cb8471e9fb020d17a694e49",
+  "public_parent": "5d544dbb792227ac31071fae1d2d11dbcf79e26a",
+  "history_policy": "one snapshot on public main; local development history and originals retained, not merged or pushed",
+  "product_test_config_files_identical": 238,
+  "files_except_this_manifest": [
+    {
+      "path": ".gitignore",
+      "sha256": "973331fdcd63a512b7f2bddbb6240f09c503b129057c43bb57e57f398fa56bdb",
+      "bytes": 917,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "5dfadcb4b1cb680ea8d913e1d1bce5fbb9dfb9fe"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "7010f32b17e244622aa409bb48da1fd660c7b8b60a324b000c6cd5ed1af63156",
+      "bytes": 13870,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "44f4024e82404ed95a19864fb09f9f9e5198917c"
+    },
+    {
+      "path": "README.md",
+      "sha256": "be389c9a4e0a613a1596fbeaf4c658f6de64e9c7c76cfdfda5d1ca7675f949b0",
+      "bytes": 15733,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "442931d32a2e32e2661dd284a5b6001e58eb4f39"
+    },
+    {
+      "path": "config/hermes-cron.v1.json",
+      "sha256": "d36385e33a7ca3499d91e1f8e23801db1d122d470f13acbc25f18c7b66127c09",
+      "bytes": 1464,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f900ed30f130b70101f8f542761d3b340f853bc5"
+    },
+    {
+      "path": "config/hermes-gateway-capabilities.v1.json",
+      "sha256": "d52d375aafb3f9bbff391ea4a5000ee1060c5962fd4852f000a1d377e45c27b9",
+      "bytes": 1209,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "4571a230bebc020b177c6cbca99c51232484a661"
+    },
+    {
+      "path": "config/hermes-gateway-capabilities.v1.review.json",
+      "sha256": "92ad25d8652a75ae374ae260555648a9a3d5942d4a6b1075eee506992eb57fb4",
+      "bytes": 432,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e375d4a16a36eaed68dae27791a2d3292b6b05df"
+    },
+    {
+      "path": "data/_runtime/signal_thresholds.json",
+      "sha256": "8ea0c3c90e2f77392f3dc82a15e6defeefabf332cc9bd758bd5d47307a0876ee",
+      "bytes": 767,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "584c710b6b6f230bf220e38fa10d62366144f292"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "803198bc53862e7a81ff5defa669f60ca2ac6cc120ccff3526e0d57b24331c7d",
+      "bytes": 49389,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "6ed90fa478d5c30668fa13a821903e57af2b2d97"
+    },
+    {
+      "path": "docs/audits/2026-07-09-adversarial-review-personal-quant-assistant.md",
+      "sha256": "dd96526ffda26d8c471cdc53378a2ca1c18161e84bf8eaaafea2822b5103b73f",
+      "bytes": 24961,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "1652265f4c3bde4b2941d554c432bfd71a2c64ff"
+    },
+    {
+      "path": "docs/audits/2026-07-09-ops-checklist-findings.md",
+      "sha256": "fa35930f8d88066b70800e528cbc5b10b542f60b6bb32bfcea30137406842dc4",
+      "bytes": 6260,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "52f69f22ef3d8f104aed5238a1e3f5e0d5dead7d"
+    },
+    {
+      "path": "docs/audits/2026-07-15-d31-wave2-evidence.md",
+      "sha256": "0f20a74eed679a380dbd4e3a5a160fe1040b0848585dfdfc836421f744e52074",
+      "bytes": 4857,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "edb4ed2b5eb8d0e0d16e3ef18f44b4f7b6ba6543"
+    },
+    {
+      "path": "docs/audits/2026-07-17-v0-three-repo-cross-review.md",
+      "sha256": "661330425c2c0493e52de8b802eae2a4de26d8d44ebd853fe29ada7291107da2",
+      "bytes": 4948,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "d1ea7037f2796069c548bd441b9f85f2d939652f"
+    },
+    {
+      "path": "docs/audits/2026-07-19-agent-v0-2-v3-acceptance.md",
+      "sha256": "cca777bd963649741b1532b05fda75298768e46341b3ca1b748e733b744190c6",
+      "bytes": 7861,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e919614bfb551d8f6e5e3284c12b11558b1233df"
+    },
+    {
+      "path": "docs/audits/2026-07-19-v0-v2-release-closure.md",
+      "sha256": "6cb7aeaf537b9aa629b2f86590e859b6d15d4c58783f82b41f03fb4455e7accc",
+      "bytes": 12175,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "6f0fdab22956ea31ac243376ee75ef91d9f7e71e"
+    },
+    {
+      "path": "docs/audits/2026-07-23-v8-m1-adversarial-acceptance-prep.md",
+      "sha256": "482b1bfce3bd3884e005c47d18c8a722a9d07831fdca3fdcd7b0cbcd02753fb5",
+      "bytes": 31423,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "0561ad6cbe28c82a765aa46b6efdce3cbc839414"
+    },
+    {
+      "path": "docs/audits/2026-07-23-v8-m4-independent-clear.md",
+      "sha256": "2cb71f5d8934d288cac990e82d659f4b8508cab89a0524eac4b368722dde9f27",
+      "bytes": 5881,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "ffefe5b0180e69d95849fba6e9898e157bf25704"
+    },
+    {
+      "path": "docs/audits/2026-07-23-v8-m5-canary-grant.md",
+      "sha256": "f3f048f38560d98be5b311beeb5747e2b21585ed381603b58fe72aca5e4ded9d",
+      "bytes": 4956,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "163b018d243f21408b7fb5ba99f1c883d11808bf"
+    },
+    {
+      "path": "docs/audits/2026-07-23-v8-m6-public-cutover.md",
+      "sha256": "b6d4baf13b444b45cade37d234b42ab13d0716c35599a736feb8d15cd5de8e11",
+      "bytes": 4850,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "99e2d9e28072c327aed88ca26de056bfd8015456"
+    },
+    {
+      "path": "docs/audits/2026-07-31-alphazerobeta-paper-research-web-e2e.md",
+      "sha256": "dba66c2d432a169786bc623c485bd5b67ac38b255d208750ab6a5be3367ee9b3",
+      "bytes": 13534,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "be1945b0fc1474c8f5576932b373c44a9450075b"
+    },
+    {
+      "path": "docs/audits/2026-08-10-git-branch-consolidation.md",
+      "sha256": "474fd41a112599e1879952ea841137c54c1ca9d452f4b610083eb723f46cc670",
+      "bytes": 6165,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "753b0c843969c6b7afe4285a8a50c5bcec05d842"
+    },
+    {
+      "path": "docs/audits/2026-08-11-data-source-key-evaluation.md",
+      "sha256": "baa9d454f071686f8d7b81ae03d7e65907b50f60a4f0088f586aea6f5f9c8997",
+      "bytes": 14585,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "f07ea3acfdaadfe075ae42340a222ca78b85de32"
+    },
+    {
+      "path": "docs/audits/2026-08-11-full-stack-browser-qa-report.md",
+      "sha256": "0e893f748a17d48fc48df6615a58d53928c88f667fe0d3e6719a6554df966a0d",
+      "bytes": 15647,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "92db9e7d29e7653f2ba3ac416b7889de7c4a0953"
+    },
+    {
+      "path": "docs/audits/2026-08-11-full-stack-browser-qa-rerun.md",
+      "sha256": "810021196e0a65692093536cba4cd873352326515b0fc45bb2288ba4b5b601a0",
+      "bytes": 22224,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "913b19593e40dcc5567e19df5e92aa5ed870e5f2"
+    },
+    {
+      "path": "docs/audits/2026-08-12-four-lanes-delivery-record.md",
+      "sha256": "80507ec604cc1733392ffa0d576c0a7cb188ce0bad6fcf66aa51a74b859cc0ca",
+      "bytes": 4470,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1142aed4523866348c1655b8508d0e1d69b600aa"
+    },
+    {
+      "path": "docs/audits/2026-09-09-factor-strategy-sourcing-research.md",
+      "sha256": "72909f1ef8d524dd5efa0d110967034416c530c00db7650fcbb1993057291134",
+      "bytes": 27244,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "4f1b58d0feff5f7c1ebd97c570ffbef11e45678b"
+    },
+    {
+      "path": "docs/audits/2026-09-09-grok-bot-intake-feasibility.md",
+      "sha256": "cb38578c7e1b5f51e4dacc16364b9a01fc064f41abf021fe6615479a315f584a",
+      "bytes": 12669,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "ee7f42dd849d2efa2ee67a5113fd2de687188371"
+    },
+    {
+      "path": "docs/audits/2026-09-09-grok-bot-team-and-live-trading.md",
+      "sha256": "8da31872f27c7bedf7bffbf9fc47d23ae0544d04a5b1a73dbecb8a2044830faf",
+      "bytes": 11176,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "83603d6ed47cbf31321345ec078ff1f6d73217b4"
+    },
+    {
+      "path": "docs/audits/2026-09-10-grok-bot-usage-and-recalibration.md",
+      "sha256": "26dd6a6e5a60843a2a18ab9dafc42c39cdd58320a5779117abaa8fa248211ab9",
+      "bytes": 11022,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "5f25394d10b20daa3e6c58ffa5cd15f95497e95f"
+    },
+    {
+      "path": "docs/audits/2026-09-11-factor-strategy-mode-review.md",
+      "sha256": "fe4ca8af5939b24190ec865c5b9b79f3e3caaad785b1ff4c8f05ea809b3c2e38",
+      "bytes": 17973,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "6a4f5b9dfd630a7609ba7a9f30d46c8919258e79"
+    },
+    {
+      "path": "docs/audits/2026-09-11-grok-bot-replay-and-pipeline-state.md",
+      "sha256": "84a5bbdc3f0af35500b438a3196b2d094cc4477ef6a96c5236dfdf1444b621b9",
+      "bytes": 7590,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "1d724f015d093b267a2abf0a2225abab7a729c47"
+    },
+    {
+      "path": "docs/audits/2026-09-11-longbridge-futu-data-sources.md",
+      "sha256": "829f29129400455de5b9f902d298e752d1999f3188282a76f97c13e41b4b9765",
+      "bytes": 6007,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "9950c1d4ccf96bbb9c245669c540da0a57850744"
+    },
+    {
+      "path": "docs/audits/2026-09-15-trial-ledger-mapping.md",
+      "sha256": "8bcec89024276fb7e0968789f33663726d8de9da8d2cca547ebeef488fce9312",
+      "bytes": 23017,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "7d95caa182bb5357346a90b5e3c9fe9646106ec4"
+    },
+    {
+      "path": "docs/audits/2026-09-16-candidate-universe-sources.md",
+      "sha256": "81fd1ab9237faa71042453194dba09f01d380a83979cd649f0c16076da1d8ab5",
+      "bytes": 54286,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "c8cc0f45bb44a7b8e99368e74552549b127f83a2"
+    },
+    {
+      "path": "docs/audits/2026-09-20-plan-and-phase2-independent-review.md",
+      "sha256": "ffd96c3e8cc22ff99a35a0213226d44a2917c0b26fb1bd35a507259bffde9a13",
+      "bytes": 16513,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "a2f51168e1979d7d46dd3d82d5c6159d60bdfb8a"
+    },
+    {
+      "path": "docs/audits/2026-09-21-hermes-dependency-review.md",
+      "sha256": "d408a0cafee5188f8823a2e6ef92ecf1e135208b9f5a0b044bd75175b5bda61a",
+      "bytes": 36318,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "3c808f13ca7f6688ad228b6913db23f56cb3e005"
+    },
+    {
+      "path": "docs/audits/2026-09-23-grok-factor-reliability.md",
+      "sha256": "b6915d19a188efd03ffa4b61dfa0b45a3cf903e1f4ef7cacbbc835fb00941490",
+      "bytes": 12233,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "dc5619552f6f8bb1cf430cf4eca5571128a13f00"
+    },
+    {
+      "path": "docs/audits/2026-10-04-browser-e2e-and-grok.md",
+      "sha256": "0c9faa76a86a192033b6468a56eef447a6fb07d2df062ed89acfe4c684e182cc",
+      "bytes": 6714,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "docs/contracts/hermes-api-server-0.18.2.md",
+      "sha256": "e4cc2d597e27e1bac6ea53baed0f7856f0ffdfb8b7982f4544f55fe53d40e70d",
+      "bytes": 6931,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "f58ccf5081b49f2c8a9deb6dc2b9f8d8cc92588b"
+    },
+    {
+      "path": "docs/contracts/hermes-gateway-0.18.2.md",
+      "sha256": "5f004df275a9139cdc7aee893f2904b032f5cc3549e6f63cad9a7b3c1bc09756",
+      "bytes": 13356,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "f534df0454c37d9072133033ebc4cc79e35ba6c3"
+    },
+    {
+      "path": "docs/design/2026-07-01-roadmap-phases-0b-4.md",
+      "sha256": "2864abea0a2836e43598d0f2586027578afd6112e690efde8a1e54ab0ed33320",
+      "bytes": 43998,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "d245659070c101ff948460923305177315eefbb5"
+    },
+    {
+      "path": "docs/design/2026-07-15-local-hermes-integration-decision.md",
+      "sha256": "ad1eb4cbcf0dcc289101de61842e6ac0374e533180c87db281b25de05c9838f0",
+      "bytes": 14371,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "d8a6accc90c2699de0cb01749e35aedfeab2a5e6"
+    },
+    {
+      "path": "docs/design/2026-07-16-agent-workspace-v1-adr.md",
+      "sha256": "ad54907076507e2368018c6a46b591882c0aaaed14b298c3fd86047ba5f23196",
+      "bytes": 15822,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "4f95da3a3783a14e364c837b311c638b7b7bd755"
+    },
+    {
+      "path": "docs/design/2026-07-22-l2a-send-thin-write-rail-adr.md",
+      "sha256": "bb4c3fb2264b8c9304ac638a50964b4d6b34b570b10a4e3ab8b58f5192918080",
+      "bytes": 11051,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "5427c6da05f279d1c70dc8c60160b8c4046e718d"
+    },
+    {
+      "path": "docs/design/hermes_quant_agent_plan.md",
+      "sha256": "a2843b045635648d374d4cb4ad6918b3f62e06604677d528ad2ea28af7e992da",
+      "bytes": 22520,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "14ee78037311b56b9c40c8637ec38b46c24ac460"
+    },
+    {
+      "path": "docs/design/vision-daily-life.md",
+      "sha256": "08f97194980cab51d366806ffdcc74d0d7253db8baea044e0c9c24c23c11faca",
+      "bytes": 17557,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "4da1ee3f2789e16d004b9692ea0e786dbf26175a"
+    },
+    {
+      "path": "docs/handoffs/2026-09-20-session-handoff.md",
+      "sha256": "7f60d4b627541066cb8b56fa9c8e13a4610404a3e957ad7bc4605a2f16c192a9",
+      "bytes": 14245,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "6adfdcd2c5f259849c05c40f070655b6da164f73"
+    },
+    {
+      "path": "docs/handoffs/2026-09-23-research-continuation/BLOCKED.md",
+      "sha256": "d1edc2bc16de2a0d301b8e5e5a24c5b60731d0767da5b3bb563abfe4d6561b63",
+      "bytes": 9554,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "b9003e80051f3a3efbaf7bab9c7de25e8d5a00fb"
+    },
+    {
+      "path": "docs/handoffs/2026-09-23-research-continuation/PROGRESS.md",
+      "sha256": "1eac6ad1c2b67dc5e389033ea058db9ab2e512e20dfdee88c15f15b26c7ef55b",
+      "bytes": 47974,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "de0272cab42b273ce7baf266495bedd22c56a9a2"
+    },
+    {
+      "path": "docs/plans/2026-07-01-phase-0a-readonly-digital-employee.md",
+      "sha256": "6cf2fcbe290678adb249b43e37b7e21680239beef24cfc6c0cb7aa0e6d9514fe",
+      "bytes": 38475,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "fe1455fa2b4680a6aa64fc6781cdb64edda808e5"
+    },
+    {
+      "path": "docs/plans/2026-07-01-phase-0b-observability-governance.md",
+      "sha256": "a33b93a5964fd858f2c086f97da074b2087839002185466caee39f9858b8a7fa",
+      "bytes": 29068,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "22837ec3588409a8066e78097ebfac95c38ca36d"
+    },
+    {
+      "path": "docs/plans/2026-07-01-phase-1a-1-core-digital-employees.md",
+      "sha256": "89ec16aaf0a638dc0ca01852c432c5e63184240782937607d2cee6526ff5ba1d",
+      "bytes": 42052,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "0c3909a95dcd1ea76724d77e86108f74541d6d7e"
+    },
+    {
+      "path": "docs/plans/2026-07-01-phase-1a-2-advanced-digital-employees.md",
+      "sha256": "b84e079111f5422f87327facf22700637d50c4ef4410aa0adb713ae2bcae09a1",
+      "bytes": 37054,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "d00da3111face8b67c3b86900e369eb3d113e2b0"
+    },
+    {
+      "path": "docs/plans/2026-07-02-phase-1a-0-platform-wiring.md",
+      "sha256": "eef88a79ebf12a4849332f1fc84f5a231fc6b98bc31340b5e7ae92f96f0265cd",
+      "bytes": 30621,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "3768aee44335db0fe9c4ebf1f2b50e08d55ce06d"
+    },
+    {
+      "path": "docs/plans/2026-07-03-phase-1a-3-close-the-loop.md",
+      "sha256": "2f3c20a2b697f691b4093d096a2b3af2cf1b78c3d7d4364d0e8f42755a122a82",
+      "bytes": 19935,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "34b5b9e9ca678bed796d665c1fc5fd13b68cf3d0"
+    },
+    {
+      "path": "docs/plans/2026-07-06-interaction-latency-hermes-ux.md",
+      "sha256": "d5d710be3bcdff60118eff15ac0cbe8be5fd2bc2d45d5cda680ac76d5585e067",
+      "bytes": 7083,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "35c9836a93c814bee58f46e7a1d297dfeb864f78"
+    },
+    {
+      "path": "docs/plans/2026-08-10-full-automation-paper-path.md",
+      "sha256": "0036a228ee8fcdb9b2e9c60089754ba66f3b031ba0072aa9a696d9b5bceb2834",
+      "bytes": 21695,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "6e4a5386be799f7d9e88806b9cff71e68b81816e"
+    },
+    {
+      "path": "docs/plans/2026-08-11-d34-mandate-dual-engine-paper.md",
+      "sha256": "af9e1ee054afd0ba65350065698b04466ee1c9e855eb5d6c5997905b2f3d8770",
+      "bytes": 23838,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "d9208c6c4684eb5b0c64dc6064ac5cfb74601d55"
+    },
+    {
+      "path": "docs/plans/2026-08-13-personal-quant-assistant.md",
+      "sha256": "e03ab783dd0d2d09980c0208b278170a8f165eb9765e96b8ca1b080c577f964c",
+      "bytes": 16609,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "522a1b94a30ec785c749566c750a93c9fab450fb"
+    },
+    {
+      "path": "docs/plans/2026-08-16-statistical-rigor.md",
+      "sha256": "beb9cba74159eb9dc8ba5c042f03d7abd3c2dbbdb33bb0a7a11eae55c567a74f",
+      "bytes": 7902,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "17cf4f7ed7570e9c9267bbb162b8acfcccd5dd50"
+    },
+    {
+      "path": "docs/plans/2026-08-17-desk-honesty-and-watch.md",
+      "sha256": "c97838743db7c1566bcfa1666c8e4ce44af79a4d9b7309923b554757ce6eabe2",
+      "bytes": 16689,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "288bbf5049f7cf22d694d1ca25ec6e296088b16e"
+    },
+    {
+      "path": "docs/plans/2026-08-18-d34-container-recovery.md",
+      "sha256": "752717f1f893ee6b017c7a8bc31ace646a692098e03805660d6a0ec8aa7a73b6",
+      "bytes": 8630,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "6118941a205eb2ce5913b7aea24cc173f91eca3a"
+    },
+    {
+      "path": "docs/plans/2026-08-18-d34-first-voyage.md",
+      "sha256": "12fa45eef51cd560d8d70fdbc3c019018db3d8cf0104542f3563c754d07e823b",
+      "bytes": 9136,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "66eeb62861e1f4f6f452ac51ee6e3f78e8b91fd7"
+    },
+    {
+      "path": "docs/plans/2026-08-18-first-hang-and-observation.md",
+      "sha256": "33cef7ee105102d1870b69db6b28d8afb496b6836bbee31c639732fd0b72455e",
+      "bytes": 20019,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "1f261a386949e2aada306f17435f3a9de94f2be7"
+    },
+    {
+      "path": "docs/plans/2026-08-19-op-series-iteration.md",
+      "sha256": "259aeb3d698e809adec9c4b3a7b985cc3fe96d8b4fc31aebc6ca253948aba55f",
+      "bytes": 161045,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "8e0fa92cc3198e3c614e1aa2f7850fab1d8a60cf"
+    },
+    {
+      "path": "docs/plans/2026-09-14-alpha-research-reset.md",
+      "sha256": "52a9fccd2a86ca14e5579b5e68f6f562ddbb1f4581e48373c9eba25bd8f67335",
+      "bytes": 66107,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "4c17c462e0ff9753f54e7df0f2d25e6db4b082fc"
+    },
+    {
+      "path": "docs/plans/2026-09-21-hermes-native-decoupling.md",
+      "sha256": "e252890e51c37db81ff6a96ed8216d118ee9fd664f980a927fc38e7d67377c91",
+      "bytes": 3922,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "9665301667936b21e003d87b3e0048faca120644"
+    },
+    {
+      "path": "docs/publication-20261004.md",
+      "sha256": "fed89ad4e18a0a0c47c8c497a49166fa40dcd089864a0699a59f3a2d5740af93",
+      "bytes": 2341,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "docs/receipts/2026-08-26-options-recommendations.md",
+      "sha256": "8ab14c67ba1759d5cc497dc764391bc4a5a35344dd6ca6d6c57e93de38519113",
+      "bytes": 8204,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "7020c73cf820fffcad326948eba1786b400e7cd9"
+    },
+    {
+      "path": "docs/receipts/2026-08-27-paper-activation-hermes-ux.md",
+      "sha256": "28859389ec0e273f84adb85a2b540eeb3e3d0b759df2170f258ee86f48cf3581",
+      "bytes": 6557,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "c74d1106baed63687bf55ef5d01e264b95ee1b1c"
+    },
+    {
+      "path": "docs/receipts/2026-08-28-browser-workflows.md",
+      "sha256": "4bfb94a9e739c97319f6a6020a99ce38a30d25ac7688e1019653501a2b99e561",
+      "bytes": 5135,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "daf7fbf437db8b29e1f4519288c97ad223b54f00"
+    },
+    {
+      "path": "docs/receipts/2026-09-01-binge-audit-k3.md",
+      "sha256": "7e24a6edac5550a7238dd12964d5d2bfd74319098e9b93c01ed86ef893891f8b",
+      "bytes": 18110,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "3b0a641956c2c6b2c75a07c0ad8301cfd3248cf0"
+    },
+    {
+      "path": "docs/receipts/2026-09-09-grok-bot-integration.md",
+      "sha256": "1344c4dc130989e1d984b92e4ed27ae5c1611765148146efdcf82480d8de2175",
+      "bytes": 8438,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "1884f6267081fd8c14bd4ffa1ad26725a4fa40b4"
+    },
+    {
+      "path": "docs/receipts/2026-09-10-grok-overnight-research.md",
+      "sha256": "2b0f3522c941a56ab55d8ccdec46677db0bb55c471c34c16fbf2a081a020bf9d",
+      "bytes": 7617,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "89efe685b08ef3c412d9a923b8b1a04fe10b1993"
+    },
+    {
+      "path": "docs/receipts/2026-09-11-intake-paper-repair.md",
+      "sha256": "f9167e75a05890d9ef8a02ca8e56edefecd6361ff597b9ee8466aed581360490",
+      "bytes": 11667,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "c23bc23e4079e38437bb90e5a07eb7f5054d6746"
+    },
+    {
+      "path": "docs/receipts/2026-09-15-phase0-repair-and-inventory.md",
+      "sha256": "bfc3e3f21af8ea8bdc927d135c4edbdebdfbfa565f08b7dbe26f56622dedbbf3",
+      "bytes": 6908,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "a8ae453ddc925d21bbbf72377bebf9417dcccb45"
+    },
+    {
+      "path": "docs/receipts/2026-09-15-research-progress-and-longbridge.md",
+      "sha256": "e6ac2c35e1297a5561fad278ba5613664641c3d56a0ae18121939cf50e5040e0",
+      "bytes": 11573,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "c4d9314fe85131a8af6708e3216eca7e034ffcb6"
+    },
+    {
+      "path": "docs/receipts/2026-09-16-phase0-verification.md",
+      "sha256": "add159b92d3a5539e8e51b7628195998f17c15cdd8ca09e62443dc00d6029d88",
+      "bytes": 7707,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "cfe43b929f24e62773aef3ea49f37aec396950b7"
+    },
+    {
+      "path": "docs/receipts/2026-09-16-t12-60-symbol-sample.md",
+      "sha256": "2775a3f2cf9a2826453c4ac961f306e16df862865060c399d3f223806eaf2d17",
+      "bytes": 13805,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "dae69d6c5429552d9a97627c670ec6e522c33f2c"
+    },
+    {
+      "path": "docs/receipts/2026-09-16-t13-longbridge-skill-check.md",
+      "sha256": "8eebfb67b28904076371e3c3cd35a03528b9ffc01fdba28d269b3a46452acc32",
+      "bytes": 7018,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "53041cc98e13d15ddbf805b9ec81f91e366ee057"
+    },
+    {
+      "path": "docs/receipts/2026-09-16-t13-tiingo-probe.md",
+      "sha256": "dbb954c3610bca718a6431e666a9effea9d376a22213d55908cf1dc8c00abe3e",
+      "bytes": 20740,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "9cb7dee02868a5c3c72293c9481e3a05265baa07"
+    },
+    {
+      "path": "docs/receipts/2026-09-16-t14-sp500-membership.md",
+      "sha256": "164f8c2c6cf47fb97cc612f6fe8502e0923e5590f674456570a80be062b7b27d",
+      "bytes": 23318,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "5c8959e86c0263ec1d94ba9fe6147043318055ef"
+    },
+    {
+      "path": "docs/receipts/2026-09-17-phase1-closeout.md",
+      "sha256": "9d6cfaebf25d19b0abba2a83cdd5a3508b018b75c5dfe23c240eaaa2a1a90d5a",
+      "bytes": 6017,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "b93a7949844c8a3fb4d210fe35f7447ca56b1a0d"
+    },
+    {
+      "path": "docs/receipts/2026-09-17-t13-gate-reevaluation.md",
+      "sha256": "8fd8c6faa8aa185eef9bb7fd4467665a543af781d14c88703cb1a8acd5ef3fe5",
+      "bytes": 3070,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "729e36d1a218384b5a949a310dd603a45fbca4e4"
+    },
+    {
+      "path": "docs/receipts/2026-09-17-t13-tiingo-backfill-batch1.md",
+      "sha256": "6b902699715ab772fa8739532ef5e593676da0e2ffe0607451ab7a8986a66100",
+      "bytes": 8740,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "4d54c68130e751442d14583b35511031bedfd949"
+    },
+    {
+      "path": "docs/receipts/2026-09-18-phase2-t21-t21b-p1-deploy.md",
+      "sha256": "26bba4ec7baae747972f958f3a45468055d3b7e0d65e5dfd10215de844c61237",
+      "bytes": 4617,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "b77c5ca09cc9b5ac38d84321c24aa15762a7c2e7"
+    },
+    {
+      "path": "docs/receipts/2026-09-18-phase2-t22-t23.md",
+      "sha256": "c0d259860bdd438239b3ed0e2098bd5e984cf208acec259f18740ce90ca6f738",
+      "bytes": 5105,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "20fee32beb96c4cfa1ff2338018b4b126a42d393"
+    },
+    {
+      "path": "docs/receipts/2026-09-20-phase2-implementation.md",
+      "sha256": "2f3657a4088cc69bef5092e4f967f90307f035ce432edcc72224d7215fb19c9a",
+      "bytes": 33493,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "87035e671b00f03f5b1507af28f45c007d306335"
+    },
+    {
+      "path": "docs/receipts/2026-09-20-phase2-t25-round2.md",
+      "sha256": "117ee9653686dc2fc387ef400e6a9f82b94e1105fd8a3b6b61a15cea559d67b8",
+      "bytes": 4410,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "ac3a01c6e358ab1f576cb3a30c41b5f0ac7e891e"
+    },
+    {
+      "path": "docs/receipts/2026-09-20-phase2-t25-rounds1-4.md",
+      "sha256": "1bf84a10e9fa66090ae4e747156c404c9a4c91c8f65ef8ec546dad76270598a7",
+      "bytes": 5123,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "2120430a9438039d0dbc6c6b5de19b5b4d2b987a"
+    },
+    {
+      "path": "docs/receipts/2026-09-20-phase2-t25-verdict.md",
+      "sha256": "19f89af0671370b9c5b27811d9a45cc1e5eb0ffe90574613ca3390087373cdc8",
+      "bytes": 7935,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "07d7483095a2b3b152a04a6a0379fde3ce7751f5"
+    },
+    {
+      "path": "docs/receipts/2026-09-20-phase2-t29.md",
+      "sha256": "55df8cd4d1cb6b4e6d049d8b06e3f409534d9d8835272874c9e186f0649a25d4",
+      "bytes": 4625,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "52ee995b76e654bb794ce669398aab72d4bf9e33"
+    },
+    {
+      "path": "docs/receipts/2026-09-20-t13-tiingo-backfill-batch2.md",
+      "sha256": "524f27a511f6e42e0dfebda8746b73c0f6e0dcd1bc133aa349fcc744b0f6b603",
+      "bytes": 8451,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f0b8067303f3b032527b90db1aa6ea66dc142d2a"
+    },
+    {
+      "path": "docs/receipts/2026-09-20-t13-tiingo-backfill-summary.md",
+      "sha256": "de487432e9ea67290abc18d540e0a0c61b77b8613f8acdeffe83b0a3e1433fdb",
+      "bytes": 8952,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "64918135082bea60a34e4341b455103c40a09300"
+    },
+    {
+      "path": "docs/receipts/2026-09-21-hermes-native-migration.md",
+      "sha256": "9ea08c3eb075c65afff62f273d95203ac7ac6880ec3f533cab60d3fa31afb58a",
+      "bytes": 9530,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "e493edf95e3ff81722146175e7f8c6f3794f9b73"
+    },
+    {
+      "path": "docs/receipts/2026-09-21-phase2-audit-fixes.md",
+      "sha256": "3171612320577efccc65757f50afe1053fb146f3ce515bf862652b7a94a857d8",
+      "bytes": 13757,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "834b011a7ec202fd5ebaac6e1a1317621c879f6e"
+    },
+    {
+      "path": "docs/receipts/2026-09-22-hermes-native-completion.md",
+      "sha256": "ac82482296254d5b83bc6bf8feebfbb55b593d1d3317e295b26ae4dcd0c7ac7e",
+      "bytes": 7458,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "b7d21148690030796b540b2a9413e30ee9bd63fe"
+    },
+    {
+      "path": "docs/receipts/2026-09-23-research-continuation.md",
+      "sha256": "33c30629aa24903547e38a5baa970805a1c32d8e19002da5f2a8abf17dbb599e",
+      "bytes": 10956,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "872207c2a301c1d6cad468131f6184cdf2eb624a"
+    },
+    {
+      "path": "docs/receipts/2026-09-25-phase3-research-and-phase2-qualification.md",
+      "sha256": "1ff1202fbce876454aa703f376ec4d5ba01f865607c044baefd5e7496da9d557",
+      "bytes": 14616,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "3e707054b0e1e4ea4e1d21b43810b8604992b775"
+    },
+    {
+      "path": "docs/receipts/2026-09-26-phase3-portfolio-and-window-stage.md",
+      "sha256": "9bbac91dcf1361174e80aca7405549273947f12a8dab0a367df89751b6d35cf4",
+      "bytes": 18824,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "b93e3caf1c823b1c7cd1bbc621a496726b09aaf6"
+    },
+    {
+      "path": "docs/receipts/2026-09-26-window-qualification-and-cloud-continuation.md",
+      "sha256": "5515c9bbb5b15c716b7749ccdaa044c1ff43ed872832c1d33b510ead072ce73e",
+      "bytes": 15173,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "c7c3b4ce90b9e97699513e68297ea0375c50deb2"
+    },
+    {
+      "path": "docs/receipts/2026-09-28-hermes-update-notification-repair.md",
+      "sha256": "043e779e79359d2637ef3e6c702fb0dd2b1ba40ab6230151b9c9e1b9aa6f31ba",
+      "bytes": 3451,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "c633051e2d99902be070ac6778d339c460c7607f"
+    },
+    {
+      "path": "docs/receipts/2026-09-28-phase3-review-fixes.md",
+      "sha256": "7bd03412f47c5652d35705258a52570cfb7a1a96a48ca499b91e153eba40a31d",
+      "bytes": 12227,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "9c355c3d5b0a089a889fc1db0c5d1c0d074b6697"
+    },
+    {
+      "path": "docs/receipts/2026-09-28-review-followthrough-and-sec-pit.md",
+      "sha256": "c00f82b2e51695f1032321656b10c9af6d019e8b48c14bfb62c94b53b81867ee",
+      "bytes": 11870,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "6fd763806c432f3d6a44674995a713d29f4b42cc"
+    },
+    {
+      "path": "docs/receipts/2026-10-03-current-family-capital-and-evidence.md",
+      "sha256": "4e93dc7718927b8c8285c1eb0bb23e5eacc3d9463f809724247c243dccca6766",
+      "bytes": 48449,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "b4931bced490121a08ff725065c2928327d91936"
+    },
+    {
+      "path": "docs/receipts/2026-10-04-e2e-repairs-and-seller-screening.md",
+      "sha256": "3b1c86544439a3d25edf8a43d6e102469df7c3671d71960c1f7617dbda487945",
+      "bytes": 11323,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "6f83c95c8942f83b2503a1624a87408477f9afc9"
+    },
+    {
+      "path": "docs/receipts/dh4-2026-08-18/brief.a11y.md",
+      "sha256": "501261c30fd9e8ef86792670d890f8d8ab8dceceff9b4b819aadb697171110e9",
+      "bytes": 834,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "c3c577daad4336a0d12755677c81b418bbb0ed58"
+    },
+    {
+      "path": "docs/receipts/dh4-2026-08-18/desk-preview.a11y.md",
+      "sha256": "4d4234e2e6b89e17ea02db7840d89f4b807ae39dd27e6a8b12e8ab4fe7c8805e",
+      "bytes": 611,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e3e65489fea801d8f9689868be96cb57afb9c01d"
+    },
+    {
+      "path": "docs/receipts/dh4-2026-08-18/hermes.a11y.md",
+      "sha256": "7cff43e6670b06fe84796bbd803f71eb4ada235ac45412d323179fc2345324d1",
+      "bytes": 1005,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "ff1079429ab953b675f82a4e2196204cfc6f7ac0"
+    },
+    {
+      "path": "docs/receipts/dh4-2026-08-18/watch-qqq.a11y.md",
+      "sha256": "10c580153e245f7e51a66366249c4de397cdca15a937e789fec824b497607070",
+      "bytes": 550,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f1ec2529dfc90fd7d79838ad29b7c8b2494bbe3f"
+    },
+    {
+      "path": "docs/runbooks/agent-v0-2-v3-authorities.md",
+      "sha256": "c3fded02251b584a44bf168d490731a046c389ed6505dde36b6b8429a88951b7",
+      "bytes": 10616,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "55279fc66df0bd903ce9d1589fd03b7ed5898740"
+    },
+    {
+      "path": "docs/runbooks/arsenal-pilot-daily-stock-analysis.md",
+      "sha256": "ed2b192400a1e61d815e3c1e1829b970a98ccdcb776fe7418595715746252e21",
+      "bytes": 3006,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "35a55f088f7cd98f8b015dbb6fa6be6ccc438f8b"
+    },
+    {
+      "path": "docs/runbooks/full-9h-operations.md",
+      "sha256": "d6a76814ce81d2dd6e1f24a445349c146261de1d3c4769e90357e3c760f92e53",
+      "bytes": 4692,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "230afdba8602da84253a9b6d8341e209ba670e11"
+    },
+    {
+      "path": "docs/runbooks/futu-data-quota.md",
+      "sha256": "9e43d64ca4d9ef907616bde33dac6b31daae60227888de801e2a80537ab6f7f0",
+      "bytes": 2031,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "8dbaf706fd6f7b2f6f624ea71bb1e528e2b05545"
+    },
+    {
+      "path": "docs/runbooks/grok-bot-research-team.md",
+      "sha256": "2f0d165e91924c2905bddb75795023ad15251bc3385536c94e308bf8b7af87e9",
+      "bytes": 14611,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "6d78d33f1c6f900abe5935dcbd787feb2a7ba4c2"
+    },
+    {
+      "path": "docs/runbooks/hermes-controlled-update.md",
+      "sha256": "0fb20c3415f7302837d248fd6608063407477a2f3dc837e34f058c54a230b9a1",
+      "bytes": 2698,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "e4282205c9b58680110551deff9052e14963638c"
+    },
+    {
+      "path": "docs/runbooks/hermes-official-updates.md",
+      "sha256": "7621c4839d0e763b1f429a885e68a480f44efd0a42899922f29fcdf4964c5797",
+      "bytes": 5950,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "970ac67ca4eeaec82c5d99746d68356fbdd3078e"
+    },
+    {
+      "path": "docs/runbooks/hermes-update-compatibility.md",
+      "sha256": "975115dc39c2dbcd298f17d35936e7b108c4874193b98a0e773ab765e0a0793e",
+      "bytes": 11121,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "017caf2461c4c8a2be8b5975820724687ec92a3a"
+    },
+    {
+      "path": "docs/runbooks/options-recommendations.md",
+      "sha256": "2ed7255916f4be287a64089a3c8909aed7aa29480b1137e28d16dfab50000f06",
+      "bytes": 7501,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "343fba5141f9f960ee2e744d8d1f010c68ce0981"
+    },
+    {
+      "path": "docs/runbooks/same-chat-hypothesis-filter.md",
+      "sha256": "3407a9d01a3afa28d53e7552991fdc0c9b90e6c33af45e66adaae91576bff445",
+      "bytes": 11877,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "4c44026cc1339b3ca99637f83b862324c1b05580"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-07-phase-1a-4-research-employees.md",
+      "sha256": "92a360cd463fdb318fcf514d01414a4a6b38711e55ff3b2d076f2199a4cd8067",
+      "bytes": 84610,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "3e7ff35164e082316aa6ae45598257c85fe67126"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-10-phase-1a-4-v2.md",
+      "sha256": "aa36de1008f68a1c268302d8b44487c407252eddf05b75bdb603fa3578d5547e",
+      "bytes": 40084,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "cf57e7e992b8ddd34504a76c2035bc7199596ca8"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-12-full-9h-automation-notifications.md",
+      "sha256": "fe152d43d3379fd8be06cf47e8aa0e3b9b239f4443e09c2aa42da8352fe92e77",
+      "bytes": 15454,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "139bb71c308a430709946a46f9eec0ce3327ff06"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-12-slice-9f-mini-9h.md",
+      "sha256": "bcdf2414eb83a0451082fb0d0240608ae9d5f745dc180565ccdd33a4f87f5802",
+      "bytes": 7894,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a079313ba63df406bb583afed583ff87126b160b"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-12-slice-9g-opportunity-ledger.md",
+      "sha256": "89f23087adacd91c569d648aeb7308f2f00a1734f912b7f2ab4b0c4c725e429c",
+      "bytes": 15058,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "eef19c8fb312998f41f5f0ec66a3340cbbb2aca3"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-13-candidate-integrity-and-gate3.md",
+      "sha256": "c711ec350321ddabc9742234429f6c3aef815b7129a062c1e90bb0edc2402c8c",
+      "bytes": 109572,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "d56d0a9f617ceb57f0d8d584b34c225635bc50d1"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-13-hermes-gateway-capability-contract.md",
+      "sha256": "9b48481d3b3d996228e3bb26548369665e399e12b67fea136f42db2ec4693cd7",
+      "bytes": 62632,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "7b9375e29a9a7f8b6543420be82f6a925580da41"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-13-hermes-professional-frontend-shell.md",
+      "sha256": "52c143a014baae83936f1b1e0bcdd7e717ab7eff95f581903c7650d1817a9641",
+      "bytes": 82492,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "d5cd888f7f84395ad8bcc09445cbf4b1fb2b0b8e"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-14-d31-wave2-bridge-approvals-parity.md",
+      "sha256": "551caf931ec1035c4a0052b15e00a08c9cc7aab840c9928cfe066c4f8229994d",
+      "bytes": 5910,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "c868a708c6b644511cff4b100d4875fddf0b48e8"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-15-d31-wave3-official-api-bff.md",
+      "sha256": "e61b9e4c2fbf5103811d06ef758469f5410fcba9ea508ce19d7886d193086e7a",
+      "bytes": 27773,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "1853cf9375f906381c025b63eacd5908cecae0e3"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md",
+      "sha256": "fce11bc557832877c1da2dd8144d9cb64a68dbff52ad59caa520997da27ab8c5",
+      "bytes": 98087,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "05049b95e847d1c16b11f60440b7c7c8218a81dd"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-08-18-browse-surfaces-kimi-swarm.md",
+      "sha256": "1948a1ac45f531486220e1a27c7da7a586e584f3a6ef2542daa9f3690e8e52a6",
+      "bytes": 20595,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "90be5e3843757c3dd0e4cb19ab61b00e6924f440"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-07-07-phase-1a-4-research-employees-design.md",
+      "sha256": "2412451c524962586398416c7f10a872f6c5565739d88225f4711e41b73ed049",
+      "bytes": 24421,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "abc5ba40d169da77832c76d4757ce0fd249203d9"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-07-13-hermes-unified-research-workbench-design.md",
+      "sha256": "69e121af8d2e1d1689d2c56dad99d35c57d8645c4a8f454928ad68472252b762",
+      "bytes": 45496,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "d745a5f7e4f343c266926bc7aab765733326ac1f"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-07-27-hermes-v0-2-1-closure-design.md",
+      "sha256": "77b5c5f1022fadd94d027cc4dc342cc2666981f0296ec69ce3babdaeb8a7a010",
+      "bytes": 30967,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "3354bcedf17b8d798cdf1c964338f26af88d27be"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-07-29-v0-2-1-rehearsal-gate-contract.json",
+      "sha256": "3ba2a7b8a3591646fbceaa4fe0df4d7b833b57330b02b117f6620244fc11c072",
+      "bytes": 18222,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "2ce042144cb61b03ad5e702e27df87ffc0502de2"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-08-10-quark-program-integration-design.md",
+      "sha256": "cbfb857b2ead77abf5ad4814ff30b2bc21bd1375fd48d5110d9382411d5f7eb4",
+      "bytes": 33925,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "ad71683a1a5e42407b3193785b0b83b5a2a0b82c"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-08-18-browse-surfaces-design.md",
+      "sha256": "ee011d5433aa2e41acd7a3973d5e35c899f5ce41c8feda66a148bd7c9d7ac2ba",
+      "bytes": 16696,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "d135cac177a8a1df0487c97998d53363692eb1b8"
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "91f620bf04fe8c82b277251bf2626c4bff4d05dc469bdc1d5caa1a8780f24705",
+      "bytes": 537,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/CASE_MATRIX.md",
+      "sha256": "f6f25c605d95fbf5b6c4da229b80e7dd3b88f34c95f38fe0e4cb4d3b3b35f63b",
+      "bytes": 51111,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/browser-secondary/22-options-screen-result.jpg",
+      "sha256": "9ffe0f48b8086feb2a99ceead363b671ebf5ca63439640aca0d43c0142c5fd70",
+      "bytes": 163025,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/case-matrix.json",
+      "sha256": "81343820e504ab55ce4bc552f87c3464f92651b1cfbe713a9f9145c89e87fb80",
+      "bytes": 161056,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/feature-inventory.json",
+      "sha256": "11c36e3b252a1e8b6dc37be550bb491d7af38a3d6ea80cad497e4207510f0633",
+      "bytes": 13036,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/local/diagnostic-findings.json",
+      "sha256": "cf723795dd1bf7cba76ab9f273237db6405bf005843e3f7db5c16f9555bf6bd3",
+      "bytes": 6004,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/local/formal-final-state.json",
+      "sha256": "2a2ffc9dbddad97261d5c603f91bc6e39706bc71d649adac37b494dfb9f52b0f",
+      "bytes": 1191,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/local/formal-trial-read-side-effect.json",
+      "sha256": "cdeebea9433ca69b0a646d8fe503225018c76d6434832940fb2aaf6742480a37",
+      "bytes": 2478,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/local/paper-map-navigation-review.json",
+      "sha256": "a596a8db42cd584b7507ced923f7eae777f11a86191e4f67aab0bfe0d3393b56",
+      "bytes": 1369,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-browser-grok-20261004/route-coverage.json",
+      "sha256": "6b377a376f88f2ef931c0572edf5a936ee03d31af661e7075a0cb1984e1d49ac",
+      "bytes": 30846,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/README.md",
+      "sha256": "754ff0d8da56c3b5b4874bd904b95ea0a1e2cd4b1a3cd6cc5b6c17ec49d8b9a7",
+      "bytes": 1567,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/browser/live/14-final-screener-copy.png",
+      "sha256": "19a1bcc7d3357a43e8b558bdafce9975ae9aaf6dd71453657d7cc0fb498ce1cb",
+      "bytes": 131641,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/account-comparison.json",
+      "sha256": "9dca315364d4ddee801c6742df8f6ffd178703a1526507ac09ac09b44983d91b",
+      "bytes": 248,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/commit-binding.json",
+      "sha256": "2eccac457ccdbd642de5e5c53c769744dd959ec73a4506efc3f754a4acaaefec",
+      "bytes": 2560,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/copy-commit-binding.json",
+      "sha256": "4ca682551782160aad67a84b9725ee01fa319b9912944e3cf0f34ea5390c4834",
+      "bytes": 371,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/copy-followup/recovery-result.json",
+      "sha256": "d3ff5401120d9f50a14b6f9b3a62103f79b135f6c507d4a4360d211c59f4fc32",
+      "bytes": 841,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/copy-followup/release-result.json",
+      "sha256": "f8cbc96611ed4fa878339538f6ad0272ec76ee7e4e032d6e2207c81962b16f75",
+      "bytes": 1227,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/final-protected-state.json",
+      "sha256": "476089fca179a60cbaac73d42f306f60bf2ffeb84046b0421a24bcaac5e7833b",
+      "bytes": 678,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/footer-commit-binding.json",
+      "sha256": "d1a8c51953b44b7fa405eb7c3a16a245b3e54413e07649a33a8c26cc06f680bd",
+      "bytes": 234,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/footer-followup/release-result.json",
+      "sha256": "f5de5521f90623e1185c80936863cde5a1c34b61757a351ceff1d055c1d27eda",
+      "bytes": 1264,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/deployment/release-result.json",
+      "sha256": "1884afc3f01d3b8727710cc4210688a02ef155a0df4a607504a44ff907d5c386",
+      "bytes": 1944,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/frontend/collection-e2e.log",
+      "sha256": "dfe0f7d2da4a214b9e5e86ae6f2caa450067ea1cab91459e59cce436af2b8c3c",
+      "bytes": 547,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/frontend/strategy-green.log",
+      "sha256": "607b5060e71fc13ae84d9ffaa9c1ca9ff0391f85a89e628819c72a5121118ea1",
+      "bytes": 219,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/frontend/strategy-red.log",
+      "sha256": "9d9a1e8586a506a219096de820e92658e7860ddefb0634e93383e52cec4c79d2",
+      "bytes": 17190,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/frontend/strategy-review-red.log",
+      "sha256": "855b1dbc1129675bb9e04ac98604be046758896db6ae3cf6a0dba15a080d6907",
+      "bytes": 59416,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/grok/verified-reconciliation.json",
+      "sha256": "5bd3cfe06274f86e3577ef8fc9c8e1b66eae1b59ee6101dd2494b2c88a81bc44",
+      "bytes": 1276,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/README.md",
+      "sha256": "22df4d7561d8ab59de545337638d389f795e8ff3315b1a83f6633628064ae549",
+      "bytes": 1914,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/comparison.json",
+      "sha256": "4f79f6c9a38a646a83f27bbce33deac7bc7c71e00a2cbf54f4ba299285b07512",
+      "bytes": 476,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/pytest-options.xml",
+      "sha256": "3047b90472244ae036049cd85378b5e347ef909b7f00d174c6af75f61826ec78",
+      "bytes": 38961,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/python311-roundoff.json",
+      "sha256": "5b43647d849673d6bec4e012970c007979b709f3a33fe29d293e18696e79b84e",
+      "bytes": 3476,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/python312-roundoff.json",
+      "sha256": "bd6d427368fe38b0254355a7a6f6f6d188f98d62f9b3f7cc471ecae56bc2aa4c",
+      "bytes": 3474,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/snapshot-diagnosis.json",
+      "sha256": "c474a9c9ed1b2e32c88a0e1a0a657e4feac8da12a42b6d3ca566fc3ca5f92587",
+      "bytes": 3978,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/snapshot-readback.json",
+      "sha256": "03a7ab952506262f500dbb522daaa49934ece03e36fa50a2a89e1bc9f2c8c284",
+      "bytes": 390,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/options/vitest-results.json",
+      "sha256": "6505a591370218fec3321ba3569b72bc4769b2a1b1f3ce8597d71763c267b670",
+      "bytes": 5199,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/README.md",
+      "sha256": "e2c7b89f2747d7cc959b26555c533ea24ba76b3651785a244c1a9044ef55fcc1",
+      "bytes": 1142,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/backend-green.txt",
+      "sha256": "edefad5e38817c6d0d212b80e58bd77ef898b14d93bed967202ed4d179f5557b",
+      "bytes": 639,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/backend-red.txt",
+      "sha256": "f9f0ebb3db8c86eba57ff965619c55e36e8d8c2bdcecd35528c6cf755bc2732d",
+      "bytes": 61058,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/backtest-existing-lint-comparison.json",
+      "sha256": "3985904ca6836c059703d93a43dd98dfe7b896f84caaed3b1b5816b44b0df7fd",
+      "bytes": 154,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/frontend-green.txt",
+      "sha256": "0b640b78a073af5873f88a08cde3945913b94d8fce92f6253c10ec7daeecd9a9",
+      "bytes": 372,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/frontend-red.txt",
+      "sha256": "db986321e3a212887bafd8bea806540002b065c9a08c8e03722352c90d9ebb9d",
+      "bytes": 1468,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/paper-api-final.xml",
+      "sha256": "64ff919e95b28031c5d21dd1d9740e550ef205605edf3ce21c6f6c757ce503b5",
+      "bytes": 8457,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/paper-forms/ruff-green.txt",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/review/copy-followup-review.json",
+      "sha256": "b50bb9b9e01b6ec86e3c3d32599a9f0317d85f820e9ba839b4b48e82d5d03107",
+      "bytes": 2786,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/review/final-local-release-review.json",
+      "sha256": "f8f9ae20b63d061c561f85aeed28a97d56c038aca959ef5f408d3437db5c3ed2",
+      "bytes": 19510,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/review/fork-footer-review.json",
+      "sha256": "ae4937fd005a438242850fe12937da1af002fa9d90c42279634c38ec0dfb8ae4",
+      "bytes": 1392,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/review/options-independent-invariants.json",
+      "sha256": "2a6bcd09dda33ea6285ff903308246be86ca329c1385b275a4553f6913bf48e3",
+      "bytes": 1442,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/review/options-independent-tests.log",
+      "sha256": "6674452e653bfb530342ae4a12971ba9538f6465c6ef2a5c3b8904713e1c32c9",
+      "bytes": 160,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/review/options-review.json",
+      "sha256": "1da77b967a2f17560c377df3691526f116cbfb7d1cc26a33ca8821dbed0921ca",
+      "bytes": 4154,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/runtime/THIRD_PARTY_REVIEW.md",
+      "sha256": "5740e708d8e81fa2eb9ee3962d7f0382638f847c4cb7ccdc5ac523c869fe003d",
+      "bytes": 1296,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/runtime/intake-sync-summary.json",
+      "sha256": "9df6bae0b06abd309de7f098d90d5527b6f0677eebd572f55580e9fc644d1ab1",
+      "bytes": 864,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/runtime/source-crosscheck.json",
+      "sha256": "0860592526557682cedab4be728e2bd1a65d8a4ca4c2f127ac807a97acf0a8be",
+      "bytes": 596,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/README.md",
+      "sha256": "6bd0739da6c2a8590547b23b82623d7db7b9298f96678e79ef92fe53620a19a9",
+      "bytes": 1669,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/cleanup.json",
+      "sha256": "6320420909344b96fe46e179d230b7f395fcac5998c3ca249bf6179927817205",
+      "bytes": 868,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/eslint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-backend.log",
+      "sha256": "76ba9b923492c4ed13fd1cd0764b12a679c29719a0999ab2817b566db02e22dd",
+      "bytes": 559,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-exact-binding.log",
+      "sha256": "dd14fa54706fbc4fc26c813526b5eb9615ef5c75cbcb3c9db1835a6e81914644",
+      "bytes": 1682,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-frontend.log",
+      "sha256": "2b0d5fdc92cc916fc62ccbd1c543016dc668162d67be77237c870e824ac992a5",
+      "bytes": 567,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-hermes-suite.log",
+      "sha256": "fde6ef650dff43727821a76e97e729398b336463f27b1cef4481a9433c62b4a3",
+      "bytes": 499,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-lifecycle.log",
+      "sha256": "68d288d508b95c02f4bd507ac1db42546aff808332a0b5c352e174da9069cd8a",
+      "bytes": 2463,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-session-switch-artifacts/exact-session-binding.json",
+      "sha256": "994612ad4d7885f0767b2f93811344ee127461e89b5fedd9541ca85c18d4044e",
+      "bytes": 852,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/green-session-switch-artifacts/new-session-submitted.png",
+      "sha256": "94609dd2ede96d60568a290df7d83b15feeb02e948ad1a2f2ab1395b0bb50143",
+      "bytes": 113581,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/red-fork.log",
+      "sha256": "2381186e22724a52fa6a97557d8bd276b63609860df01295d1a2031d4a37e540",
+      "bytes": 4051,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/red-results.log",
+      "sha256": "efaf48d7c6445240684e5c1d88bb11a402a40801374c894a40228e90a52f665f",
+      "bytes": 2167,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/red-session-switch-artifacts/test-failed-1.png",
+      "sha256": "d31500a8fe98f503d8a6973767bc5f0da40dc2e42c8d5f058983fc9d086e1d8c",
+      "bytes": 120397,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/red-session-switch.log",
+      "sha256": "ca654449943d58f859a01d90cebe8161b1ae9a631f0a68a167db9405f70fec3d",
+      "bytes": 4406,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/root-ui-review.json",
+      "sha256": "be555be3dd5754514edb332ec0bff338c59fa50393362b9dc0f3576ec0daefba",
+      "bytes": 4026,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/root-ui-type-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/source-manifest.json",
+      "sha256": "5d31259138bd8e57aa5532e989574d06543e05d40d1ac4ab6f79ff679f1ab85f",
+      "bytes": 1563,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/sessions/type-check.log",
+      "sha256": "13a248ac238a05125fb30b1b52ae839ca249531944308a2054df7a52fb2b90eb",
+      "bytes": 913,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/verification/build-source.log",
+      "sha256": "bb1f717fa173b6cbcb58aa575fa46ece37a66f822c1a5b3f4f342b892dd42387",
+      "bytes": 3538,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/verification/fork-footer-green.log",
+      "sha256": "eec607b14d8ecb958adba6835f46b8f944866d771f6ae232041546b93f513b4e",
+      "bytes": 415,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/verification/frontend-all.log",
+      "sha256": "e9c9212a52d893629b6c2bcb814cff0e290cd2daa718035a5676ab6da9e08b57",
+      "bytes": 418,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/verification/frontend-final.log",
+      "sha256": "55885c6305f7c0bbeb57a3b86e51b575e4eba0286b8578ac7036f6be41421125",
+      "bytes": 415,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/verification/options-copy-green.log",
+      "sha256": "af5bc3ed6ad42c06349a4a493b254a64115ae5d57c7ecd3c2ff722bf2d6aab37",
+      "bytes": 217,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/e2e-repair-options-20261004/verification/type-check.log",
+      "sha256": "0170cf9392dcc13ccf5c8df373f3e3e4d75dbbcd96b574e8166bfc70e14dcdf7",
+      "bytes": 63,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/README.md",
+      "sha256": "9c54d343fff581c7af95c3acf72f6583a23529fe6b039c7aee9eb0118742e8d4",
+      "bytes": 1811,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/evidence-index.md",
+      "sha256": "31d04655a9f7bf6b8cfb02c36cada5dbd1b065ad4f9c6aa21309e7676b63376a",
+      "bytes": 10491,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/local-originals-manifest.json",
+      "sha256": "9cac0bb379a9df85e9d27a897e573a871d7285a5bac2246128e0c1a933866464",
+      "bytes": 281677,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/publication-build.json",
+      "sha256": "ee9c45492a52cb6d60a02c428f2bfb06444720473e687701a31311e9ab8835cf",
+      "bytes": 1110,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/publication-verification.json",
+      "sha256": "b4a24ade122cf91ba857d3f7f11b0de5b482ea99dc4a3db3efb1d11ba0c7d459",
+      "bytes": 20121,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/repair-map.json",
+      "sha256": "c0d83da80ed172f586343493f571183fdd611cc0feae5e14520e6ccd08d1e293",
+      "bytes": 7148,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "evidence/github-sync-20261004/public/selected-copy-provenance.json",
+      "sha256": "5dad0cdac82e4c20ce18e850c99901af6c63ffba1dfb6863d93692e3309ad4f9",
+      "bytes": 31069,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": null
+    },
+    {
+      "path": "hqa/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "hqa/agent_workspace_actions.py",
+      "sha256": "bc82d6d10f0bb01a1a752345a93db7105cc72b024c7a93fcf80feef5e851ea05",
+      "bytes": 16335,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "3a5f5da89bf57f7582a2d2f3d452380907481aa9"
+    },
+    {
+      "path": "hqa/agent_workspace_contract.py",
+      "sha256": "750dbb06c46bdc41df06bd7d3d863d230fe21a863848625933ef02977e7a1782",
+      "bytes": 21103,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "ae65f84123113e31330dadfd10709f675774c577"
+    },
+    {
+      "path": "hqa/agent_workspace_model.py",
+      "sha256": "783ae1091bc2ca676499204df2812c5c7fc2ca6de585c7dd9ba87189a352e841",
+      "bytes": 22179,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "878778b3ec0b2b3ecaf524b8f0337f842494fdfd"
+    },
+    {
+      "path": "hqa/agent_workspace_security.py",
+      "sha256": "f33e0223d394406d88c8c88777b8d432899d98da84aad1dcd653ef56115cbd83",
+      "bytes": 12441,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "24d21f98843a4f069832adbf51ab1537e53d6951"
+    },
+    {
+      "path": "hqa/agent_workspace_states.py",
+      "sha256": "58dabdf03f6f3f0dad497641179709fd87001b706c5ba4c7578dc8de268631de",
+      "bytes": 5473,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "98bc3804c5881bf0b611668993a9c7c87b0b42f6"
+    },
+    {
+      "path": "hqa/aihot.py",
+      "sha256": "53de369e72214a73daee0a48850d3cbcec791d1428eeb6068ab4b06ef1b8f069",
+      "bytes": 1054,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "52c952fb259f54138a4b69a67d2492e6ae508109"
+    },
+    {
+      "path": "hqa/aihot_alerts.py",
+      "sha256": "dfd7cf94dd0d8e033642471fef3e33c9a4241de041dcb6744eabed9dbc6a387e",
+      "bytes": 2562,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "7f1dbdeb6580a2aca952d817c6aa2839ac02fa1b"
+    },
+    {
+      "path": "hqa/backup_restore_gate.py",
+      "sha256": "e1b66303ba49fd20a1e3e8e58b891bcc74567cb57b6c54d9dbe2272fadf6af52",
+      "bytes": 12528,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "7ebe3515287e75112e640769291050255857e059"
+    },
+    {
+      "path": "hqa/business_schedule.py",
+      "sha256": "819cf12657a3a60b48a5a00b88b75cc494525e0932f181df3c71c8be2bf4b189",
+      "bytes": 8433,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "5d6599afa5af5645317c728faf0d9a83fff08bdf"
+    },
+    {
+      "path": "hqa/chat_research_cli.py",
+      "sha256": "b1c46361c94bc9c08045fb2e0e4e5f4827393e19c949aef8fa22d8aef6740342",
+      "bytes": 8192,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "6ff1df02d71c0ddaa8f855a488d1dc4eb212faea"
+    },
+    {
+      "path": "hqa/chat_research_workflow.py",
+      "sha256": "bb7472bfe6505da5747dbed3c88b05cc4479b42751ce3858bf09a6ac8abac2ef",
+      "bytes": 21295,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "273da8d2dfef34373bffe8036880cb56367167cb"
+    },
+    {
+      "path": "hqa/config.py",
+      "sha256": "9929c7b64f51d4cac80b300bca332ae3b7fab9bc8363091af0381433ee997139",
+      "bytes": 9912,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "18530f94e1920c1714ad38fa0fef593acd5e7a9e"
+    },
+    {
+      "path": "hqa/detached_manifest.py",
+      "sha256": "d14a6f97ede19121ce0c644b087fe2eeed1bf65de7135e679422a60f7661a87b",
+      "bytes": 9509,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a3d4ca4e3b0b2e2aa0becad778a7d2b3c2e3c6f8"
+    },
+    {
+      "path": "hqa/doctor_watchdog.py",
+      "sha256": "195cf1c48e69109d14e96ece90517630320bb436eab4df11d90c8e6eb8472bfb",
+      "bytes": 6522,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "d9bfa8f21407fd71c9f33295a04b6a159498e9a1"
+    },
+    {
+      "path": "hqa/gate.py",
+      "sha256": "e5912f5bad78d03debd71851bc26f2a06c717872cd46f20bbf47404383add4f1",
+      "bytes": 1152,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f822ec5899d16814e3bfa4140f539d4a666f7d67"
+    },
+    {
+      "path": "hqa/gate_cli.py",
+      "sha256": "fa1bbf2d6e36c1ba40871e02bc0d30f1ece91853aa7e652d74cc0a770e1e6403",
+      "bytes": 763,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "441932e2258f1f11418a6ed58765be35d65f2750"
+    },
+    {
+      "path": "hqa/hermes_artifacts.py",
+      "sha256": "30cbe5030711cdf6ac5e75cd008961e196e1695408aaeb17cc4de57401f5ee5f",
+      "bytes": 56105,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "fe40438eae6beee58fb8ace9c064d628dc54899b"
+    },
+    {
+      "path": "hqa/hermes_artifacts_cli.py",
+      "sha256": "05a1bb3c61422aa8457ec78b628cc49afb1e7a66630d29441d7408739d3cfc34",
+      "bytes": 3237,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e909a6df46b7b90a66d4afa78d8e8fd9cb4871bd"
+    },
+    {
+      "path": "hqa/hermes_capabilities.py",
+      "sha256": "6d9619b10c85e29c4b4a54bf53ab7a75b8f944fa5181858efa34329a438cebe7",
+      "bytes": 8410,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "4f030d6086e460f6b78c48e47ae7b57645549975"
+    },
+    {
+      "path": "hqa/hermes_capability_cli.py",
+      "sha256": "3d364ecf0137ecbc72366884d6a157f3b107056c292f673d13ca2a0d8b3e63c6",
+      "bytes": 10698,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "b16138a0b2ad7e8a95c8dc22ab9621a420f81b75"
+    },
+    {
+      "path": "hqa/hermes_compatibility.py",
+      "sha256": "cf05aa77baf4301dfe7f359af2c8d76c1836545cf1dbe6d98a5e1d4236c1704a",
+      "bytes": 63805,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "749045ed37e1522b51ece2555c076c5bfcb0439e"
+    },
+    {
+      "path": "hqa/hermes_compatibility_cli.py",
+      "sha256": "c5322f86f978928e5ef6324548ae9e1c5a027aad4c7d55a0f7d7be759bc5f897",
+      "bytes": 5360,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "01c0aaa016c9eaf359dd564d8ca0ded5a7fbc00f"
+    },
+    {
+      "path": "hqa/hermes_installation.py",
+      "sha256": "72d9f23088c2fec4bd128b7d6697fac387051b94ad1cd5ba77980a7636db6dac",
+      "bytes": 4129,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "d9b7d1668d1b4fa70aa059546166efc8feb765c8"
+    },
+    {
+      "path": "hqa/hermes_managed_session.py",
+      "sha256": "8ae5d52f8754c73a7275e461b81e207c7c319375e335cae896c06f0535fb8485",
+      "bytes": 13126,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "433d4abcd20466473ae6086414a340601152db75"
+    },
+    {
+      "path": "hqa/hermes_official_update.py",
+      "sha256": "ba7a15ce07b0ad9013246ad31e4e4c54a82190a7b9f34ea64ffedb2b6ced90ce",
+      "bytes": 24341,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f4adcbe7cb8543063c0332f431edd17004435839"
+    },
+    {
+      "path": "hqa/hermes_run_adapter.py",
+      "sha256": "f1fe88d8eafc04fd3e95d62f2331b8ea3e117052613c5e3f965034ece55c2d83",
+      "bytes": 50258,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a7b765d99b3b7025ebf3bc92f936bdab9ffd5828"
+    },
+    {
+      "path": "hqa/hermes_run_cli.py",
+      "sha256": "ac5f3d4cfa51d771498cf0c91d671391e2b643eb7c4bf047d419efc0c1965aba",
+      "bytes": 20780,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "8c3346b30ccda42be8baae875bfdea8b3ba71668"
+    },
+    {
+      "path": "hqa/hermes_update.py",
+      "sha256": "593175ab3de1fc04822678b605a941b7bfa33fe3acc6d7fe7ceee252bf894a64",
+      "bytes": 25444,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "da7e12fda1f6ee180ed9ff73e8db6a89feb8085f"
+    },
+    {
+      "path": "hqa/hermes_update_cli.py",
+      "sha256": "cd7bede613aaf8e250f9727e75093efb15cd57ef5eb651f293fcff39188a098f",
+      "bytes": 6607,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "81957e9ff095379201c92fc36193a2d74e801c39"
+    },
+    {
+      "path": "hqa/historical_risk.py",
+      "sha256": "1d0136fead2cc47a63047bd2c2b1ff286adc4c49470d2c673e42888ff2f6e1b2",
+      "bytes": 20253,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a24117348df15290071d0cce3c67bac94a6c721b"
+    },
+    {
+      "path": "hqa/holdout.py",
+      "sha256": "07399f57f5e4d6434a782042e05aa8aa2a773ac62c5108d9d63ff7985be2904a",
+      "bytes": 1386,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "0da6f20ec76adb996fa61be7a44a4ab45d8c5605"
+    },
+    {
+      "path": "hqa/intent_payload_cli.py",
+      "sha256": "60380e1ecbdc9e30a8c34aacd58f031f1dcf22ee82188909413d41fb566a5ddb",
+      "bytes": 9374,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "84b2c0c2f4c9eaef2aea9d99d3ae9f63205587c6"
+    },
+    {
+      "path": "hqa/intent_payload_crypto.py",
+      "sha256": "65a7e5d9feac8a60b95dab0a4e384297ae6c4e2e8bbc9205b32cc19892ebd9ed",
+      "bytes": 19667,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "176c5a5a560a52eea49f530127e328b04527168d"
+    },
+    {
+      "path": "hqa/intent_payloads.py",
+      "sha256": "d1b728c5e5279436eab7c0175a72d4cf30760cd6539318123cda7a28a6bb7738",
+      "bytes": 114064,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "b5f61afa2b09b8078fa7094345047d0c6e9f8dca"
+    },
+    {
+      "path": "hqa/intent_retention_cli.py",
+      "sha256": "dca1090424f512c52def4a440a23c78ca619e1c56c7414c58866730299d6d059",
+      "bytes": 2515,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "ac5a69ff3cd48f45e1623677952b765b527bd125"
+    },
+    {
+      "path": "hqa/market_foresight.py",
+      "sha256": "dfb9084cdcb904566ebf3adfa28b114c07476e073ef5733903c16c811596b531",
+      "bytes": 11588,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f5956a4c76435e1c7d8a74fc936c73bbd39af651"
+    },
+    {
+      "path": "hqa/market_foresight_cli.py",
+      "sha256": "15836a10e1778799fbc743f0c027d8f7282fc185d7575054e52bdbb0d331635e",
+      "bytes": 4766,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "98ce1fb6f89c6e79f14558de8037f52f550282a8"
+    },
+    {
+      "path": "hqa/noneditable_upgrade.py",
+      "sha256": "a5dfe1d1ebe326cb1c5efb8b255395de0022509e6f0651882b0184d7368e6d2d",
+      "bytes": 59682,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "6dd87d06a41b02739c3c205bb513cd86d9eeeca1"
+    },
+    {
+      "path": "hqa/noneditable_upgrade_cli.py",
+      "sha256": "7e60382acad047a83d38d69ff7ad1c33efebcd1c0d25674904adbc617c121907",
+      "bytes": 4542,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "2e5892626d231f335080f7be9f402b25fe9bbe4e"
+    },
+    {
+      "path": "hqa/notifications.py",
+      "sha256": "a606104edd567a30d897fe425a13e75640bca147883bbce990b05c72b9d01477",
+      "bytes": 38232,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1573205e0c67fdf5240fcf7a8523320a1746f15c"
+    },
+    {
+      "path": "hqa/opportunities.py",
+      "sha256": "e25e7d8a64e09f952271c5f0e15315b5af0e9428bc71ba4a8d9c0337702d8559",
+      "bytes": 53480,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "ed23867bf1afb0e40407bf0d980bf038446e3779"
+    },
+    {
+      "path": "hqa/opportunity_cli.py",
+      "sha256": "98544998b2c574f6d60d383c68e193c3e0cbecc6bfc24eed51a516e8a944253f",
+      "bytes": 10832,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "194e9910df2fa98a2a5f37da7d1268fe560af326"
+    },
+    {
+      "path": "hqa/opportunity_observations.py",
+      "sha256": "190c11451a9a150022683951f279c83aee8d571d84e1d83fbf5d8c825c92e703",
+      "bytes": 20652,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "6407d94888f061261a853e03b958a1c23a80772a"
+    },
+    {
+      "path": "hqa/ops_digest.py",
+      "sha256": "5935834a3c236bd23f618d0abcd0b2e7bef9f855d73d584e72174976c5f73886",
+      "bytes": 7738,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "bbc5e64683825ad2299cf25f0ec2ad34f7945290"
+    },
+    {
+      "path": "hqa/ops_digest_cli.py",
+      "sha256": "82915de87f1983bf911f8a101872c89d95e212f4d4dc758bc9d63eadc24b37a3",
+      "bytes": 3254,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "d4320b8703cb1f4cb97e2fe5ffdab34c60fec475"
+    },
+    {
+      "path": "hqa/options_radar.py",
+      "sha256": "0adb8939659bfd6575a8540d973e8bd6f8726e6c05404c148e0b6058640456af",
+      "bytes": 3994,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "7550b1277ceb78c4f17dbdb6aa8f2b9af2db3565"
+    },
+    {
+      "path": "hqa/paper_account_source.py",
+      "sha256": "25a12cadbfc6cbe35ec1b40434e88db1793d030095eb00a1c6d2a704467ea765",
+      "bytes": 6069,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "bd28f360a2bdfcfd56ea0a440149468edba50ccd"
+    },
+    {
+      "path": "hqa/paper_window.py",
+      "sha256": "4c6e8badb147c49bcfaa54007b44a1da9a5e8ed9a3a83c739e1f59c49a22f238",
+      "bytes": 1500,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "9487853cf596fdb12e73891b2af7db1ee9cf1600"
+    },
+    {
+      "path": "hqa/portfolio_risk.py",
+      "sha256": "c4a305686c85899b1fb71b59a95dd7c9cda9984755781c63ae45156b615d96af",
+      "bytes": 61184,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "257b772f9805f352a03c7684496ce87079458ddb"
+    },
+    {
+      "path": "hqa/prediction_cli.py",
+      "sha256": "213d7d834aa38c2bf572dd0cf392f75a1656a18fb482bfc0f5abfa91f087f432",
+      "bytes": 4262,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "bf06167e23f3c5b9f51fe0fc83120a30664129e6"
+    },
+    {
+      "path": "hqa/predictions.py",
+      "sha256": "604d64c51ff7bed589f38ddd15928dffb7cce1340f6a3021a23847d72b448262",
+      "bytes": 55671,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "638e43972e101f4f9deb638f6d0f3661e7ea85fb"
+    },
+    {
+      "path": "hqa/premarket_digest.py",
+      "sha256": "83fcfeb4725ce27ad22693e652a4b23234cfa8d3bb34494b80c0661f22d3b193",
+      "bytes": 8048,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "25402f4775638a2b28b76b8bf9e5fee1959538f6"
+    },
+    {
+      "path": "hqa/quant_cli.py",
+      "sha256": "6276e821516ebdd7f6f4e646afb8cb9a08a93c57bd16d017aec4af32437aacb6",
+      "bytes": 5517,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "66dfb88e18640ae81c815dcb962804b363dd3a45"
+    },
+    {
+      "path": "hqa/repository_recovery.py",
+      "sha256": "2b560e370bcec0de2f05cf68d7ddc67637807f2ff23cf6a5e90a312133fda1e1",
+      "bytes": 139265,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f695e7a8bf88e8446c705c3034c5d0b1fa37d80d"
+    },
+    {
+      "path": "hqa/repository_recovery_cli.py",
+      "sha256": "7a13e317be704168f4072c44629bd03ecbe9af786dba3d595773606a323fd1a0",
+      "bytes": 4315,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "119d6638897bedc79db67c768b76ea4716d33a7b"
+    },
+    {
+      "path": "hqa/research_automation.py",
+      "sha256": "b54993d8dea591984510aeac1e6825294928f3a34b9d3fbacde6c7b8a1350f6e",
+      "bytes": 48075,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f0f12670f7018dc3a88382e3abb9f7616bd2b6ad"
+    },
+    {
+      "path": "hqa/research_automation_cli.py",
+      "sha256": "a5ef9cea40809c608a60c25e0a1ea7871680b6a5f853aefd67cdb5f081185a27",
+      "bytes": 6232,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "ae77f7bf91bcb08c1180abd6fd4303f5beff270d"
+    },
+    {
+      "path": "hqa/research_automation_runtime.py",
+      "sha256": "1b968cfcc9c922940e270d09be3aa8fbe7f5b315eeb4b97799fb0ed31035216d",
+      "bytes": 26979,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e8d7ff3eee64e821d789839d30469432f5fc524c"
+    },
+    {
+      "path": "hqa/research_claim.py",
+      "sha256": "ed2ae8cbca8b47ecdf787e2e135d6c347cb4addc6e92a47995fe551616abae4b",
+      "bytes": 3114,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "d9dcd2befd534e448225cc34058b6c1afb7b83a9"
+    },
+    {
+      "path": "hqa/research_compute_budget.py",
+      "sha256": "8a03f93053e790e4beb2f882538c9734fca164395d4732ce6f331b2dd214c294",
+      "bytes": 20178,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "07347066c635ddedbed678f6b48887c519d5a981"
+    },
+    {
+      "path": "hqa/research_compute_budget_cli.py",
+      "sha256": "69bd5b0325d4360930bc486b55764e5bb8c01018d8ea3ee1fa51ecebe2976f6f",
+      "bytes": 7313,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "8b47d8877aa5c85f2b9b36c49880ace02460b415"
+    },
+    {
+      "path": "hqa/research_delivery.py",
+      "sha256": "0f7268cb941c3d2661839192c76d72c9df38732257649ac91b236bf098be509f",
+      "bytes": 42966,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a327baf9965514f31257ec56b107625a64e8713f"
+    },
+    {
+      "path": "hqa/research_delivery_cli.py",
+      "sha256": "a2ab08a32b274d83d5c043234f8dfffa83bf8628ee4128f165f64039edd549d9",
+      "bytes": 5654,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "8fcc81d2b58ddea646448a9cea51fad07b984786"
+    },
+    {
+      "path": "hqa/review_cli.py",
+      "sha256": "bfe58891a849cbd570298e465e49845c632bc4ff062234e648171815c3043049",
+      "bytes": 3128,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "57182b02691f95b499061398401aa82e9d1f4b21"
+    },
+    {
+      "path": "hqa/reviewlog.py",
+      "sha256": "ee3d891b0dc5bc3d1432eb4d9f7681fc87279482046c64fde047c5d9959374d0",
+      "bytes": 4128,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "6af4bc45a92db1aacedcba0724c83edae9b4debf"
+    },
+    {
+      "path": "hqa/runlog.py",
+      "sha256": "25045cdd2c097c5af237faa2e8a71f702befa3984f114fc965e9c99f651378c9",
+      "bytes": 744,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1e05b4aa89ca0dfdf97c50377bae048f82013e08"
+    },
+    {
+      "path": "hqa/session_structure.py",
+      "sha256": "51f03977ad69aca660da5fd8c482619a3ae2098ec7e44a87292890381fe27951",
+      "bytes": 13568,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "9ab383dd8ca26316ebd9bc2a1a7a7586c03cc103"
+    },
+    {
+      "path": "hqa/signal_watchdog.py",
+      "sha256": "4d8f13ad2e925bc402091f7b36bd19672ae320751f5fc35502813876d8a05695",
+      "bytes": 8209,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f6d8c5561c2bc6eb41e841167492598aa8dcdaa0"
+    },
+    {
+      "path": "hqa/signals.py",
+      "sha256": "ffe0b2d8068613cc9bcdf41c7e6fddb973d5f1bcdace9c065014c7d1cd65960d",
+      "bytes": 11448,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "237071ce592eccff3a5b50c800f1ee3c1ec245c3"
+    },
+    {
+      "path": "hqa/trials.py",
+      "sha256": "7577c12c935ce1898d8d38f4ef26c610bc9daba8a991aac0667e7eef919af494",
+      "bytes": 1700,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "b6482ca79e4deab413cebd27b4d16a94350e978d"
+    },
+    {
+      "path": "hqa/weekly_review.py",
+      "sha256": "69515652d6bebba4c0da2729982ddf1a5cb288ed7bea490e1562be9096fc286c",
+      "bytes": 16464,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "93a1d664c154f12c58fb40b22d36160f9b4503a2"
+    },
+    {
+      "path": "hqa/workflow_authority.py",
+      "sha256": "78c49c5fe1be922c725975a70612babe4b23fd24c3ac9b466274dd3cc57deca6",
+      "bytes": 127355,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a7803a671b837ced54aea11fe190c4ed073e3e09"
+    },
+    {
+      "path": "hqa/workflow_authority_cli.py",
+      "sha256": "f183ece48d2cc3dfae3b1b62aac6a8f918d78933dac6736e9e490ac962a02841",
+      "bytes": 3812,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "99e879e319c17e3dbc0c2c838d3a0445ac380ddd"
+    },
+    {
+      "path": "hqa/workflow_contract.py",
+      "sha256": "77012188c20bed35230c70025f98e8d9c37d32cac1556f6b4c400ede13ea4c5d",
+      "bytes": 26578,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "903267209c83ec5e3c785ec7bf406e5474addb41"
+    },
+    {
+      "path": "logs/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "native/intent-payload-crypto/main.swift",
+      "sha256": "e69d0edca8893b3983a911bade2116a4754913a0462d1ad6071d6b8bc59644d4",
+      "bytes": 12368,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "78856fc379bee89734d25aff7b5e8945f793f69c"
+    },
+    {
+      "path": "output/grok-bot-team/TEAM.md",
+      "sha256": "95391c7ff665cec45f69fe7e70dfdd892aa3e5944f38c48102d9b2a872114c23",
+      "bytes": 9346,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1ed838fe52bab86d38b059e3070efff51a9bf910"
+    },
+    {
+      "path": "output/grok-bot-team/continuous-routine-prompt.md",
+      "sha256": "94c2214e074f54346e74469b21d1eccbd2f344241c2a38de2c82b051af1b2534",
+      "bytes": 8095,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "ae8a7de265f7e84735d4a094756abd07e79c6c3e"
+    },
+    {
+      "path": "output/grok-bot-team/daily-routine-prompt.md",
+      "sha256": "c98d56ddc2930a9e7116f82fe3719e6ce84bfe1093e8da1933e72344573adbd2",
+      "bytes": 5800,
+      "mode": "100644",
+      "source_relation": "reviewed_overlay_or_public_derivative",
+      "source_HEAD_blob": "a06dd54766d5d30567cee490bb4d8ba0cca0773f"
+    },
+    {
+      "path": "output/grok-bot-team/phase2-public-price-pilot-prompt.md",
+      "sha256": "26e3514102129e38f6417eb7b72bc37b9a5a0a21abf09d3d8fa6eaacaa2851e5",
+      "bytes": 1662,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e28fdf7596bb50feae502e6f139cda97a6256fb7"
+    },
+    {
+      "path": "output/grok-bot-team/phase2-v32-director-supplement.md",
+      "sha256": "258c3f93f1c8a4e289916eeb062f0fd4aaa89f2748f36171bd368d16c3363f1e",
+      "bytes": 1516,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "c53a6149d251d456a2f33a8d82ff2382ba163b35"
+    },
+    {
+      "path": "output/grok-bot-team/roles/01-research-director.md",
+      "sha256": "cfd62e6d2eeb47e6972633b7fd91cc7b0606d56bdc7588966d1ec074c9fb345a",
+      "bytes": 7472,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "c457776aa2cf5fb2b02d549c3bf76d96d1281e4a"
+    },
+    {
+      "path": "output/grok-bot-team/roles/02-market-observer.md",
+      "sha256": "a50a91805d5d6002a40f9836e9311b2030d51d60a2b41c4077c8d153f52b7c82",
+      "bytes": 1514,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "3949b3f7048e3733bca75ed21e3a6f0cfd696dcd"
+    },
+    {
+      "path": "output/grok-bot-team/roles/03-paper-researcher.md",
+      "sha256": "2098db13a2c3022fc0c14152f33d8a62d6ccafd33d422c0c7dd36c6456c9ef93",
+      "bytes": 1446,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "93d0cfccc796aa1ef90abcce277396fcddd07f5c"
+    },
+    {
+      "path": "output/grok-bot-team/roles/04-open-source-scout.md",
+      "sha256": "4a845863c4a7a801e06acf97fed26a445371384693d97a5053e116dcc4cefdbb",
+      "bytes": 1445,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "939722065ad7ff7ea4d9e931e2ad9b89aeba1bdc"
+    },
+    {
+      "path": "output/grok-bot-team/roles/05-factor-engineer.md",
+      "sha256": "db91b25405258e8bb29a341abe6876d7038c79c31c96e90a084146d9324c1e03",
+      "bytes": 1561,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1cda2f1a5dbeed605e221f5ba7d641013bd6bdb7"
+    },
+    {
+      "path": "output/grok-bot-team/roles/06-multifactor-researcher.md",
+      "sha256": "00c060dc8b0d652c4496db45f370c2b0507c4e75067fd65ab25fc0badc1b0284",
+      "bytes": 1592,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "bea2e3eeeb072e05438f8b2364d3ca6daf20d9f1"
+    },
+    {
+      "path": "output/grok-bot-team/roles/07-independent-reviewer.md",
+      "sha256": "8364bba19ee9109f71d2fbb7f0b9d22e333b5801e7faf2a69bbc65394506c454",
+      "bytes": 1625,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "c1e3a49ada10f362850e97871146ed1e4124cea3"
+    },
+    {
+      "path": "output/grok-bot-team/source-list.md",
+      "sha256": "d420e8e8f2bf1067fc2d4c5410203f65fa92ca5633dcccd4bf33a35105018cc1",
+      "bytes": 4458,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "0773ea8fc336b22b93e2ea9a00bf7855987567e7"
+    },
+    {
+      "path": "plugins/hermes-quant/__init__.py",
+      "sha256": "305a968c176c7ee350331fe3d514b50a219386b195f5b4e4a31eec67019ab5b0",
+      "bytes": 4655,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e333756eef4540f8d2afd8f18d6196d6ff2133d1"
+    },
+    {
+      "path": "plugins/hermes-quant/plugin.yaml",
+      "sha256": "5360d53d9951985654b8c140153ce76c4aeea63df9faa1187c9227001e40a9e4",
+      "bytes": 201,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1d0c8672d467c1b3f46ccc3319cf112a807a0d22"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "a113d8149f489a148b23dab7c5ea5539e83f87ccbc2494ef0f50cbae4e447408",
+      "bytes": 525,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "aab44ed8b1e5bfbed939d7b384858a19880b5557"
+    },
+    {
+      "path": "scripts/activate_native_hermes.py",
+      "sha256": "4f2f2b29f85181a9b12bd2b82cff71c085fd6036ef057a309711ee66f74f934e",
+      "bytes": 8015,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1f2ab5cb852095386d6f10e84c34cf57ea2ee1d8"
+    },
+    {
+      "path": "scripts/activate_native_project.py",
+      "sha256": "675cde3e9a5bc51f11956ae9a72c02fa2f2cb50fe9d0ba5dfd137abe5c8ef956",
+      "bytes": 3394,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "fc8f6d6f12470243b25365076288dc6e07de693a"
+    },
+    {
+      "path": "scripts/audit_alpha_reset_inputs.py",
+      "sha256": "e5e84de8411a249c6b80d7f90024beea9fc10fa5e86f146d1a7f9f22b8079791",
+      "bytes": 6922,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "4585fc2acb3a6494832a04f1cfce8c8325483a4e"
+    },
+    {
+      "path": "scripts/build_intent_payload_crypto.sh",
+      "sha256": "a2144ef33ebcdb78e33b59c5f101a9d6888a6c6cc7cdc0521bcc89cbc3eb5762",
+      "bytes": 8563,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "9eb9038d7b6ae2e733939e7b54f90ca1c0620e11"
+    },
+    {
+      "path": "scripts/complete_hqa_gate.py",
+      "sha256": "adab6b91ad37574d6940f5e3b502e4c326f9c052818579c02996b4b75bd10d8b",
+      "bytes": 65975,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "896524b80b821b985a4aa4b959401caa18c8b4c1"
+    },
+    {
+      "path": "scripts/configure_native_model_proxy.py",
+      "sha256": "eb3b521b758084d204dccc25cb94d1c4225b279357c26366953b771454cba062",
+      "bytes": 780,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "48319adf86dc079682e8674841b6c4a4b89e7436"
+    },
+    {
+      "path": "scripts/hermes/hqa-aihot-alerts.sh",
+      "sha256": "5240d1521ccecaa916c0beca102ba5d8764416d8d3768fadbe4d0cf356874f58",
+      "bytes": 271,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "95377170a1ba4c8bbb298208b7a7c01702375508"
+    },
+    {
+      "path": "scripts/hermes/hqa-artifacts.sh",
+      "sha256": "03a8f8a248ea7f3d42596a0280e9b3fec2178c7eb69cadce8f5c5900febac4b7",
+      "bytes": 195,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "94f951ea4aec7188d48379eea7cc79ab180e22a1"
+    },
+    {
+      "path": "scripts/hermes/hqa-doctor-watchdog.sh",
+      "sha256": "dcbdbd78df5358e03826b31e3a399aa49a3797d8d58308e9127aed6987429a83",
+      "bytes": 419,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f2e1ac805d31d785fbb9479515e8768deab24892"
+    },
+    {
+      "path": "scripts/hermes/hqa-full-9h-daily-close.sh",
+      "sha256": "c2db1d33e04a3c8a01527633dbcb07d74561fd6c3b64160b4d3036d8470132d4",
+      "bytes": 523,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "93b0474ca8a9bc028a5c5dcf880347491a873a7d"
+    },
+    {
+      "path": "scripts/hermes/hqa-full-9h-freshness.sh",
+      "sha256": "78a2c77e2f512d4a4d3dd9da233d752d11c8dc1cf6a53ccc97ed89f1843affc9",
+      "bytes": 319,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "af38f495a2cc31a484eddf1444cd246b552bbb3c"
+    },
+    {
+      "path": "scripts/hermes/hqa-full-9h-notification-drain.sh",
+      "sha256": "1ff3aac7f30465168707908218ff82d5eb10bc68e2ebe4cfb0bf20eac5f33cb6",
+      "bytes": 333,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "36b4a4b5e29c07b2c3767e56c34ef54e01d6dd8d"
+    },
+    {
+      "path": "scripts/hermes/hqa-full-9h-weekly.sh",
+      "sha256": "259e7b219ad5949cb809dbe0b23b67eabbd5051acd4862e38017aa84ce9ff34a",
+      "bytes": 323,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "875cf3ac62735aeb34708f5008e22e73f199c14d"
+    },
+    {
+      "path": "scripts/hermes/hqa-hermes-command-worker.sh",
+      "sha256": "5ffd1fdad7959696ce10ae46538a17ef7f85e9039ba0e237bf3f9c1b8b0bb286",
+      "bytes": 1932,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "0e950329e50970ac5c479099d7489c7655764c39"
+    },
+    {
+      "path": "scripts/hermes/hqa-hermes-compatibility-watch.sh",
+      "sha256": "904ee68e5e5035fff4ad12357c11577c7195683911ce6df225640d16aab0966f",
+      "bytes": 2275,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "6c9df333fbece0db3157c62e4e4f287ef949dbee"
+    },
+    {
+      "path": "scripts/hermes/hqa-hermes-update.sh",
+      "sha256": "dd00f0cad7617fb170ea5ac0a92005e846f08b9ec3e3e7424212d672eacfd3c2",
+      "bytes": 465,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1b1d315017b0148ea4ed3ad6646727f907142a3e"
+    },
+    {
+      "path": "scripts/hermes/hqa-intent-payload-reconcile.sh",
+      "sha256": "ea44c69b0cb25ed7d89ed45e85eb2bb65f4bd4b56cd8407b4e581ff04ef08be0",
+      "bytes": 192,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "0fb9b5cef696923f965c8a2a93cec599563aa46c"
+    },
+    {
+      "path": "scripts/hermes/hqa-market-foresight.sh",
+      "sha256": "75263888857a168f092a164f0cb865a3e320b57e79eebc2921aba79c7c98476f",
+      "bytes": 218,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "3e7d71b1cde86a035d291f38c3d2113e3b257b0e"
+    },
+    {
+      "path": "scripts/hermes/hqa-notify.sh",
+      "sha256": "40d0614fd144dedb566cf6854c8abecbf0b56d82a74c7060626501234efb43cc",
+      "bytes": 1958,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "eda6d1d9e5c347b81069cd0f8ad54e889fd3d68b"
+    },
+    {
+      "path": "scripts/hermes/hqa-opportunities.sh",
+      "sha256": "cc8e6737e29f723a9c170b7e2e7bb17bb3c5bca404bfab1775e127edde2dcb08",
+      "bytes": 213,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "b0351d343372a66a81a0f03f5e1bcb9f0f796f0b"
+    },
+    {
+      "path": "scripts/hermes/hqa-options-collect.sh",
+      "sha256": "c9894a788bcb38aaedb5534a530f3f68787a62ac8b27f6c56329194d06ecc26e",
+      "bytes": 1701,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "ec4f88b39636767959ac81facbb668432481f179"
+    },
+    {
+      "path": "scripts/hermes/hqa-options-radar.sh",
+      "sha256": "2eab10e489fa5653302ef23c425d7f3c408515ac9497f90453c5d455bc677f30",
+      "bytes": 271,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "c286fb27a8c2e08f782bd2f1d9527c1a3b80c38d"
+    },
+    {
+      "path": "scripts/hermes/hqa-options-research.sh",
+      "sha256": "f0a12bf487a1aa8c1c2358abce3f1a4b56eef63dc681fc82a18183032ca8dd45",
+      "bytes": 659,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1488ab6619d96f0bb204c015bb907a3261eee597"
+    },
+    {
+      "path": "scripts/hermes/hqa-paper-research.sh",
+      "sha256": "8726bc6e8d3a2cd46b1a8840c4bdca58fc92cfdb1e8aedda0f50c1ad3777a320",
+      "bytes": 1365,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f82dca67b574909659a0b7258b5912a5d395496e"
+    },
+    {
+      "path": "scripts/hermes/hqa-platform-runtime.py",
+      "sha256": "b18f7a6546c9c50a64570160c2c91c65d84bc2f7c69b731c621ca722969c2c00",
+      "bytes": 19624,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a02274c4475121ccc6f4065e1ff197330decdc64"
+    },
+    {
+      "path": "scripts/hermes/hqa-portfolio-risk.sh",
+      "sha256": "a03a0e09b47ea3cd981a933c2704272f13aa269b326a698f73165db0a4ba43c9",
+      "bytes": 282,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "8e629bb61ebe61378512a22d2da6215c2831e95b"
+    },
+    {
+      "path": "scripts/hermes/hqa-prediction.sh",
+      "sha256": "dcb911433960872a94a3ce3115728e416f97f1a0e0ed07d2cc9b4dc5df3d8dc4",
+      "bytes": 274,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f11afde88026f89708927176a5647a00e59d6645"
+    },
+    {
+      "path": "scripts/hermes/hqa-premarket-digest.sh",
+      "sha256": "4a42fc2b72f38f7cd25c5741e6685bc74b02e7d5601385ca08d4a5b452d32373",
+      "bytes": 270,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f9c1629c43a32ac7a3c086f56ea8aa684a1fe311"
+    },
+    {
+      "path": "scripts/hermes/hqa-quant-readonly.sh",
+      "sha256": "c0117aeb5b2f1e732b2a31b7ccd3f46c796e45c2e082375d1dccef5c9a22c882",
+      "bytes": 2580,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "8c555a7c201dfb64cbe5c02d75cc72e0092d6bc5"
+    },
+    {
+      "path": "scripts/hermes/hqa-research-task.sh",
+      "sha256": "255d83dc38ed5b255ec0a421b9ee08815b2263443a14ec6b00bfb8a063992050",
+      "bytes": 305,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "d782bb4a35446db57cd3bdf8b862092263d0cb69"
+    },
+    {
+      "path": "scripts/hermes/hqa-signal-watchdog.sh",
+      "sha256": "7d383415658ed9a0611889ad00faa07d1875bb5ee76ce431502958c043649ed5",
+      "bytes": 178,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e7e407dbc7d7ac8fc7f75199422ab0e9800df8f0"
+    },
+    {
+      "path": "scripts/hermes/hqa-weekly-review.sh",
+      "sha256": "66a4fb154bdfd23c35c73aa4c3096dae3f4fe35d3348bfd5e5e7cd6696242c16",
+      "bytes": 223,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "4038725161c4a56532be3bc99f82e9f99ed6b1f2"
+    },
+    {
+      "path": "scripts/hermes-update.command",
+      "sha256": "61c3d0258865d9957cc653a72b765973a8a73e404d1aca3be2651cac872e25aa",
+      "bytes": 2575,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "bfc76eae3a64ed618a9d0df711b5643ff48e84fe"
+    },
+    {
+      "path": "scripts/hqa-company-research.sh",
+      "sha256": "c2155fb10c3228effb9a3634d63642df5c943f08fb5f126e549319aaf2d11499",
+      "bytes": 1907,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "c6caa3cac898cc6bbbc615937f25b2d449c330e7"
+    },
+    {
+      "path": "scripts/hqa-daily-reconciliation.sh",
+      "sha256": "72a3d58ffac91b87d011e6a265c2747c0c6381b42f916bef9b1543b3b1410fb1",
+      "bytes": 2039,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "6545184b26ff13f35e92676f8d0150cd3e53b186"
+    },
+    {
+      "path": "scripts/hqa-research-intake.sh",
+      "sha256": "57c1dfba6c1cc029b8c7ec20e02661df15548d96dc7d33b3c7c0bc00a2b644cf",
+      "bytes": 1970,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "7cc5aa1fc8710c963a7ef240a05e0b38e712396d"
+    },
+    {
+      "path": "scripts/hqa-strategy-library.sh",
+      "sha256": "d7a79b63108053a6a635f0f56655483f50111ece477e02fc5ed1ce89612cd649",
+      "bytes": 2100,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "8d1099edfa3fe219b95b178f0579d54545ca9e40"
+    },
+    {
+      "path": "scripts/install.sh",
+      "sha256": "c73aaf245b68287a2defce3120909f315913589f2dff51e5db82cd5ecaf9ccc6",
+      "bytes": 32224,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "6c509fe145d40e9ce6b341dfea3a736172f44e67"
+    },
+    {
+      "path": "scripts/install_company_research.py",
+      "sha256": "1e2560af4c16415c7c82c38e85af8aa383bedc8fd507d9e2a4c11839d7ad0ed8",
+      "bytes": 1909,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "2708ae860b444698efc695ecbca9b601af530deb"
+    },
+    {
+      "path": "scripts/install_native_hermes_plugin.py",
+      "sha256": "1b039973b589dd94f9c70a2067e770dcee5a5e9720b1cb5514e6bf39eb489a41",
+      "bytes": 1400,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "00eb3e9cc5db80b44857d35aac41dadf429b9ff6"
+    },
+    {
+      "path": "scripts/install_official_update_schedule.py",
+      "sha256": "e31f7b84af7e05e1e35849dac8d3004ba10f50e24748e6b02190b24bd1d10a9d",
+      "bytes": 1470,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "c3e5a55da08c880bda2abd342f0e00e96c82669d"
+    },
+    {
+      "path": "scripts/install_options_collect_launchagent.sh",
+      "sha256": "48eaf859976a579288ded016cedf5cf263c626cf07845e3188b2d3039c1ae0e3",
+      "bytes": 1759,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "ea7b52f3cdb3c5b576e29c46e476d8f3cf7270ec"
+    },
+    {
+      "path": "scripts/install_research_intake.py",
+      "sha256": "f1cdadfaa12873fd28f45eec1f2650c95bbcf8c3196d632c85863a6c42f8a579",
+      "bytes": 5502,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a1d2d40c366626e18d381fdb5cc63959e5a13b4b"
+    },
+    {
+      "path": "scripts/install_strategy_library.sh",
+      "sha256": "e4debd196114238a3e030583f2836cc0ca40698a912d804d0a292864e801b323",
+      "bytes": 3249,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "4ba336349465026c1460f31f0e3b2522983a8922"
+    },
+    {
+      "path": "scripts/isolate_native_gateway.py",
+      "sha256": "dabdcc220073c002b23d8290873099884195ad252cf795c2b263e590eaf88e71",
+      "bytes": 1495,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "23faa88906cb2ff6c1ae9462c516dae96e6848ad"
+    },
+    {
+      "path": "scripts/launchd/com.aiquant.options-collect.plist.template",
+      "sha256": "f2cf62348595c52287c76790b2d69130c3a6dee31260865d60033105b89ae984",
+      "bytes": 1946,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "5b4248b523241c59dec0d9bd6269b6343dbf7020"
+    },
+    {
+      "path": "scripts/native_hermes_smoke.py",
+      "sha256": "48934c1ac1a5d4a25ca864a3763684c236b4e047eadfe67e3e9fe1a8e0daea61",
+      "bytes": 3748,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "866961a9ea00360257418c02048279cbe3ced05f"
+    },
+    {
+      "path": "scripts/prepare_native_hermes_home.py",
+      "sha256": "73fa0e33926925310b7c1c62f00e86dadf92a04b6f3c996d2a3daeb2180eb695",
+      "bytes": 2887,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "ac25a68780e55cd240c5061ab7b08fd2001bf334"
+    },
+    {
+      "path": "scripts/preserve_native_skill_overrides.py",
+      "sha256": "41a03ccd40281ccd7ea6b02bfe6cfef7ae85c51c8a42200f80f6ea2c96df3d50",
+      "bytes": 2906,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "69c1cc4a9376390963a4b29fb30c97272a26e6ab"
+    },
+    {
+      "path": "scripts/verify_agent_v02_backup_restore.sh",
+      "sha256": "92399a077e0298f8cc38005a1f05d18609a87feef7fdabcc0ccb09433f9c2300",
+      "bytes": 743,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a18ad9bacb3f656cd8f5a686ec9a095aca425e36"
+    },
+    {
+      "path": "scripts/verify_agent_v02_complete_hqa.sh",
+      "sha256": "8b9a89f1665db7d080b0df3a242de43194dcb51291a33c9ae3a77ec282169d67",
+      "bytes": 1289,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "147dd8dfbbff35c03858ee167b91f041d0c01e13"
+    },
+    {
+      "path": "scripts/verify_agent_v02_focused_safety.sh",
+      "sha256": "5614e59f6a704c1df28e343197de1231ff20e72db0f35d991bd3e448c91f3b01",
+      "bytes": 11723,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "20a473d9b2430de57e664d83f9b1401e04466bc4"
+    },
+    {
+      "path": "scripts/verify_agent_v02_noneditable_upgrade.sh",
+      "sha256": "62be5a50414368055e35d5f5d73c75df36824df749ed5f5ab09084932da3a160",
+      "bytes": 9187,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "0e877975a9c065c7bd9e8f7b68f997a001713547"
+    },
+    {
+      "path": "scripts/verify_rehearsal_review.py",
+      "sha256": "462a6eff3790f1a7f8825a651cf1b180867909564b249551c0c18d1ca090f51b",
+      "bytes": 16473,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "4f0e34d2a381d3a4bf568af992a300b8954aace9"
+    },
+    {
+      "path": "scripts/verify_rehearsal_review.sh",
+      "sha256": "5a289ba84aeaeb8c19d14673f190a5c178e813514fd4d1be2ab1b0ac511e4f3d",
+      "bytes": 806,
+      "mode": "100755",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e3314c251429073d14888751f856cbde94d00439"
+    },
+    {
+      "path": "skills/hermes/hqa-company-research/SKILL.md",
+      "sha256": "3e0be08465721d458981df949a352b1b35c741fa67527e31ffc199ef722391e6",
+      "bytes": 3655,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "c9f1ef6d8b896e81eaeba95cb00d423a0451e501"
+    },
+    {
+      "path": "skills/hermes/hqa-quant/SKILL.md",
+      "sha256": "d0c629c795b6d14daeead5f48d4d0ead11ef39671c7f9960dbb39d32343f1ba1",
+      "bytes": 29786,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "2ff4c4eeba4af70ebe832909c081331f2053668a"
+    },
+    {
+      "path": "skills/hermes/hqa-research-intake/SKILL.md",
+      "sha256": "faa63932561a75eb704ac9a34cd47e690c80225db751b564d9eba4c34bd4d0b2",
+      "bytes": 5384,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1f360cc6b3ee80992d8e0885ede405773ba02020"
+    },
+    {
+      "path": "skills/hermes/hqa-research-task/SKILL.md",
+      "sha256": "bd27580053493f76b30abf3ff23e5dfb5108b098ed7d124b8e58423f8fd766ca",
+      "bytes": 2113,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f56327b42d376410d53bd386f0299afd82b77f48"
+    },
+    {
+      "path": "skills/hermes/hqa-strategy-library/SKILL.md",
+      "sha256": "b229dae11b34a1ecc55697ea99b553d6b0ec93f21b56d26ebad55c5812c34b13",
+      "bytes": 5531,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f1569e39038e80da6e31776546ac5f0b3ad62944"
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "d1218ae490425747ff265457ae5482acecc37420988f2b583ce44893e0184341",
+      "bytes": 1125,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f06ef6bb43639f79237f2f330bb71015edcb25e0"
+    },
+    {
+      "path": "tests/test_agent_workspace_actions.py",
+      "sha256": "eeb1cdfe7e4be46d9d841bcd3f4ccccdf9f9e325eff3b962f12f5a8de5be5e8d",
+      "bytes": 32322,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "20536c421b72e717159984fa9b7403e2bd0e8de2"
+    },
+    {
+      "path": "tests/test_agent_workspace_contract.py",
+      "sha256": "1c13a0060b3d2a4ca96b9885b62651223840e5f57fd2aa7f902e26cd8e357636",
+      "bytes": 30376,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "80690b8a18eda19a402dc2f20f815573b6f6ebee"
+    },
+    {
+      "path": "tests/test_agent_workspace_model.py",
+      "sha256": "10cc43ac8eb85182d8d5f5c5e150afc406e8d2ad463a47494216789b069a67d2",
+      "bytes": 37453,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "240a80bf075e94905ca244b6f0050a7d3e8d9891"
+    },
+    {
+      "path": "tests/test_agent_workspace_security.py",
+      "sha256": "716b2f57701352790216757ed1c15aefae5df3994670991b3255649054ba0c3f",
+      "bytes": 22136,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "da19d170e9836f3f49bfcd1cd2e8e515d78a5a41"
+    },
+    {
+      "path": "tests/test_agent_workspace_states.py",
+      "sha256": "3a843552226af3130305380c14b48377cc0d82c98bc8cbb8855fc4e90e6f1437",
+      "bytes": 8228,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1a40c58284046908022f0b6d19db3b3f084fb124"
+    },
+    {
+      "path": "tests/test_aihot.py",
+      "sha256": "0d8dbd72bfa56eae18e2ff8a651fb3de11f404a23af371c40d4f29306b5408dc",
+      "bytes": 1421,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "6e369fe4bd4e3e642eafa52a8afd4dea9b1c691e"
+    },
+    {
+      "path": "tests/test_aihot_alerts.py",
+      "sha256": "53f081c7b51d9f241cf2830b0fb89ae0da28ef443865d630ed04975a6a5e5676",
+      "bytes": 2047,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "2ab3073aa96969495d9037e8becf9b65fdb503e6"
+    },
+    {
+      "path": "tests/test_backup_restore_gate.py",
+      "sha256": "29d9df2255ddd4a87ae8d721adaec3e633d2055f536ba4479ab78125362e097b",
+      "bytes": 8382,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "4a68984a989bfc7c190ec5a651f4fa44ec382d7d"
+    },
+    {
+      "path": "tests/test_business_schedule.py",
+      "sha256": "95986df8ba0273bf8ec88e8bfb4aabac96e24b672537234a3b1b8fef77bd8682",
+      "bytes": 757,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f53a4e56f1f9262cd9a8339156ea741f0e55989e"
+    },
+    {
+      "path": "tests/test_chat_research_cli.py",
+      "sha256": "cce0afcd88aeaa4b91b97760da2bc4779ede1aba5dde0ce06811ae49c2b8ba6c",
+      "bytes": 6883,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "ee313f6188a68782a4e433e9efee98bc1bd0c3f9"
+    },
+    {
+      "path": "tests/test_chat_research_workflow.py",
+      "sha256": "7f412e4236f048583737544f02efe33548df2bc21dd4898c93b0ea21fa02f326",
+      "bytes": 31317,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "210069629f2226d2239801f2005074fe256f6102"
+    },
+    {
+      "path": "tests/test_company_research_install.py",
+      "sha256": "c20ab4004c8696d03e86f63e4c623333a8e9f6839d315266008ffc139a49fdde",
+      "bytes": 2030,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e12546b99df1a90a17e04fbe652def5715814a34"
+    },
+    {
+      "path": "tests/test_complete_hqa_gate.py",
+      "sha256": "1b6bbd08eeb71261142f498c5f5ceccbd1674bc8b045f0e6f2feae98026f0b1d",
+      "bytes": 19916,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "7ef3d465bc364f0bbcbf3b7ba244467f0b65197b"
+    },
+    {
+      "path": "tests/test_config.py",
+      "sha256": "5e63dcd8a9dd1f739a22db4ba5aefb6c25c53fad6e999fd8b0f94581c0734000",
+      "bytes": 7818,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "87cc64ff620548a38f6cd63d9d8d42c1f28275c3"
+    },
+    {
+      "path": "tests/test_daily_reconciliation_script.py",
+      "sha256": "5c9e9f2c2bd38adc00045189939156a01e835540ede9ce07c5a1edb81350110c",
+      "bytes": 2008,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "90ef59c993945a06d8dc3c8b1804a794285910f9"
+    },
+    {
+      "path": "tests/test_doctor_watchdog.py",
+      "sha256": "d538fe2bee902362b712839c905bc4bfcf1818bfd18ad45ee3b4f86e8c7f59cb",
+      "bytes": 8881,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a3602328c98769fde3bf8295163c72e8591237c7"
+    },
+    {
+      "path": "tests/test_focused_safety_wrapper.py",
+      "sha256": "31e931c596928d0ac27506bd4524784085b31b19bae8d31b1c99e9bfee6ffd3a",
+      "bytes": 21888,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "0b83e9cd9ce966537157834844dc7614b6318284"
+    },
+    {
+      "path": "tests/test_gate.py",
+      "sha256": "d760441cc8f5e6d839cc05cb8f16d8ba527b037e6c4d0779006e9e8fe211e681",
+      "bytes": 2169,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1da6815a7749c795bb624fcc8247f234eb25db58"
+    },
+    {
+      "path": "tests/test_gate_cli.py",
+      "sha256": "ebde08e1ab1d1802052a7a22e448e2b35f45b612e76e6aeb6baf24c78dad0043",
+      "bytes": 468,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "df9ba07cd6b3b79aa89ae09fba0cc36f849af547"
+    },
+    {
+      "path": "tests/test_hermes_artifacts.py",
+      "sha256": "ff14a4c43487f4dadf64b14cd157ec3436587b1ac81e1fa46594edbecf759f66",
+      "bytes": 18199,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a76bbd9ef135b2f18762a09da2da1d9078b0929b"
+    },
+    {
+      "path": "tests/test_hermes_artifacts_cli.py",
+      "sha256": "37b47c999f986c079ecf453edb02280e8564208c26da0fbfa855f2ce205f7163",
+      "bytes": 1452,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a370691a9e2c9907050cd26606ca54ac87517736"
+    },
+    {
+      "path": "tests/test_hermes_artifacts_v11.py",
+      "sha256": "3ea77b41e1d8b19bc53cdfc139cbecd00deaa37396a4d7fdda7c211cc873fe16",
+      "bytes": 5680,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "cf759d650a96668870684e99758eff965c087058"
+    },
+    {
+      "path": "tests/test_hermes_capabilities.py",
+      "sha256": "206062aa4cc3b0dc75c933806f03c7902589160855841cde271bb88d7c3c3659",
+      "bytes": 7963,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "6161384b6fb21df2e6dd87e4f2f83d955b6ec6cb"
+    },
+    {
+      "path": "tests/test_hermes_capability_cli.py",
+      "sha256": "02bda95ef17bdff3f4ff35aefd82c69005a4b4a4f401053eafd1ce3b79b15a07",
+      "bytes": 17810,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "bbbfd64985cf844a471c87ea00390b34efe5d5a9"
+    },
+    {
+      "path": "tests/test_hermes_command_worker_wrapper.py",
+      "sha256": "34077e77d5163d38b1d8ea582d6c9d5880da6ee778e6cdef556f824714db68aa",
+      "bytes": 3497,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1434c867bef10232c2e5c0280e0ecacdc32d38e5"
+    },
+    {
+      "path": "tests/test_hermes_compatibility.py",
+      "sha256": "5f85b291dd7d05d32614630f20845c85fe9d6874532c7d870a409b10e4420e0a",
+      "bytes": 71175,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f325e3594bf0d9826a7740a657151bad8c7cd492"
+    },
+    {
+      "path": "tests/test_hermes_managed_session.py",
+      "sha256": "ab4850bfbb218cbfca1c69e736b84ab5c6b21a753d8ce8dcb1123045dff3d7c8",
+      "bytes": 10681,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "3426a8d27a8c4e556a0d8585534567754c0be490"
+    },
+    {
+      "path": "tests/test_hermes_official_update.py",
+      "sha256": "f86405c74458ceb4852db5b9810deef3a1f68ad97ab7de8d7aacd486b2068dcc",
+      "bytes": 4046,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "bd0e67e0b7e6fc821a2f77cd32f3f46a2bee3c00"
+    },
+    {
+      "path": "tests/test_hermes_run_acceptance.py",
+      "sha256": "f6d575b9498656944fb89d46d4d3a6c2f2d430c4f261af6904a53a745b7a8814",
+      "bytes": 20527,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f842aed99afe18e54aee44993a25fbbb85602939"
+    },
+    {
+      "path": "tests/test_hermes_run_acceptance_live.py",
+      "sha256": "503142dcf066747ddda8c65a164f498074d56a4a1aeb36cbfc2bd5d315042f75",
+      "bytes": 47218,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "d4299105fef3c83c594160a3f6124ac768dc3d1b"
+    },
+    {
+      "path": "tests/test_hermes_run_adapter.py",
+      "sha256": "54195e461d0df7538062a218d266a7f55582b3e7be1b1cb53bed52f68c6a1f12",
+      "bytes": 42212,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "7885671256bd21a8d5df44af74eb0612fb68b031"
+    },
+    {
+      "path": "tests/test_hermes_run_cli.py",
+      "sha256": "b2d37aaff62da72b1bd9e55d7322235c8b7313f2157f00ef05d8156ba4bdb86a",
+      "bytes": 14784,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "fab814819cdfc72e8d9db8f506ea5d04bac2471b"
+    },
+    {
+      "path": "tests/test_hermes_update.py",
+      "sha256": "4be92416b568f5f684cec50e4180129a5ee49b6083677e324b1f99c10a204b88",
+      "bytes": 17492,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "4caadee3269de9ceb3637bd04b52e67c0bc87acc"
+    },
+    {
+      "path": "tests/test_hermes_update_notifications.py",
+      "sha256": "12c33a07a931b85294e4241f4c19a91252cd0855cc8f95f0459122b122ba5a08",
+      "bytes": 5128,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "32243ee0e84638e565dd785b2a944cb0465b859b"
+    },
+    {
+      "path": "tests/test_historical_risk.py",
+      "sha256": "376b317ea3796d8f239836c1f80b2661afcce4ea57c21cef574093e9997e1e9b",
+      "bytes": 8692,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f7fc3e533fc7b9c429e66dacf71612c73d059753"
+    },
+    {
+      "path": "tests/test_holdout.py",
+      "sha256": "41570f76f263a657b7def7fcb488a1ad043e27a5cde8b15d48c07f0cb117409f",
+      "bytes": 1529,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "9ae3c05a116beea5a7845f5b947c744c536bec2c"
+    },
+    {
+      "path": "tests/test_install.py",
+      "sha256": "bda689891198bcb1788f852c96f4baa87943b57e902f2d29cf24d3d5c1d66fbf",
+      "bytes": 87224,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "513d4f0baa745bd745eb613e77b69a971a469f13"
+    },
+    {
+      "path": "tests/test_install_research_intake.py",
+      "sha256": "0d8cd309289c621569ff3af42657b00891ce9f98c94a6067e034ae2738e6ae30",
+      "bytes": 5645,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "66edb9c698d432860d23894166aecba4c6dda835"
+    },
+    {
+      "path": "tests/test_intent_payload_cli.py",
+      "sha256": "89e89d4c8b9359b4716840b999b74a7c8b5197f31f09e3dd4f880fe9232ebbb2",
+      "bytes": 8620,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "b19c05d3613239dc7942c1a45a8a4f48c6793e78"
+    },
+    {
+      "path": "tests/test_intent_payload_crypto.py",
+      "sha256": "aee0d7ec866e75d5daa3827872fb5d85d80f24a73730518679cc9f1a67f8776e",
+      "bytes": 11229,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "c05640e0a06686a56b9eba58b546e69c9de6652e"
+    },
+    {
+      "path": "tests/test_intent_payload_helper_build.py",
+      "sha256": "4b785e298415360389e914e5508fd6724d901c955d458393f6e5e39f823ce929",
+      "bytes": 4393,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "239de94bfcf13ab3ec8c5669d4b4af199cbe155f"
+    },
+    {
+      "path": "tests/test_intent_payloads.py",
+      "sha256": "a5b896841e93beed4c7411ea2c5a2d3950b4c992e5d4c9961034010f6cc9412a",
+      "bytes": 34927,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "17edc3523a77fdf4243665daeac4ec429e848d23"
+    },
+    {
+      "path": "tests/test_intent_retention_cli.py",
+      "sha256": "f30cb24aae54d34909f6eb3d5d11810dfab842e082822279fb32322a9d098945",
+      "bytes": 6817,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "4da171f24b7bab7d44013ab1b0755bceeb6a15a5"
+    },
+    {
+      "path": "tests/test_market_foresight.py",
+      "sha256": "e2d5035c3e94e338ce16e411d4d23a560e6bb0340526611bf1aed7f64e66c405",
+      "bytes": 11071,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "89798dd20606e34dbe5cb979cdbf323d3e7e1b53"
+    },
+    {
+      "path": "tests/test_market_foresight_cli.py",
+      "sha256": "f65487000e835b79db346a094397a6c551b90ef9bb0af8c08e3785615df8b08d",
+      "bytes": 1869,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "038630dd89b2ce6bbfe5452e7060a60f698e6c44"
+    },
+    {
+      "path": "tests/test_native_plugin.py",
+      "sha256": "7257d4c394de94b546f5baa2bc85423d8d99a1a302718b92fd76448661a5f9de",
+      "bytes": 2035,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "74f0ae83315fed68fc0b2bbbd128cb20bd547d47"
+    },
+    {
+      "path": "tests/test_noneditable_upgrade.py",
+      "sha256": "b74251c16b3e8994ad8bd0e6d3d11ec1ee4bfa0dd17ffe6c478f008b0e05f57b",
+      "bytes": 16752,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "abc1c0a8e1eadcc9b628e6b7d0894779dabe7156"
+    },
+    {
+      "path": "tests/test_notifications.py",
+      "sha256": "da51810ae16c22486c1bb61f916ce212e55990d52aaa3236203168006a533c18",
+      "bytes": 22501,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "fc74b28fbd1da87ad28fde0f46f01b253d868315"
+    },
+    {
+      "path": "tests/test_opportunities.py",
+      "sha256": "679557d28f718a4a530e3bcc4c6f56fbd01a9bd84c7a527363070ca5709a882e",
+      "bytes": 44694,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "9bca605f05b8da9aff5aaec32b2099f0a6aa65e3"
+    },
+    {
+      "path": "tests/test_opportunity_cli.py",
+      "sha256": "67d92803aa84403c6536ca7ad9743e9e547605edc814df469b58b340638c3f72",
+      "bytes": 38277,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "4591d9da1a6b5eae3c3d024706e62067f4390aa9"
+    },
+    {
+      "path": "tests/test_opportunity_observations.py",
+      "sha256": "e6b17fa1e604241fa10aadaea58351c702ec5495e35b4beb4fefc4a8a0993d99",
+      "bytes": 10664,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "91f7632a010925e50c565bfed4c218b9da17117e"
+    },
+    {
+      "path": "tests/test_ops_digest.py",
+      "sha256": "821982d21ef0651c717b6cc3ac6132bdaae7954df948f800407c9b8dfc2b4f7d",
+      "bytes": 7223,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "741d2160102af109e9d838a612adcb5120d5eb89"
+    },
+    {
+      "path": "tests/test_ops_digest_cli.py",
+      "sha256": "6f1ce929f556d993a6592dee2a371c3784375b51b78bb89845ff58e4d9267fc8",
+      "bytes": 5748,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "f783ec3eecb6ba731819cf212e3bb28f974d719c"
+    },
+    {
+      "path": "tests/test_options_collect_launchagent.py",
+      "sha256": "b0439b12782ccab6791a23bb9ed5620207f960a470c8d3be4e272c8cc567ccd7",
+      "bytes": 4661,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "d01834cd6a3751adfe6cb1574c44557346a2d707"
+    },
+    {
+      "path": "tests/test_options_collect_wrapper.py",
+      "sha256": "322df9ed8bae9f0fef4d5322b82f276401a0f79add94da9241726b2a65f7547f",
+      "bytes": 3620,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "6d06ea1f282db554f937ac20151592d955613e38"
+    },
+    {
+      "path": "tests/test_options_radar.py",
+      "sha256": "217d428bef20cabad7de1aa4c906676a5261e3f2a1c1921cfa04af4cfecf9ac4",
+      "bytes": 5520,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e9f1317c518350f9b1f37c00f2c93336a599903a"
+    },
+    {
+      "path": "tests/test_packaging_metadata.py",
+      "sha256": "436eef6358b30172bfcecc6c37d8159b692baa6016a009e655c8c804019ae493",
+      "bytes": 3124,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "cf373984822167bb2d0808e0be74b83b2a841314"
+    },
+    {
+      "path": "tests/test_paper_account_source.py",
+      "sha256": "fccfe9b45f6c2450e067ffc49ba554cb417169c46896b675eeafae6cadbdba12",
+      "bytes": 5991,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "8f07c715429fb0de15e28c9dbb596b061c7b4d51"
+    },
+    {
+      "path": "tests/test_paper_window.py",
+      "sha256": "52248c9827d570038ad0d2ab6b420d69b5441a1406aaa00070d22b159f534ac6",
+      "bytes": 1242,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "2e2c90dfe943c74ffa5e248aa3ed0ca366301092"
+    },
+    {
+      "path": "tests/test_portfolio_risk.py",
+      "sha256": "1e1c809ca2e26d461a4694d05ad5aaf1f8ff7e7be74c2719a6ee0b07215a62ba",
+      "bytes": 32715,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "7e112a6a4a29b0d7686fbefbda2cc4e72c17273c"
+    },
+    {
+      "path": "tests/test_portfolio_risk_history.py",
+      "sha256": "e014d663c507a32422a0a1925cbdbd558a75e6f45d42d75f9a4c952b229b397d",
+      "bytes": 16113,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "595d4b159d316ee98d8495691c760b884209701f"
+    },
+    {
+      "path": "tests/test_prediction_cli.py",
+      "sha256": "dae6c5880e202b069a63ce7aa11214b01d62bd2117192a8b91e452e151816753",
+      "bytes": 12510,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "b29c543b3e20f448c4f82f2565ddbb9de50b034f"
+    },
+    {
+      "path": "tests/test_predictions.py",
+      "sha256": "2979a37ef1e7e15cbea918a4f9842d93f02ba304b45a45e58dc0045410fa79a1",
+      "bytes": 34482,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1b816ab8969ba0fd7d1e9158f55b87a113e21b0b"
+    },
+    {
+      "path": "tests/test_premarket_digest.py",
+      "sha256": "af03ee826b8211fd232773f46b9206320c64b222a22379d7bd84ebee04681145",
+      "bytes": 7554,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e20befd3d1c9754d6547915129a0fdec922bc673"
+    },
+    {
+      "path": "tests/test_quant_cli.py",
+      "sha256": "a09413f65812082a86b86886304f0e542d6e325dc6e2a02c724bae6c964db9e5",
+      "bytes": 6942,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "045d290eb9d1c3e5301d3b3b57ae8fe09bdaae55"
+    },
+    {
+      "path": "tests/test_rehearsal_gate_contract.py",
+      "sha256": "215ea370a721cb74f13f257eeaa020c00b165a65b4e26a5b4b65edf59287e960",
+      "bytes": 5817,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "20f41ca304c3a736dd9d2718a88bd6ee326a7472"
+    },
+    {
+      "path": "tests/test_rehearsal_review.py",
+      "sha256": "0a07a809103d1754c93d96a830736df06d0882f7f51497124fc0be16b43cc2c2",
+      "bytes": 5088,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "8594537bcc6c44d2a13d2bfeb9234b1beb4c817f"
+    },
+    {
+      "path": "tests/test_release_process_boundaries.py",
+      "sha256": "b8e35d23b99d093e76c14cd1e5098112c1e30b3cba211ab418a6abea03b4e140",
+      "bytes": 5508,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "1ac8505d05929274b7ece8e99994e103cc721ac0"
+    },
+    {
+      "path": "tests/test_release_script_failure_masking.py",
+      "sha256": "704848f1aadc219dc6f374316464d41783a5b096a0dd9dff1284d7131da925cf",
+      "bytes": 1009,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e9c24b6eaff6e99268a313e8b25c211477c136bb"
+    },
+    {
+      "path": "tests/test_repository_recovery.py",
+      "sha256": "716c851aab6660fc259feffcf572c09e3085f6d42f713e5db07b4b7e9241eb3a",
+      "bytes": 13899,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e336aba3a0943016ba369f581810679e2737ad9a"
+    },
+    {
+      "path": "tests/test_repository_recovery_canonical_json.py",
+      "sha256": "d154b73d9b3caab28170996b14c6983e18477362cb5f3f7ad1ec02b603933b8b",
+      "bytes": 437,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "27b78cebe738db9dcd36b78ed7c706996bbb7f76"
+    },
+    {
+      "path": "tests/test_repository_recovery_closure_contract.py",
+      "sha256": "2f682c3062ecac7608b999227a1e590feda87dfcd7fdf539bcad51c9eb5a9d30",
+      "bytes": 57006,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "64853a1cda2e6cbd364d69e650e9b071c01d68c6"
+    },
+    {
+      "path": "tests/test_research_automation.py",
+      "sha256": "e6cf729dabe7a49c43798f33a7b9fa8d55cced35f880e5879b70c6656422e8b3",
+      "bytes": 21680,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "84a7a7bc432651ceabdb3a9784614595b29d7ce7"
+    },
+    {
+      "path": "tests/test_research_automation_cli.py",
+      "sha256": "7cb1382ea6976966f6ead8b8fb64a92c2340baed10dcfc49ca2a273c33629220",
+      "bytes": 9353,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a19c6bd16d323095cc0786dc052fe3489323d606"
+    },
+    {
+      "path": "tests/test_research_automation_runtime.py",
+      "sha256": "35fcdd66e9fb3c0b3db249ffbc58c49af5c1e17899663d34acc746f646b8ffcc",
+      "bytes": 22347,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "b1ba2e8346cd49205c79003b5cfa362eb176bed5"
+    },
+    {
+      "path": "tests/test_research_claim.py",
+      "sha256": "42baff782b9e68638b9c6d9670982506e46f5ade1156ae0cf998a04dc65486de",
+      "bytes": 1416,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "77462f70c91005d152c040ade69a575186843c65"
+    },
+    {
+      "path": "tests/test_research_compute_budget.py",
+      "sha256": "f5e043da6dd4d322add92aca1de8eb0457ab8d9a5174bcb63a97a201a0dd4b42",
+      "bytes": 22417,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "62c471e698769f9507d2b0830ef8570bcc37ab29"
+    },
+    {
+      "path": "tests/test_research_compute_budget_compact.py",
+      "sha256": "bcffcdb1f1d5c589a78d11ad67e7c62661c43d970d5276a4f1c7616eff5aa6b9",
+      "bytes": 2778,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e234786631089b8dc785e18e4f773b5e999ec19c"
+    },
+    {
+      "path": "tests/test_research_delivery.py",
+      "sha256": "be45c83f765f973f86b92edcc1f258f672e123a09e49c1c19bf4d0d23c61a5b8",
+      "bytes": 27484,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e8dc93558934ff3a1e7a9c283fbcd3e3ce885497"
+    },
+    {
+      "path": "tests/test_retired_product_absence.py",
+      "sha256": "c85759ce6ecf2eb24d3aa8e6cbe6eb986e4c71429562141c3bd9941c35b1c25b",
+      "bytes": 1711,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "2790bd77571da69c5da4f2de50c9bae398f44420"
+    },
+    {
+      "path": "tests/test_review_cli.py",
+      "sha256": "4a7ce9d07d26e928caf1a759221d91e71c3085461889b46eb436be177f5be8a4",
+      "bytes": 1860,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a97105d6bc618cc5bbe28f030c9244e6c96d251f"
+    },
+    {
+      "path": "tests/test_reviewlog.py",
+      "sha256": "120ac03b431fd70f318f5f6c687f85f8424da0b4dcbcca1c73d6fb8c269e68bc",
+      "bytes": 4212,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "10676ee65733e5093bfa046077af82b63eaaee72"
+    },
+    {
+      "path": "tests/test_runlog.py",
+      "sha256": "75c6084a8681c97ad433e49f2895cc927df8d5ffebadf991ffe3093ecdd73f9c",
+      "bytes": 1076,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "69dc4cf9c1a0705d026d04b58c6d8f97a5471db4"
+    },
+    {
+      "path": "tests/test_session_structure.py",
+      "sha256": "a9e23e28de619b0d6a85548ed5cee39edeae0793553cf6381e2283dda31b3279",
+      "bytes": 11508,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "e32908d67f15027d67003c862a25c219737b9881"
+    },
+    {
+      "path": "tests/test_signal_watchdog.py",
+      "sha256": "62b5e1121a8202ba5da2f6f945ae509dcce435af0057fb605bc09e8d81269050",
+      "bytes": 12752,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a871ba6fbe2e17978630ff05c6f1b8886330a599"
+    },
+    {
+      "path": "tests/test_signals.py",
+      "sha256": "a2b007fb017c63f8faad4b6bb833d88ed44f68cab70ddc973cf7ebe4639bc961",
+      "bytes": 11245,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "490b68ce4d4ac3b343627836fd1f7dfbf2c66d02"
+    },
+    {
+      "path": "tests/test_trials.py",
+      "sha256": "4a803bd4b803f73543dd7c8e4fe77757e5e68df6b98af9f3b7a6a86c62e7e8ad",
+      "bytes": 1103,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "58e6954693b5dd51b0e65b23d39c214e5fd3d962"
+    },
+    {
+      "path": "tests/test_v8_m3_backup_restore_binder.py",
+      "sha256": "4da64346ba848bede0486306ed220b27b0ece8f29a1551b3a1a534492b371e89",
+      "bytes": 3573,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "9e13ac76342a01141b4c57703601424bd6414fca"
+    },
+    {
+      "path": "tests/test_weekly_review.py",
+      "sha256": "45dda7bd700320d11bd26e020392c1967b988393868c097fb58229b236f06b7e",
+      "bytes": 2284,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "0b4cd230320996277c456d0be8f9f50f6ab8514a"
+    },
+    {
+      "path": "tests/test_weekly_review_v2.py",
+      "sha256": "87bf1dc060278d3c1e3e7d9f03ecce6688bd8ca4a475c171c3d1870d310dfbdf",
+      "bytes": 9054,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "a35f343e098ba9e1bf8770be1f75649c73a4c856"
+    },
+    {
+      "path": "tests/test_workflow_authority.py",
+      "sha256": "e57eab22d4dfb8f006d56f59aadf20dedc9e2d5f0fd24ce77d41f33653c6290b",
+      "bytes": 71010,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "64139ef2e3397b4a8dce6cdd43300b57cbe912d4"
+    },
+    {
+      "path": "tests/test_workflow_authority_backup.py",
+      "sha256": "14f21f0dfa4a059eb88cc0364fd1cf416006ea6f00aad8499d23a3803e89a3fa",
+      "bytes": 9968,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "17d98250c8a10daf98cddec7e648b6bd9d5db69f"
+    },
+    {
+      "path": "tests/test_workflow_authority_cli.py",
+      "sha256": "57cb1d637221b03a50d54319ee3709c82115fad3cd9629fc49da6556e75077f8",
+      "bytes": 7082,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "6505c4bef423f46e300f99448a821a5a10437c08"
+    },
+    {
+      "path": "tests/test_workflow_contract.py",
+      "sha256": "746536758e78b403f542ba2415908652d778059868a303b41db8f36028d8d33f",
+      "bytes": 8574,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "5774d1cb17d0160d50662708e9de5d810fef58ff"
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "ee5e7b162235a9a6b96ea4f28066e8ffbe9e207dff3a3c2cd5c3bd9917272352",
+      "bytes": 4695,
+      "mode": "100644",
+      "source_relation": "identical_to_source_HEAD",
+      "source_HEAD_blob": "24547db923ab2c7418ed9cad41d744babb77b828"
+    }
+  ],
+  "reviewed_working_tree_overlays": [
+    {
+      "path": "output/grok-bot-team/continuous-routine-prompt.md",
+      "sha256": "94c2214e074f54346e74469b21d1eccbd2f344241c2a38de2c82b051af1b2534",
+      "bytes": 8095,
+      "origin": "reviewed local WIP, not source HEAD"
+    },
+    {
+      "path": "output/grok-bot-team/daily-routine-prompt.md",
+      "sha256": "c98d56ddc2930a9e7116f82fe3719e6ce84bfe1093e8da1933e72344573adbd2",
+      "bytes": 5800,
+      "origin": "reviewed local WIP, not source HEAD"
+    }
+  ],
+  "excluded_categories": [
+    "private account and conversation originals",
+    "browser traces and cloud desktop captures",
+    "raw research archives",
+    "local tool state"
+  ],
+  "known_limits": [
+    "Public source does not include private runtime data, credentials or full historical evidence.",
+    "Historical test outcomes retain their original dates; no alpha or deployment claim is made by GitHub publication.",
+    "Historical local commit IDs are provenance and need not resolve on GitHub."
+  ],
+  "verification": {
+    "method": "all product/test/config bytes and executable modes compared to source HEAD; selected evidence independently reviewed",
+    "additional_packaging_tests": null
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "status": "needs_work",
+  "scope": "Independent review only; no edits to root-owned UI or tests",
+  "source_root": "<platform-repository>",
+  "source_sha256": {
+    "src/frontend/components/collection/CollectionWorkbench.tsx": "22e55b69bb75e5438b4585498b2a7d0615cfca21b0407a58cc3fa468e9f0ffd0",
+    "src/frontend/components/forms/StrategyCatalogWorkbench.tsx": "a0c585e84ebd5c35e88eb8df696b92fd039bdeb309723b6c56553e33e18632e7",
+    "src/frontend/components/forms/StrategyCatalogWorkbench.test.tsx": "68a8dbac6617d442d9818a076e18fb06a9209f4c3bd16a43c9f4edfba08a6eb6",
+    "src/frontend/lib/strategyPayload.ts": "7c0571fb0c90333756b898359ff1798a31e315b6dc5aa7948fa68c55c50b8250",
+    "src/quant_system/strategies/registry.py": "043acf18b2f64465f52c9e9539d14c6be80eb710624bd684f73544b87e775f8f"
+  },
+  "collection": {
+    "status": "no_findings_in_scoped_diff",
+    "evidence": [
+      "CollectionWorkbench.tsx:406 uses unique path/label/digest/index keys even for repeated paths",
+      "CollectionWorkbench.tsx:615 remounts ItemDetail by active item identity"
+    ],
+    "limits": "Source review; parent-provided isolated Chromium pass not independently rerun"
+  },
+  "findings": [
+    {
+      "id": "RUI-01",
+      "severity": "medium",
+      "status": "reproduced_with_real_component_SSR_and_payload_builder",
+      "summary": "Non-empty partial saved requests still silently mix current schema defaults and bypass Futu availability guard",
+      "locations": [
+        "src/frontend/components/forms/StrategyCatalogWorkbench.tsx:209-216",
+        "src/frontend/components/forms/StrategyCatalogWorkbench.tsx:266",
+        "src/frontend/components/forms/StrategyCatalogWorkbench.tsx:703",
+        "src/frontend/lib/strategyPayload.ts:8"
+      ],
+      "reproduction": "Initial result request includes symbols,start,end but omits provider,initial_cash,top_n; futuReachable=false. Actual SSR selected disabled Futu option but Run Strategy remained enabled. Actual buildStrategyPayload injects futu,1,null.",
+      "recommendation": "Require saved request coverage of authoritative strategy fields before allowing rerun; preserve explicit null rather than default substitution; missing keys remain read-only with reason. Use resolved validated provider for availability guard."
+    },
+    {
+      "id": "RUI-02",
+      "severity": "medium",
+      "status": "reproduced_with_real_component_SSR",
+      "summary": "Missing selected strategy silently substitutes first/fallback strategy for a saved result",
+      "locations": [
+        "src/frontend/components/forms/StrategyCatalogWorkbench.tsx:204-208",
+        "src/frontend/components/forms/StrategyCatalogWorkbench.tsx:828-839"
+      ],
+      "reproduction": "Initial reversal_momentum result with complete request and strategies=[] renders cross_sectional_top_n and an enabled Run Strategy button. It points at /api/backtests/run rather than the saved replication implementation.",
+      "recommendation": "When opening a saved result, missing strategy metadata must make it read-only; never substitute another strategy. Fresh strategy selection can explicitly start a new run."
+    }
+  ],
+  "coverage_notes": [
+    "Original newly-added SSR fixture declared symbols type=symbols; real backend schema uses symbol_list. Assert the textarea and all six request fields, including initial_cash.",
+    "Explicit top_n=null is preserved as empty string and buildStrategyPayload turns it back to null; scoped positive case looks correct.",
+    "Entirely absent request is correctly readonly. Complete request provider=futu is correctly gated when unreachable."
+  ],
+  "diagnostic_files": [
+    "root-ui-diagnostic.json",
+    "root-ui-diagnostic.log",
+    "root-ui-diagnostic-source.txt"
+  ],
+  "checks": {
+    "type_check": {
+      "command": "npx tsc --noEmit --incremental false",
+      "exit_code": 0,
+      "log": "root-ui-type-check.log"
+    },
+    "temporary_diagnostic_files": "removed from source .tmp; original retained as evidence"
+  },
+  "formal_mutations": false
+}

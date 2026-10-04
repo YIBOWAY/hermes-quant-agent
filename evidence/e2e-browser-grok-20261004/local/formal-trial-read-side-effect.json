@@ -1,0 +1,75 @@
+{
+  "captured_at": "2026-10-03T18:49:19.872604+00:00",
+  "prior_line_count": 90,
+  "current_line_count": 91,
+  "prior_sha256": "8f83cb1f6ea1c3aa4e352811887937b03b9291a3747269b9f9d3ce86d82f895b",
+  "current_sha256": "bd4a21b2f3cf6ea5fc01c2baa77528715288b677de9e43642815c31077597f50",
+  "first_90_bytes_sha256": "8f83cb1f6ea1c3aa4e352811887937b03b9291a3747269b9f9d3ce86d82f895b",
+  "original_90_unchanged": true,
+  "kind_counts": {
+    "d34_experiment": 1,
+    "platform_backtest": 89,
+    "factor_lab": 1
+  },
+  "existing_family_predicate": {
+    "kind": "platform_backtest",
+    "universe_digest": "2ff85178dbc1c0c56a8c9800830c10a8ca777e744956449b2a57c793d45bdb6a"
+  },
+  "existing_family_rows": 89,
+  "added_rows": [
+    {
+      "contract": "qs.research_trials/v1",
+      "kind": "factor_lab",
+      "kurtosis": null,
+      "metadata": {
+        "attempt_key_digest": "eb739b16ac1394cc",
+        "cache_key": {
+          "benchmark_symbol": "QQQ",
+          "end": "2024-12-31",
+          "lookback": 20,
+          "methodology": "factor-eval-2",
+          "provider": "futu",
+          "start": "2024-01-02",
+          "symbol": "QQQ",
+          "universe_id": "etf"
+        },
+        "run_id": "factor-lab-e7a6efbcd3e94d4e9a39733f80cc42c4",
+        "skip_reason": "exploratory_dashboard_not_dsr_family",
+        "skipped": true
+      },
+      "n_periods": 0,
+      "sharpe": null,
+      "sharpe_annual": null,
+      "skewness": null,
+      "source": "futu",
+      "subject": "factor_lab_dashboard",
+      "total_return": null,
+      "trial_id": "3198d63ff1043eea8c39f27b",
+      "ts": "2026-10-03T18:41:24.126564+00:00",
+      "universe": [
+        "DIA",
+        "IWM",
+        "QQQ",
+        "SPY",
+        "XLE",
+        "XLF",
+        "XLK",
+        "XLP",
+        "XLV",
+        "XLY"
+      ],
+      "universe_digest": "c4238ac029589c5da4dbb9bdda61c0aeb127da84762735d67846df80f396e6a8",
+      "window_end": "2024-12-31",
+      "window_start": "2024-01-02"
+    }
+  ],
+  "attribution": {
+    "browser_evidence": [
+      "browser/054-factor-lab",
+      "browser/055"
+    ],
+    "owner_observation": "Main agent reports only opening factor-lab and timing tab, no run/refresh/apply button clicked; page displayed newly computed 2026-10-03 18:41:21",
+    "conclusion": "GET dashboard auto-computation appended one skipped exploratory observation before isolation startup; not a new intake job, capital allocation or paper cycle",
+    "existing_history_reverted": false
+  }
+}

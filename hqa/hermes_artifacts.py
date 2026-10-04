@@ -65,6 +65,8 @@ _RISK_DATA_FIELDS = {
     "betas",
     "reason_codes",
     "limitations",
+    "account_equity",
+    "ledger_split",
 }
 _PREDICTION_DATA_FIELDS = {
     "prediction_id",
@@ -456,6 +458,8 @@ class HermesArtifactFeed:
         try:
             manifest = _strict_json(self.feed_path.read_text(encoding="utf-8"))
             self._validate_manifest(manifest)
+            if manifest["schema_version"] != self._schema_version:
+                raise ValueError("Hermes artifact manifest schema does not match runtime")
             return manifest
         except Exception as exc:
             raise HermesArtifactFeedError(
@@ -500,6 +504,13 @@ class HermesArtifactFeed:
             ],
             "reason_codes": latest.get("reason_codes", []),
             "limitations": latest.get("limitations", []),
+            "account_equity": account.get("equity"),
+            "ledger_split": (
+                ((latest.get("account_source") or {}).get("legacy_cli") or {}).get(
+                    "status"
+                )
+                == "split"
+            ),
         }
         item = {
             "id": f"portfolio-risk:{sha256(canonical.encode('utf-8')).hexdigest()[:24]}",
@@ -630,6 +641,43 @@ class HermesArtifactFeed:
         return str(status) if status in _RISK_STATUSES else "unavailable"
 
     @staticmethod
+    def _validate_portfolio_risk_account_source(source: Any) -> None:
+        if not isinstance(source, dict):
+            raise ValueError("portfolio risk account_source must be an object")
+        allowed = {"primary", "base_url", "legacy_cli"}
+        if not set(source) <= allowed:
+            raise ValueError("portfolio risk account_source fields are invalid")
+        for field in ("primary", "base_url"):
+            value = source.get(field)
+            if value is not None and not isinstance(value, str):
+                raise ValueError("portfolio risk account_source string is invalid")
+        legacy = source.get("legacy_cli")
+        if legacy is None:
+            return
+        if not isinstance(legacy, dict):
+            raise ValueError("portfolio risk account_source legacy_cli is invalid")
+        legacy_allowed = {"status", "equity", "cash", "error", "exit_code"}
+        if not set(legacy) <= legacy_allowed:
+            raise ValueError("portfolio risk account_source legacy_cli is invalid")
+        if legacy.get("status") not in {"in_sync", "split", "unavailable"}:
+            raise ValueError("portfolio risk account_source legacy status is invalid")
+        for field in ("equity", "cash"):
+            value = legacy.get(field)
+            if value is not None and (
+                isinstance(value, bool) or not isinstance(value, (int, float))
+            ):
+                raise ValueError(
+                    "portfolio risk account_source legacy number is invalid"
+                )
+        if "exit_code" in legacy and (
+            isinstance(legacy["exit_code"], bool)
+            or not isinstance(legacy["exit_code"], int)
+        ):
+            raise ValueError(
+                "portfolio risk account_source legacy exit_code is invalid"
+            )
+
+    @staticmethod
     def _validate_portfolio_risk(row: dict[str, Any]) -> None:
         schema_version = row.get("schema_version")
         expected_fields = (
@@ -637,8 +685,16 @@ class HermesArtifactFeed:
             if schema_version == "1.0"
             else _RISK_BASE_FIELDS | {"history_source", "historical_risk"}
         )
-        if schema_version not in {"1.0", "2.0"} or set(row) != expected_fields:
+        if schema_version not in {"1.0", "2.0"}:
             raise ValueError("portfolio risk fields do not match schema")
+        missing = expected_fields - set(row)
+        extra = set(row) - expected_fields - {"account_source"}
+        if missing or extra:
+            raise ValueError("portfolio risk fields do not match schema")
+        if "account_source" in row:
+            HermesArtifactFeed._validate_portfolio_risk_account_source(
+                row["account_source"]
+            )
         if row["status"] not in _RISK_STATUSES:
             raise ValueError("portfolio risk status is invalid")
         if row["portfolio_state"] not in _RISK_STATES:
@@ -943,6 +999,13 @@ class HermesArtifactFeed:
                     f"portfolio-risk {field}",
                     allow_none=True,
                 )
+            _validate_finite_number(
+                data["account_equity"],
+                "portfolio-risk account_equity",
+                allow_none=True,
+            )
+            if not isinstance(data["ledger_split"], bool):
+                raise ValueError("portfolio-risk ledger_split is invalid")
             if data["gross_value"] is not None and data["gross_value"] < 0:
                 raise ValueError("portfolio-risk gross_value is invalid")
             if data["gross_pct_equity"] is not None and data["gross_pct_equity"] < 0:

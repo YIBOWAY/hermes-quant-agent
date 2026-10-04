@@ -1,0 +1,52 @@
+{
+  "status": "no_material_findings_in_reviewed_diff",
+  "reviewed_at": "2026-10-04T00:45:42.938438+00:00",
+  "source_root": "<platform-repository>",
+  "source_sha256": {
+    "src/quant_system/options/models.py": "c2bc51d3841c88ee5fa7b90beb0dfb45ec8ace8d01f631d1387630c76f99af1c",
+    "src/quant_system/options/screener.py": "01b50bfb651edc9c6dc060b51dc8671a14660317f591e8a59c4df7fb91ce978a",
+    "src/quant_system/options/seller_score.py": "1e8d18d8cc362e5a6662e9c0bf4f58694e47714817757633b0eaea3427786023",
+    "src/quant_system/options/radar_storage.py": "a56852406445b3505df794541afe88b9534d516e6141bc7d2974746eb4a9169e",
+    "src/frontend/components/forms/OptionsScreenerForm.tsx": "b59d274c629a5657da6282f4c2de85d0e79a23bc4b4f2b9029a9d40730c1961f",
+    "src/frontend/components/forms/OptionsScreenerResults.tsx": "ae450db9ac9550a97b574d37c2e59e5249d7efd57a7ead537a608e9fcd60555b",
+    "src/frontend/lib/api.ts": "301e475542db5d91b22ab747b52505dd9a5739d96a633e38642b4d9a5ed6f862",
+    "tests/test_options_screener.py": "c33849645d6d9bc384fe58e80f0bda21dd31474001660e447e2459a50d4463c2",
+    "tests/test_options_radar_storage_op1.py": "f3bbb35b7b6346ebb47766edefccf02c3da291d63ac6259eb4a40eb7191a8d49"
+  },
+  "reviewer_changes": "No product/test edits. Only local review evidence written.",
+  "findings": [],
+  "checks": [
+    {
+      "area": "score roundoff",
+      "result": "math.fsum gives an explicit summation rule. Recomputed score legs, composite and weights allow rel_tol=1e-14/abs_tol=1e-12; key sets, finite values and None remain strict. Separate original snapshot hash/schema/identity/quote/EV checks are still in place.",
+      "evidence": "options-independent-invariants.json",
+      "counterexamples": "All six numeric score fields reject +1e-7 and NaN; accept +1e-14. All five weights reject +1e-7; missing weight keys reject."
+    },
+    {
+      "area": "quality/preferences/observations",
+      "result": "On all 1042 frozen rows, previous recommendation rejection reasons are identical; 980 hard-quality failures + 62 personal-condition failures + 0 eligible = 1042. Ten observation rows are hard-gate passed with positive expected value but screen_passed=false, disjoint from eligible candidates. Panic <=-30 is explicitly excluded from observation/APR-only suggestions.",
+      "evidence": "options-independent-invariants.json and options-independent-tests.log"
+    },
+    {
+      "area": "premium/bid/fees",
+      "result": "Recomputed bid APR for every populated row equals bid/strike*365/DTE for sell_put (covered_call uses underlying price). Total per-contract fees are divided by100 once. Unknown fees remain null; negative net premium is not clamped. UI explicitly distinguishes mid gross premium, bid estimate, supplied fees, and excluded buyback/assignment/stock P&L. EV remains the existing uncosted physical model and is described as such.",
+      "evidence": "options-independent-invariants.json; independent existing fee test passed"
+    },
+    {
+      "area": "API compatibility",
+      "result": "Request fee is optional with default None and rejects non-finite/negative values. Response fields are additive with defaults; frontend fields optional and screen_passed undefined keeps old response handling. Canonical radar JSON field whitelist/version is unchanged, so these screener-only display fields are not silently added to old snapshot schema.",
+      "pending_batch_checks": "Generated OpenAPI types, final whole-frontend type/build, Browser Use and deployment remain main-agent batch steps; this review does not certify their completion."
+    }
+  ],
+  "validation": {
+    "command": ".venv/bin/python -m pytest -q tests/test_options_screener.py tests/test_options_radar_storage_op1.py",
+    "exit_code": 0,
+    "test_count": 101,
+    "log": "options-independent-tests.log",
+    "invariants": "options-independent-invariants.json"
+  },
+  "limits": [
+    "This is source review plus isolated deterministic tests and frozen-input reconciliation, not a new real-market scan or strategy-return proof.",
+    "No historical data, score files, failure records, account state or deployment mirror was edited."
+  ]
+}

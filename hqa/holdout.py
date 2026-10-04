@@ -17,13 +17,15 @@ def effective_backtest_end(start: str, end: str, final: bool) -> tuple[str, str]
     final=True  -> (end, "")            full window, the one pre-promotion run.
     final=False -> (end - HOLDOUT_DAYS ISO, note)  reserve the last 183 days.
 
-    Raises ValueError if the cut end lands on or before start (window too short
-    to leave any in-sample room after reserving the holdout).
+    Raises ValueError for an invalid/reversed window, or when the cut end lands
+    on or before start (too short to leave in-sample room after the holdout).
     """
-    if final:
-        return end, ""
     start_date = datetime.date.fromisoformat(start)
     end_date = datetime.date.fromisoformat(end)
+    if end_date <= start_date:
+        raise ValueError("backtest end must be after start")
+    if final:
+        return end, ""
     cut_date = end_date - datetime.timedelta(days=HOLDOUT_DAYS)
     if cut_date <= start_date:
         raise ValueError(

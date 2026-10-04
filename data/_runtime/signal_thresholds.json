@@ -1,7 +1,15 @@
 {
-  "min_score": 150,
+  "schema_version": "hqa.signal_thresholds.v2",
+  "scoring_model": "radar.global_score.seller_composite_v1",
+  "score_scale": [0, 100],
+  "min_score": 71,
   "min_iv_rank": null,
-  "notes": "D-15 / audit PR-5: exit permanent collect. Based on 2026-07-07 futu scan (n=686, p90≈145, p95=160, max=160). Prefer quiet over noisy; lower after a week of real alerts. iv_rank disabled until platform fills iv_rank (currently all null).",
-  "decided_at": "2026-07-09",
-  "basis_scan_date": "2026-07-07"
+  "notes": "OP0a 2026-08-19: remap D-15 min_score=150 (old 2026-07-07 n=686, p90≈145, p95=160, pass≥150=10.1%) onto radar 0–100. New basis deploy 2026-08-18.jsonl n=598, p90=70.56, p95=73.49, max=85, pass≥71=9.36%. Integer 71 is the percentile/pass-rate map; 73 (p95) was the quieter alternative, not taken. iv_rank still deferred. One new-scale day only — recalibrate after 2–3 more collects.",
+  "decided_at": "2026-08-19",
+  "basis_scan_date": "2026-08-18",
+  "supersedes": {
+    "min_score": 150,
+    "decided_at": "2026-07-09",
+    "basis_scan_date": "2026-07-07"
+  }
 }

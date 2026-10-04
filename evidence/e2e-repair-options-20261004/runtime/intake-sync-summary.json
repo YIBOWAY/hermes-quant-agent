@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-10-04T00:23:55.356838+00:00",
+  "scope": "persisted_intake_receipts_not_live_paper_state",
+  "ledger_root": "<platform-runtime>/data/research_intake",
+  "total_jobs": 55,
+  "counts_by_outcome": {
+    "quality_rejected": 54,
+    "completed": 1
+  },
+  "policy": {
+    "schema_version": 1,
+    "enabled": true,
+    "auto_enable": false,
+    "admission_mode": "parallel",
+    "authorization": "owner-grok-research-2026-09-09",
+    "max_proposals_per_day": null,
+    "timezone": "Asia/Shanghai"
+  },
+  "content_sha256": "38d402c2e99fa30e551bace7bac0e12a372dff8707e49896d30d2fd5966be129",
+  "cloud_acknowledged": false,
+  "comparison_counts": {
+    "legacy_unpaired": 1,
+    "partial": 54
+  },
+  "phase_counts": {
+    "done": 110
+  },
+  "blockers": {
+    "dsr_failed": 85,
+    "correlated_duplicate": 42,
+    "cost_sensitivity_failed": 1
+  }
+}

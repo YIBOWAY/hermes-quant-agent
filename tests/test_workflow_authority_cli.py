@@ -201,7 +201,7 @@ def test_hermes_research_task_wrapper_rejects_mutation_before_python(
     assert not python_called.exists()
 
 
-def test_hermes_skill_is_an_explicitly_read_only_dark_authority_surface() -> None:
+def test_hermes_skill_is_an_explicitly_inspect_rebuild_only_dark_authority_surface() -> None:
     body = SKILL.read_text(encoding="utf-8")
     lower_body = body.lower()
     normalized_body = " ".join(lower_body.split())
@@ -209,7 +209,8 @@ def test_hermes_skill_is_an_explicitly_read_only_dark_authority_surface() -> Non
     assert body.startswith("---\n")
     assert "name: hqa-research-task" in body
     assert "__HERMES_SCRIPTS_DIR__/hqa-research-task.sh" in body
-    assert "read-only" in lower_body
+    assert "inspect/rebuild-only" in lower_body
+    assert "does not authorize rebuilding" in normalized_body
     assert "show --task-ref" in body
     assert "events --task-ref" in body
     assert "audit" in body

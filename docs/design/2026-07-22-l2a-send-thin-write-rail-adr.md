@@ -1,5 +1,8 @@
 # ADR: L2a-Send Thin Browser Write Rail
 
+> **历史 ADR / 已交付证据，不是 NEXT。** 当前 local-trust composer、same-chat 与
+> public/release 边界以 [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md) 和唯一现行计划为准。
+
 - **Status:** Accepted (design freeze) + **M1+M2 implementation ACCEPT@2026-07-22**
 - **Date:** 2026-07-22
 - **Context:** Agent v0.2 after local dark enablement (real Hermes adapter +

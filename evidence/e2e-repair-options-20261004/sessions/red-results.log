@@ -1,0 +1,42 @@
+
+> ai-quant-platform-frontend@0.1.0 test
+> vitest run --reporter=verbose lib/hermes/resultsReadModel.test.ts
+
+
+ RUN  v4.1.8 <platform-repository>/src/frontend
+
+ × lib/hermes/resultsReadModel.test.ts > unavailable result with preserved failure evidence > preserves the historical failure and displays its actual reason 2ms
+   → expected 'results_response_invalid' to be undefined
+ ✓ lib/hermes/resultsReadModel.test.ts > unavailable result with preserved failure evidence > still rejects inconsistent or unbounded evidence 0 0ms
+ ✓ lib/hermes/resultsReadModel.test.ts > unavailable result with preserved failure evidence > still rejects inconsistent or unbounded evidence 1 0ms
+ ✓ lib/hermes/resultsReadModel.test.ts > unavailable result with preserved failure evidence > still rejects inconsistent or unbounded evidence 2 2ms
+ ✓ lib/hermes/resultsReadModel.test.ts > unavailable result with preserved failure evidence > still rejects inconsistent or unbounded evidence 3 0ms
+ ✓ lib/hermes/resultsReadModel.test.ts > unavailable result with preserved failure evidence > never renders corrupt payloads 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/hermes/resultsReadModel.test.ts > unavailable result with preserved failure evidence > preserves the historical failure and displays its actual reason
+AssertionError: expected 'results_response_invalid' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"results_response_invalid"
+
+ ❯ lib/hermes/resultsReadModel.test.ts:26:29
+     24|   it("preserves the historical failure and displays its actual reason"…
+     25|     const result = normalizeHermesResultDetailResponse(failedRisk, exp…
+     26|     expect(result.apiError).toBeUndefined();
+       |                             ^
+     27|     expect(result.read_status).toBe("unavailable");
+     28|     expect(result.resource).toEqual(failedRisk.resource);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  08:25:17
+   Duration  302ms (transform 56ms, setup 0ms, import 136ms, tests 18ms, environment 0ms)
+

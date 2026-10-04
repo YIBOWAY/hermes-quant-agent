@@ -302,12 +302,7 @@ SELECTORS=(
   tests/test_hermes_run_acceptance_live.py
   tests/test_hermes_run_adapter.py
   tests/test_hermes_run_cli.py
-  tests/test_intent_workflow.py
-  tests/test_paper_gate_cli.py
-  tests/test_release_evidence.py
-  tests/test_release_manifest.py
   tests/test_release_process_boundaries.py
-  tests/test_research_workflow_saga.py
   tests/test_workflow_authority.py
   tests/test_workflow_contract.py
 )

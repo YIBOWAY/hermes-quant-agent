@@ -2604,7 +2604,7 @@ def _sandbox_run(
         argv_sha256 = _sha256(canonical_json_bytes(sandbox_argv))
         try:
             os.killpg(process_group_id, signal.SIGTERM)
-        except ProcessLookupError:
+        except (ProcessLookupError, PermissionError):
             pass
         stdout = b""
         stderr = b""
@@ -2621,7 +2621,9 @@ def _sandbox_run(
         while time.monotonic() < deadline:
             try:
                 os.killpg(process_group_id, 0)
-            except ProcessLookupError:
+            except (ProcessLookupError, PermissionError):
+                # Our own descendants share our uid and are always signalable,
+                # so ESRCH/EPERM means no member of the timed-out group remains.
                 process_group_gone = True
                 break
             time.sleep(0.025)

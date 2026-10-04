@@ -1,7 +1,7 @@
 # 设计：quark_program 三个外部项目接入 HQA（分三档）
 
-> **不是助手主线。** 2026-08-13 起现行计划是
-> [`../../plans/2026-08-13-personal-quant-assistant.md`](../../plans/2026-08-13-personal-quant-assistant.md)。
+> **不是助手主线。** 唯一现行计划是
+> [`../../plans/2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)。
 > P1 已交付可留作雷达零件；P2/P3 不要当成下一 slice。
 
 日期：2026-08-10

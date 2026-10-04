@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from contextlib import contextmanager
-from datetime import datetime, timedelta, timezone
 import base64
 import binascii
 import errno
@@ -10,23 +8,24 @@ import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import re
 import secrets
 import shutil
 import stat
 import time
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any, Callable, Iterator, Mapping, Optional
 
 from hqa.intent_payload_crypto import CryptoFailure, IntentPayloadCrypto
-from hqa.paper_intake import PaperIntakeError, normalize_execution_contract
-from hqa.research_claim import ResearchClaimError, normalize_research_claim
-
 
 _SCHEMA_VERSION = "2.0"
-_INTENT_KINDS = frozenset(
-    {"conversation_turn", "paper_intake", "research_start", "research_continue"}
-)
+_INTENT_KINDS = frozenset({"conversation_turn"})
+# Retired kinds remain journal-readable only; new requests use _INTENT_KINDS.
+_STORED_COMMAND_INTENT_KINDS = frozenset({"conversation_turn", "paper_intake"})
+_STORED_RESEARCH_INTENT_KINDS = frozenset({"research_start", "research_continue"})
+_STORED_INTENT_KINDS = _STORED_COMMAND_INTENT_KINDS | _STORED_RESEARCH_INTENT_KINDS
 _REQUEST_FIELDS = frozenset(
     {
         "schema_version",
@@ -40,8 +39,6 @@ _REQUEST_FIELDS = frozenset(
         "ttl_days",
     }
 )
-_RESEARCH_CLAIM_FIELD = frozenset({"research_claim"})
-_EXECUTION_CONTRACT_FIELD = frozenset({"execution_contract"})
 _ENVELOPE_METADATA_FIELDS = {
     "provider_policy_digest",
     "created_at",
@@ -51,9 +48,7 @@ _IDENTIFIER_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,199}\Z")
 _WORKSPACE_RE = re.compile(r"workspace:[A-Za-z0-9][A-Za-z0-9._:-]{0,189}\Z")
 _SESSION_RE = re.compile(r"session:[A-Za-z0-9][A-Za-z0-9._:-]{0,191}\Z")
 _RESEARCH_CONSUMER_RE = re.compile(r"attempt:[0-9a-f]{64}\Z")
-_COMMAND_CONSUMER_RE = re.compile(
-    r"command:[A-Za-z0-9][A-Za-z0-9._:-]{0,199}\Z"
-)
+_COMMAND_CONSUMER_RE = re.compile(r"command:[A-Za-z0-9][A-Za-z0-9._:-]{0,199}\Z")
 _DIGEST_RE = re.compile(r"[0-9a-f]{64}\Z")
 _PAYLOAD_REF_RE = re.compile(r"payload:sha256:([0-9a-f]{64})\Z")
 _EVENT_ID_RE = re.compile(r"event:[0-9a-f]{64}\Z")
@@ -169,9 +164,11 @@ def _canonical_timestamp(value: Any, field: str, *, stored: bool = False) -> str
         parsed = datetime.fromisoformat(text)
         if parsed.tzinfo is None or parsed.utcoffset() is None:
             raise ValueError("timezone missing")
-        return parsed.astimezone(timezone.utc).isoformat(
-            timespec="microseconds"
-        ).replace("+00:00", "Z")
+        return (
+            parsed.astimezone(timezone.utc)
+            .isoformat(timespec="microseconds")
+            .replace("+00:00", "Z")
+        )
     except (ValueError, OverflowError, OSError) as exc:
         raise error("{} must be a timezone-aware timestamp".format(field)) from exc
 
@@ -202,27 +199,31 @@ def _payload_digest_from_ref(payload_ref: Any) -> str:
 
 
 def _validate_consumer_for_kind(value: Any, kind: str) -> str:
-    pattern = (
-        _COMMAND_CONSUMER_RE
-        if kind in {"conversation_turn", "paper_intake"}
-        else _RESEARCH_CONSUMER_RE
-    )
+    if kind != "conversation_turn":
+        raise _invalid("intent kind is unsupported")
+    if type(value) is not str or _COMMAND_CONSUMER_RE.fullmatch(value) is None:
+        raise _invalid("consumer_ref must be an exact command: reference")
+    return value
+
+
+def _validate_stored_consumer_for_kind(value: Any, kind: str) -> str:
+    if kind in _STORED_COMMAND_INTENT_KINDS:
+        pattern = _COMMAND_CONSUMER_RE
+        expected = "command:"
+    elif kind in _STORED_RESEARCH_INTENT_KINDS:
+        pattern = _RESEARCH_CONSUMER_RE
+        expected = "attempt:"
+    else:
+        raise _invalid("stored intent kind is unsupported")
     if type(value) is not str or pattern.fullmatch(value) is None:
-        expected = (
-            "command:"
-            if kind in {"conversation_turn", "paper_intake"}
-            else "attempt:"
+        raise _invalid(
+            "stored consumer_ref must be an exact {} reference".format(expected)
         )
-        raise _invalid("consumer_ref must be an exact {} reference".format(expected))
     return value
 
 
 def _normalize_request(request: Any) -> dict[str, Any]:
-    if type(request) is not dict or set(request) not in {
-        _REQUEST_FIELDS,
-        _REQUEST_FIELDS | _RESEARCH_CLAIM_FIELD,
-        _REQUEST_FIELDS | _RESEARCH_CLAIM_FIELD | _EXECUTION_CONTRACT_FIELD,
-    }:
+    if type(request) is not dict or set(request) != _REQUEST_FIELDS:
         raise _invalid("intent request fields are invalid")
     if request["schema_version"] != _SCHEMA_VERSION:
         raise _invalid("intent schema_version is unsupported")
@@ -264,26 +265,6 @@ def _normalize_request(request: Any) -> dict[str, Any]:
         "prompt": prompt,
         "ttl_days": ttl_days,
     }
-    if "research_claim" in request:
-        if kind not in {"paper_intake", "research_start", "research_continue"}:
-            raise _invalid("research_claim is valid only for research intents")
-        try:
-            normalized["research_claim"] = normalize_research_claim(
-                request["research_claim"]
-            )
-        except ResearchClaimError as exc:
-            raise _invalid("research_claim is invalid") from exc
-    if "execution_contract" in request:
-        if kind != "paper_intake" or "research_claim" not in normalized:
-            raise _invalid(
-                "execution_contract is valid only for claimed paper_intake intents"
-            )
-        try:
-            normalized["execution_contract"] = normalize_execution_contract(
-                request["execution_contract"]
-            )
-        except PaperIntakeError as exc:
-            raise _invalid("execution_contract is invalid") from exc
     if len(_canonical_bytes(normalized)) > _MAX_ENVELOPE_BYTES:
         raise _invalid("intent canonical envelope exceeds the maximum size")
     return normalized
@@ -316,7 +297,9 @@ def _aad_document(entry: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def _record_digest(event: Mapping[str, Any]) -> str:
-    return _digest({key: value for key, value in event.items() if key != "record_sha256"})
+    return _digest(
+        {key: value for key, value in event.items() if key != "record_sha256"}
+    )
 
 
 class IntentPayloadStore:
@@ -338,19 +321,20 @@ class IntentPayloadStore:
         self.root = Path(os.path.abspath(root))
         self.crypto = crypto
         self._now = now or (
-            lambda: datetime.now(timezone.utc)
-            .isoformat(timespec="microseconds")
-            .replace("+00:00", "Z")
+            lambda: (
+                datetime.now(timezone.utc)
+                .isoformat(timespec="microseconds")
+                .replace("+00:00", "Z")
+            )
         )
         key_id = getattr(crypto, "key_id", None)
         algorithm = getattr(crypto, "algorithm", None)
         if type(key_id) is not str or _IDENTIFIER_RE.fullmatch(key_id) is None:
             raise ValueError("crypto must expose a bounded key_id")
-        if (
-            type(algorithm) is not str
-            or algorithm
-            not in {"AES-256-GCM", "HQA-TEST-HMAC-STREAM-V1"}
-        ):
+        if type(algorithm) is not str or algorithm not in {
+            "AES-256-GCM",
+            "HQA-TEST-HMAC-STREAM-V1",
+        }:
             raise ValueError("crypto must expose a supported algorithm")
         if not callable(getattr(crypto, "encrypt", None)) or not callable(
             getattr(crypto, "decrypt", None)
@@ -375,7 +359,9 @@ class IntentPayloadStore:
                 assert locked is not None
                 root_fd, event_fd = locked
                 events, projection = self._load_state(root_fd, event_fd)
-                events, projection = self._expire_due(root_fd, event_fd, events, projection)
+                events, projection = self._expire_due(
+                    root_fd, event_fd, events, projection
+                )
                 existing_digest = projection["clients"].get(client_identity_digest)
                 if existing_digest is not None:
                     entry = projection["payloads"][existing_digest]
@@ -396,9 +382,13 @@ class IntentPayloadStore:
 
                 created_at = _canonical_timestamp(self._now(), "created_at")
                 expires_at = (
-                    _parse_timestamp(created_at)
-                    + timedelta(days=normalized["ttl_days"])
-                ).isoformat(timespec="microseconds").replace("+00:00", "Z")
+                    (
+                        _parse_timestamp(created_at)
+                        + timedelta(days=normalized["ttl_days"])
+                    )
+                    .isoformat(timespec="microseconds")
+                    .replace("+00:00", "Z")
+                )
                 provider_policy_digest = _digest(normalized["provider_policy"])
                 envelope = {
                     **normalized,
@@ -506,7 +496,9 @@ class IntentPayloadStore:
                     )
                 root_fd, event_fd = locked
                 events, projection = self._load_state(root_fd, event_fd)
-                events, projection = self._expire_due(root_fd, event_fd, events, projection)
+                events, projection = self._expire_due(
+                    root_fd, event_fd, events, projection
+                )
                 entry = projection["payloads"].get(payload_digest)
                 if entry is None:
                     raise IntentPayloadError(
@@ -518,9 +510,7 @@ class IntentPayloadStore:
                     workspace_id=workspace_id,
                     session_id=session_id,
                 )
-                consumer_ref = _validate_consumer_for_kind(
-                    consumer_ref, entry["kind"]
-                )
+                consumer_ref = _validate_consumer_for_kind(consumer_ref, entry["kind"])
                 if entry["status"] == "expired":
                     raise IntentPayloadError(
                         "intent_payload_expired", "intent payload has expired"
@@ -577,8 +567,7 @@ class IntentPayloadStore:
         workspace_id = _scoped_ref(workspace_id, "workspace_id", _WORKSPACE_RE)
         session_id = _scoped_ref(session_id, "session_id", _SESSION_RE)
         if consumer_ref is not None and (
-            type(consumer_ref) is not str
-            or len(consumer_ref) > 256
+            type(consumer_ref) is not str or len(consumer_ref) > 256
         ):
             raise _invalid("consumer_ref is invalid")
         try:
@@ -589,7 +578,9 @@ class IntentPayloadStore:
                     )
                 root_fd, event_fd = locked
                 events, projection = self._load_state(root_fd, event_fd)
-                events, projection = self._expire_due(root_fd, event_fd, events, projection)
+                events, projection = self._expire_due(
+                    root_fd, event_fd, events, projection
+                )
                 entry = projection["payloads"].get(payload_digest)
                 if entry is None:
                     raise IntentPayloadError(
@@ -648,7 +639,9 @@ class IntentPayloadStore:
                     )
                 root_fd, event_fd = locked
                 events, projection = self._load_state(root_fd, event_fd)
-                events, projection = self._expire_due(root_fd, event_fd, events, projection)
+                events, projection = self._expire_due(
+                    root_fd, event_fd, events, projection
+                )
                 entry = projection["payloads"].get(payload_digest)
                 if entry is None:
                     raise IntentPayloadError(
@@ -710,12 +703,9 @@ class IntentPayloadStore:
                         for entry in projection["payloads"].values()
                         if entry["status"] == "expired"
                         and entry["expiry_acknowledged_event_id"] is None
-                        and entry["kind"]
-                        in {"research_start", "research_continue"}
+                        and entry["kind"] in {"research_start", "research_continue"}
                         and type(entry["consumer_ref"]) is str
-                        and _RESEARCH_CONSUMER_RE.fullmatch(
-                            entry["consumer_ref"]
-                        )
+                        and _RESEARCH_CONSUMER_RE.fullmatch(entry["consumer_ref"])
                         is not None
                     ),
                     key=lambda entry: (
@@ -727,7 +717,9 @@ class IntentPayloadStore:
                 self._publish_index(root_fd, projection)
                 return {
                     "schema_version": _SCHEMA_VERSION,
-                    "expired": ["payload:sha256:" + value for value in sorted(after - before)],
+                    "expired": [
+                        "payload:sha256:" + value for value in sorted(after - before)
+                    ],
                     "tombstones": [
                         self._tombstone_receipt(entry)
                         for entry in pending_tombstones[:limit]
@@ -809,12 +801,11 @@ class IntentPayloadStore:
                     workspace_id=workspace_id,
                     session_id=session_id,
                 )
-                consumer_ref = _validate_consumer_for_kind(
+                consumer_ref = _validate_stored_consumer_for_kind(
                     consumer_ref, entry["kind"]
                 )
                 if (
-                    entry["kind"]
-                    not in {"research_start", "research_continue"}
+                    entry["kind"] not in {"research_start", "research_continue"}
                     or _RESEARCH_CONSUMER_RE.fullmatch(consumer_ref) is None
                 ):
                     raise IntentPayloadError(
@@ -858,9 +849,7 @@ class IntentPayloadStore:
                 event = self._new_event(
                     events=events,
                     kind="expiry_acknowledged",
-                    recorded_at=_canonical_timestamp(
-                        self._now(), "acknowledged_at"
-                    ),
+                    recorded_at=_canonical_timestamp(self._now(), "acknowledged_at"),
                     payload=expected,
                 )
                 self._append_event(event_fd, event)
@@ -896,7 +885,9 @@ class IntentPayloadStore:
                     }
                 root_fd, event_fd = locked
                 events, projection = self._load_state(root_fd, event_fd)
-                events, projection = self._expire_due(root_fd, event_fd, events, projection)
+                events, projection = self._expire_due(
+                    root_fd, event_fd, events, projection
+                )
                 self._audit_inventory(root_fd, projection)
                 for entry in projection["payloads"].values():
                     if entry["status"] == "active":
@@ -994,10 +985,7 @@ class IntentPayloadStore:
                         self._verify_blob(root_fd, entry)
                         raw = self._read_blob(root_fd, digest)
                         aggregate_ciphertext_bytes += len(raw)
-                        if (
-                            aggregate_ciphertext_bytes
-                            > _MAX_AGGREGATE_CIPHERTEXT_BYTES
-                        ):
+                        if aggregate_ciphertext_bytes > _MAX_AGGREGATE_CIPHERTEXT_BYTES:
                             raise _corrupt(
                                 "intent backup exceeds the aggregate ciphertext limit"
                             )
@@ -1059,9 +1047,11 @@ class IntentPayloadStore:
             )
         backup_events = self._decode_events(event_bytes)
         backup_projection = self._project(backup_events)
-        if len(backup_events) != manifest["event_count"] or (
-            backup_events[-1]["record_sha256"] if backup_events else None
-        ) != manifest["last_record_sha256"]:
+        if (
+            len(backup_events) != manifest["event_count"]
+            or (backup_events[-1]["record_sha256"] if backup_events else None)
+            != manifest["last_record_sha256"]
+        ):
             raise _corrupt("intent backup event manifest does not match")
         expected_active = {
             digest
@@ -1116,9 +1106,7 @@ class IntentPayloadStore:
             self._fsync_directory(staging)
             parent_fd = os.open(
                 parent,
-                os.O_RDONLY
-                | os.O_DIRECTORY
-                | getattr(os, "O_NOFOLLOW", 0),
+                os.O_RDONLY | os.O_DIRECTORY | getattr(os, "O_NOFOLLOW", 0),
             )
             try:
                 if self._entry_exists(parent_fd, self.root.name):
@@ -1337,12 +1325,8 @@ class IntentPayloadStore:
             "tombstone_digest": entry["expired_record_sha256"],
             "consumer_ref": entry["consumer_ref"],
             "consumer_event_ref": entry["expiry_consumer_event_ref"],
-            "consumer_operation_digest": entry[
-                "expiry_consumer_operation_digest"
-            ],
-            "acknowledgement_event_ref": entry[
-                "expiry_acknowledged_event_id"
-            ],
+            "consumer_operation_digest": entry["expiry_consumer_operation_digest"],
+            "acknowledgement_event_ref": entry["expiry_acknowledged_event_id"],
             "status": "acknowledged",
         }
 
@@ -1384,9 +1368,7 @@ class IntentPayloadStore:
             "event_id": "event:" + semantic_digest,
             "kind": kind,
             "recorded_at": recorded_at,
-            "previous_record_sha256": (
-                events[-1]["record_sha256"] if events else None
-            ),
+            "previous_record_sha256": (events[-1]["record_sha256"] if events else None),
             "payload": payload,
         }
         event["record_sha256"] = _record_digest(event)
@@ -1437,9 +1419,10 @@ class IntentPayloadStore:
             raise _corrupt("intent event schema_version is unsupported")
         if type(event["sequence"]) is not int or event["sequence"] < 1:
             raise _corrupt("intent event sequence is invalid")
-        if type(event["event_id"]) is not str or _EVENT_ID_RE.fullmatch(
-            event["event_id"]
-        ) is None:
+        if (
+            type(event["event_id"]) is not str
+            or _EVENT_ID_RE.fullmatch(event["event_id"]) is None
+        ):
             raise _corrupt("intent event identifier is invalid")
         recorded_at = _canonical_timestamp(
             event["recorded_at"], "recorded_at", stored=True
@@ -1488,18 +1471,13 @@ class IntentPayloadStore:
             self._validate_digest_ref(payload)
             if (
                 type(payload["tombstone_event_ref"]) is not str
-                or _EVENT_ID_RE.fullmatch(payload["tombstone_event_ref"])
-                is None
+                or _EVENT_ID_RE.fullmatch(payload["tombstone_event_ref"]) is None
                 or type(payload["consumer_event_ref"]) is not str
-                or _EVENT_ID_RE.fullmatch(payload["consumer_event_ref"])
-                is None
+                or _EVENT_ID_RE.fullmatch(payload["consumer_event_ref"]) is None
                 or type(payload["tombstone_digest"]) is not str
                 or _DIGEST_RE.fullmatch(payload["tombstone_digest"]) is None
                 or type(payload["consumer_operation_digest"]) is not str
-                or _DIGEST_RE.fullmatch(
-                    payload["consumer_operation_digest"]
-                )
-                is None
+                or _DIGEST_RE.fullmatch(payload["consumer_operation_digest"]) is None
                 or type(payload["consumer_ref"]) is not str
                 or not (
                     _COMMAND_CONSUMER_RE.fullmatch(payload["consumer_ref"])
@@ -1557,16 +1535,22 @@ class IntentPayloadStore:
             "provider_policy_digest",
             "blob_sha256",
         ):
-            if type(payload[field]) is not str or _DIGEST_RE.fullmatch(payload[field]) is None:
+            if (
+                type(payload[field]) is not str
+                or _DIGEST_RE.fullmatch(payload[field]) is None
+            ):
                 raise _corrupt("stored payload digest field is invalid")
-        if payload["kind"] not in _INTENT_KINDS:
+        if payload["kind"] not in _STORED_INTENT_KINDS:
             raise _corrupt("stored payload intent kind is invalid")
         for field in (
             "owner_id",
             "client_intent_id",
             "key_id",
         ):
-            if type(payload[field]) is not str or _IDENTIFIER_RE.fullmatch(payload[field]) is None:
+            if (
+                type(payload[field]) is not str
+                or _IDENTIFIER_RE.fullmatch(payload[field]) is None
+            ):
                 raise _corrupt("stored payload identity field is invalid")
         if (
             type(payload["workspace_id"]) is not str
@@ -1575,8 +1559,12 @@ class IntentPayloadStore:
             or _SESSION_RE.fullmatch(payload["session_id"]) is None
         ):
             raise _corrupt("stored payload scoped identity is invalid")
-        created_at = _canonical_timestamp(payload["created_at"], "created_at", stored=True)
-        expires_at = _canonical_timestamp(payload["expires_at"], "expires_at", stored=True)
+        created_at = _canonical_timestamp(
+            payload["created_at"], "created_at", stored=True
+        )
+        expires_at = _canonical_timestamp(
+            payload["expires_at"], "expires_at", stored=True
+        )
         if created_at != payload["created_at"] or expires_at != payload["expires_at"]:
             raise _corrupt("stored payload timestamps are not canonical")
         ttl_days = payload["ttl_days"]
@@ -1629,7 +1617,7 @@ class IntentPayloadStore:
                 if entry["consumer_ref"] is not None:
                     raise _corrupt("intent payload has multiple consumer bindings")
                 try:
-                    _validate_consumer_for_kind(
+                    _validate_stored_consumer_for_kind(
                         payload["consumer_ref"], entry["kind"]
                     )
                 except IntentPayloadError as exc:
@@ -1658,19 +1646,15 @@ class IntentPayloadStore:
                     entry is None
                     or entry["status"] != "expired"
                     or entry["expiry_acknowledged_event_id"] is not None
-                    or entry["expired_event_id"]
-                    != payload["tombstone_event_ref"]
-                    or entry["expired_record_sha256"]
-                    != payload["tombstone_digest"]
+                    or entry["expired_event_id"] != payload["tombstone_event_ref"]
+                    or entry["expired_record_sha256"] != payload["tombstone_digest"]
                     or entry["consumer_ref"] != payload["consumer_ref"]
                 ):
                     raise _corrupt(
                         "expiry acknowledgement has no exact pending tombstone"
                     )
                 entry["expiry_acknowledged_event_id"] = event["event_id"]
-                entry["expiry_consumer_event_ref"] = payload[
-                    "consumer_event_ref"
-                ]
+                entry["expiry_consumer_event_ref"] = payload["consumer_event_ref"]
                 entry["expiry_consumer_operation_digest"] = payload[
                     "consumer_operation_digest"
                 ]
@@ -1727,9 +1711,7 @@ class IntentPayloadStore:
             view = view[written:]
 
     @contextmanager
-    def _locked(
-        self, *, create: bool
-    ) -> Iterator[Optional[tuple[int, int]]]:
+    def _locked(self, *, create: bool) -> Iterator[Optional[tuple[int, int]]]:
         root_fd = self._open_root(create=create)
         if root_fd is None:
             yield None
@@ -1765,9 +1747,7 @@ class IntentPayloadStore:
                         ".payload.lock", lock_flags, 0o600, dir_fd=root_fd
                     )
             else:
-                lock_fd = os.open(
-                    ".payload.lock", lock_flags, 0o600, dir_fd=root_fd
-                )
+                lock_fd = os.open(".payload.lock", lock_flags, 0o600, dir_fd=root_fd)
         except OSError as exc:
             os.close(root_fd)
             if exc.errno == errno.ELOOP:
@@ -1828,7 +1808,9 @@ class IntentPayloadStore:
                 )
             except OSError as exc:
                 if exc.errno == errno.ELOOP:
-                    raise _insecure("intent journal must not be a symbolic link") from exc
+                    raise _insecure(
+                        "intent journal must not be a symbolic link"
+                    ) from exc
                 raise
             self._assert_secure_file(event_fd, "intent journal", 0o600)
             self._assert_path_identity(
@@ -1860,7 +1842,9 @@ class IntentPayloadStore:
                 is_final = index == len(components) - 1
                 if create:
                     try:
-                        os.mkdir(component, 0o700 if is_final else 0o755, dir_fd=current_fd)
+                        os.mkdir(
+                            component, 0o700 if is_final else 0o755, dir_fd=current_fd
+                        )
                         os.fsync(current_fd)
                     except FileExistsError:
                         pass
@@ -1916,9 +1900,7 @@ class IntentPayloadStore:
 
     def _clean_index_temps(self, root_fd: int) -> None:
         for name in os.listdir(root_fd):
-            if not (
-                name.startswith(".index.v2.json.") and name.endswith(".tmp")
-            ):
+            if not (name.startswith(".index.v2.json.") and name.endswith(".tmp")):
                 continue
             fd = os.open(
                 name,
@@ -1955,9 +1937,7 @@ class IntentPayloadStore:
             )
 
     @staticmethod
-    def _assert_path_identity(
-        parent_fd: int, name: str, fd: int, label: str
-    ) -> None:
+    def _assert_path_identity(parent_fd: int, name: str, fd: int, label: str) -> None:
         opened = os.fstat(fd)
         try:
             current = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
@@ -1977,10 +1957,12 @@ class IntentPayloadStore:
         try:
             fd = os.open("blobs", flags, dir_fd=root_fd)
         except FileNotFoundError:
-            raise _corrupt("intent blob directory is missing")
+            raise _corrupt("intent blob directory is missing") from None
         except OSError as exc:
             if exc.errno in {errno.ELOOP, errno.ENOTDIR}:
-                raise _insecure("intent blob directory must not be a symbolic link") from exc
+                raise _insecure(
+                    "intent blob directory must not be a symbolic link"
+                ) from exc
             raise
         metadata = os.fstat(fd)
         if (
@@ -2021,7 +2003,12 @@ class IntentPayloadStore:
             )
         except IntentPayloadError:
             raise
-        except (UnicodeDecodeError, json.JSONDecodeError, ValueError, RecursionError) as exc:
+        except (
+            UnicodeDecodeError,
+            json.JSONDecodeError,
+            ValueError,
+            RecursionError,
+        ) as exc:
             raise _corrupt("{} is invalid JSON".format(label)) from exc
         _validate_json_tree(value, stored=True)
         try:
@@ -2035,8 +2022,7 @@ class IntentPayloadStore:
     def _recover_storage(self, root_fd: int, projection: dict[str, Any]) -> None:
         if not self._entry_exists(root_fd, "blobs"):
             if any(
-                entry["status"] == "active"
-                for entry in projection["payloads"].values()
+                entry["status"] == "active" for entry in projection["payloads"].values()
             ):
                 raise _corrupt("intent blob directory is missing")
             return
@@ -2052,9 +2038,7 @@ class IntentPayloadStore:
             for digest, names in grouped.items():
                 final_name = digest + ".blob"
                 try:
-                    final = os.stat(
-                        final_name, dir_fd=blobs_fd, follow_symlinks=False
-                    )
+                    final = os.stat(final_name, dir_fd=blobs_fd, follow_symlinks=False)
                 except FileNotFoundError:
                     final = None
                 if final is not None and (
@@ -2112,8 +2096,7 @@ class IntentPayloadStore:
                     or _DIGEST_RE.fullmatch(orphan["aad_sha256"]) is None
                     or type(orphan["encryption"]) is not dict
                     or orphan["encryption"].get("key_id") != self.crypto.key_id
-                    or orphan["encryption"].get("algorithm")
-                    != self.crypto.algorithm
+                    or orphan["encryption"].get("algorithm") != self.crypto.algorithm
                 ):
                     raise _corrupt("orphan intent blob is not recoverable")
                 os.unlink(name, dir_fd=blobs_fd)
@@ -2145,7 +2128,9 @@ class IntentPayloadStore:
         try:
             actual = set(os.listdir(blobs_fd))
             if actual != expected:
-                raise _corrupt("intent blob inventory does not match the event authority")
+                raise _corrupt(
+                    "intent blob inventory does not match the event authority"
+                )
             for name in actual:
                 fd = os.open(
                     name,
@@ -2169,15 +2154,10 @@ class IntentPayloadStore:
             if self._entry_exists(blobs_fd, name):
                 existing = self._read_blob_from_fd(blobs_fd, name)
                 if existing != blob_bytes:
-                    raise _corrupt("intent payload content-address collision")
+                    raise _corrupt("intent payload content-address collision") from None
                 return
             temporary = ".blob.{}.{}.tmp".format(digest, secrets.token_hex(12))
-            flags = (
-                os.O_WRONLY
-                | os.O_CREAT
-                | os.O_EXCL
-                | getattr(os, "O_NOFOLLOW", 0)
-            )
+            flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
             fd = os.open(temporary, flags, 0o400, dir_fd=blobs_fd)
             try:
                 os.fchmod(fd, 0o400)
@@ -2213,7 +2193,7 @@ class IntentPayloadStore:
             except FileExistsError:
                 existing = self._read_blob_from_fd(blobs_fd, name)
                 if existing != blob_bytes:
-                    raise _corrupt("intent payload content-address collision")
+                    raise _corrupt("intent payload content-address collision") from None
             finally:
                 try:
                     os.unlink(temporary, dir_fd=blobs_fd)
@@ -2289,10 +2269,6 @@ class IntentPayloadStore:
             raise _corrupt("intent plaintext digest does not match its reference")
         envelope = self._decode_canonical_json(plaintext, "intent plaintext envelope")
         request_fields = _REQUEST_FIELDS
-        if type(envelope) is dict and "research_claim" in envelope:
-            request_fields |= _RESEARCH_CLAIM_FIELD
-        if type(envelope) is dict and "execution_contract" in envelope:
-            request_fields |= _EXECUTION_CONTRACT_FIELD
         if (
             type(envelope) is not dict
             or set(envelope) != request_fields | _ENVELOPE_METADATA_FIELDS
@@ -2315,13 +2291,13 @@ class IntentPayloadStore:
             or expires_at != entry["expires_at"]
             or envelope["provider_policy_digest"]
             != _digest(normalized["provider_policy"])
-            or envelope["provider_policy_digest"]
-            != entry["provider_policy_digest"]
+            or envelope["provider_policy_digest"] != entry["provider_policy_digest"]
             or _digest(normalized) != entry["request_digest"]
-            or _digest(_client_identity(normalized))
-            != entry["client_identity_digest"]
+            or _digest(_client_identity(normalized)) != entry["client_identity_digest"]
         ):
-            raise _corrupt("intent plaintext envelope does not match its event metadata")
+            raise _corrupt(
+                "intent plaintext envelope does not match its event metadata"
+            )
         return envelope
 
     def _verify_blob_container(
@@ -2370,9 +2346,7 @@ class IntentPayloadStore:
             )
         except (ValueError, UnicodeEncodeError, binascii.Error) as exc:
             raise _corrupt("intent encryption encoding is invalid") from exc
-        expected_tag_size = (
-            16 if self.crypto.algorithm == "AES-256-GCM" else 32
-        )
+        expected_tag_size = 16 if self.crypto.algorithm == "AES-256-GCM" else 32
         if (
             len(nonce) != 12
             or len(tag) != expected_tag_size
@@ -2476,10 +2450,7 @@ class IntentPayloadStore:
         temporary = ".index.v2.json.{}.tmp".format(secrets.token_hex(12))
         fd = os.open(
             temporary,
-            os.O_WRONLY
-            | os.O_CREAT
-            | os.O_EXCL
-            | getattr(os, "O_NOFOLLOW", 0),
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0),
             0o600,
             dir_fd=root_fd,
         )
@@ -2493,9 +2464,7 @@ class IntentPayloadStore:
                 view = view[written:]
             os.fsync(fd)
             self._assert_secure_file(fd, "intent index temporary", 0o600)
-            self._assert_path_identity(
-                root_fd, temporary, fd, "intent index temporary"
-            )
+            self._assert_path_identity(root_fd, temporary, fd, "intent index temporary")
         except Exception:
             try:
                 os.unlink(temporary, dir_fd=root_fd)
@@ -2568,12 +2537,7 @@ class IntentPayloadStore:
 
     @staticmethod
     def _write_private_path(path: Path, payload: bytes, mode: int) -> None:
-        flags = (
-            os.O_WRONLY
-            | os.O_CREAT
-            | os.O_EXCL
-            | getattr(os, "O_NOFOLLOW", 0)
-        )
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
         fd = os.open(path, flags, mode)
         try:
             os.fchmod(fd, mode)
@@ -2644,9 +2608,7 @@ class IntentPayloadStore:
             manifest["schema_version"] != _SCHEMA_VERSION
             or manifest["kind"] != "intent_payload_backup"
             or manifest["created_at"]
-            != _canonical_timestamp(
-                manifest["created_at"], "created_at", stored=True
-            )
+            != _canonical_timestamp(manifest["created_at"], "created_at", stored=True)
             or type(manifest["event_count"]) is not int
             or manifest["event_count"] < 0
             or type(manifest["key_ids"]) is not list
@@ -2661,11 +2623,7 @@ class IntentPayloadStore:
         if manifest["events_sha256"] != _digest_bytes(event_bytes):
             raise _corrupt("intent backup journal digest does not match")
         if manifest["manifest_sha256"] != _digest(
-            {
-                key: value
-                for key, value in manifest.items()
-                if key != "manifest_sha256"
-            }
+            {key: value for key, value in manifest.items() if key != "manifest_sha256"}
         ):
             raise _corrupt("intent backup manifest digest does not match")
         expected_blob_names = set()
@@ -2687,9 +2645,7 @@ class IntentPayloadStore:
             )
             aggregate_ciphertext_bytes += len(raw)
             if aggregate_ciphertext_bytes > _MAX_AGGREGATE_CIPHERTEXT_BYTES:
-                raise _corrupt(
-                    "intent backup exceeds the aggregate ciphertext limit"
-                )
+                raise _corrupt("intent backup exceeds the aggregate ciphertext limit")
             if _digest_bytes(raw) != expected_digest:
                 raise _corrupt("intent backup blob digest does not match")
             blob_bytes[digest] = raw
@@ -2715,10 +2671,7 @@ class IntentPayloadStore:
                 os.close(current)
                 current = next_fd
                 metadata = os.fstat(current)
-                if (
-                    metadata.st_uid not in {0, os.geteuid()}
-                    or metadata.st_mode & 0o022
-                ):
+                if metadata.st_uid not in {0, os.geteuid()} or metadata.st_mode & 0o022:
                     raise _insecure(
                         "backup path chain must not be group or world writable"
                     )
@@ -2731,7 +2684,9 @@ class IntentPayloadStore:
             fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
         except OSError as exc:
             if exc.errno == errno.ELOOP:
-                raise _insecure("intent backup file must not be a symbolic link") from exc
+                raise _insecure(
+                    "intent backup file must not be a symbolic link"
+                ) from exc
             raise
         try:
             IntentPayloadStore._assert_secure_file(fd, "intent backup file", mode)

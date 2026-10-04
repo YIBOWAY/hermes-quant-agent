@@ -1,0 +1,16 @@
+{
+  "captured_at": "2026-10-04T00:25:31.622605+00:00",
+  "legacy_sources": {
+    "hqa_legacy_remote": {
+      "git_ref": "refactor/coo-unify:hqa/remote_cli.py",
+      "repo": "<hqa-repository>",
+      "archive": "evidence/e2e-repair-options-20261004/runtime/hqa_legacy_remote.txt"
+    },
+    "platform_legacy_route": {
+      "git_ref": "refactor/coo-unify:src/quant_system/api/routes/assistant_remote.py",
+      "repo": "<platform-repository>",
+      "archive": "evidence/e2e-repair-options-20261004/runtime/platform_legacy_route.txt"
+    }
+  },
+  "hqa_source_vs_mirror_code_changed_paths": []
+}

@@ -271,6 +271,13 @@ def test_real_swift_helper_invalid_and_noncreating_paths(
         helper,
         b'{"operation":"encrypt","operation":"decrypt"}',
     ) == (0, {"ok": False, "code": "invalid_request"})
+    assert _invoke_real_swift_helper(
+        helper,
+        (
+            b'{"schema_version":"1.0","operation":"probe",'
+            b'"\\u006fperation":"probe","key_id":"escaped-duplicate"}'
+        ),
+    ) == (0, {"ok": False, "code": "invalid_request"})
     key_id = "hqa-probe-test-" + uuid.uuid4().hex
     assert _real_swift_request(helper, key_id, "probe") == (
         0,

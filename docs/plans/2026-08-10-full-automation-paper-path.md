@@ -1,7 +1,7 @@
 # 全自动 paper 路径实施计划（D-33）— 修订版
 
-> **历史文件，不是现行计划。** 2026-08-13 起只按
-> [`2026-08-13-personal-quant-assistant.md`](2026-08-13-personal-quant-assistant.md)
+> **历史文件，不是现行计划。** 现只按
+> [`2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)
 > 施工。本文是研究账「论文入队」来源的实现记录。不要按未完成方框续写，也不要把 D-33 当成产品线。
 
 **日期**：2026-08-10  
@@ -102,7 +102,7 @@ P1 四件套仍不存在；prompt 加固已被证明不够。
 | 本计划文件 | 仍 **untracked** → 修订后先 commit 再冻结 |
 | e400553 | **26 files / +2675/-209**，测试门必须宽于「两组 lifecycle」 |
 
-HQA wrapper 默认 `HQA_AIQP_DIR=/Users/sunyibo/programs/ai-quant-platform` → **CLI 跑 A、服务跑 B** 仍在。
+HQA wrapper 默认 `HQA_AIQP_DIR=${HOME}/programs/ai-quant-platform` → **CLI 跑 A、服务跑 B** 仍在。
 
 ---
 

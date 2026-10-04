@@ -1,0 +1,10 @@
+{
+  "head": "2d528c7412eb7807fac994e2247e378c9ff83bec",
+  "review": "1a5566ebf13559866192b7f25e0281294d7aee81c3d41298ea8a94fe48c430a5",
+  "files": [
+    "src/frontend/components/forms/OptionsScreenerForm.tsx",
+    "src/frontend/components/forms/OptionsScreenerResults.test.tsx",
+    "src/frontend/components/forms/OptionsScreenerResults.tsx"
+  ],
+  "remote_push": false
+}

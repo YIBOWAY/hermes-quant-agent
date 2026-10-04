@@ -1,5 +1,8 @@
 # Hermes 个性化量化交易 Agent 设计方案
 
+> **历史总设计，不是现行计划或权限来源。** 只作最初问题空间与取舍背景；当前入口为
+> [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md) 和 [`../plans/2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)。
+
 > 状态：修订草案（2026-07-01），已迁移到 `Hermes-quant-agent` 作为后续开发主目录。
 > **路线与阶段以 `docs/design/2026-07-01-roadmap-phases-0b-4.md` 的决策台账（D-1…D-33）为准**；本文为背景调研与总设计，个别章节（如人工 paper Gate）已被 D-33 的“自动 paper、人工 live”条件化修订。当前执行状态先看 `docs/README.md`。
 > 定位：用本机已安装的 Hermes 编排 `ai-quant-platform`，搭建一个以“数字员工 + 研究助手 + 人工审批交易助理”为核心的个人量化 agent。最终目标是 human-in-loop 半自动实盘，但实盘执行层必须独立设计、独立验收，不能靠打开旧开关实现。
@@ -11,8 +14,8 @@
 
 本项目后续开发目录为：
 
-- Hermes 编排层：`/Users/sunyibo/programs/Hermes-quant-agent`
-- 现有量化平台依赖：`/Users/sunyibo/programs/ai-quant-platform`
+- Hermes 编排层：`${HOME}/programs/Hermes-quant-agent`
+- 现有量化平台依赖：`${HOME}/programs/ai-quant-platform`
 
 本文参考《用 Hermes 做量化交易，OPC 的复利飞轮》(HEXIN, 2026-05-31, 微信公众号)。原文不是技术蓝图，更像一份“OPC + AI Agent 投资工作流复盘”：作者用 Hermes 串起 HindSight、RapidAPI、TradingView MCP、Tavily、长桥模拟仓等工具，重点不是让 LLM 直接交易，而是让 agent 负责信息收集、分析、提醒、复盘和协调。
 
@@ -79,7 +82,7 @@
 - `quant-system` 不一定在全局 PATH 内；当前可用调用方式是：
 
 ```bash
-/Users/sunyibo/programs/ai-quant-platform/ai-quant/bin/quant-system doctor
+${HOME}/programs/ai-quant-platform/ai-quant/bin/quant-system doctor
 ```
 
 已有可编排接口面：
@@ -143,8 +146,8 @@
 注意：Phase 0 中不要假设裸 `quant-system` 在 PATH。脚本和 cron 应使用绝对路径：
 
 ```bash
-cd /Users/sunyibo/programs/ai-quant-platform
-/Users/sunyibo/programs/ai-quant-platform/ai-quant/bin/quant-system doctor
+cd ${HOME}/programs/ai-quant-platform
+${HOME}/programs/ai-quant-platform/ai-quant/bin/quant-system doctor
 ```
 
 ### 6.1 通知渠道决策：local 默认，Discord 可选外发

@@ -1,5 +1,9 @@
 # Phase 0a — Read-only Digital Employee Implementation Plan
 
+> **历史实施计划，不是现行施工队列。** 唯一现行计划见
+> [`2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)。
+> 保留本文当时事实；不要按 checkbox 续写。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Stand up the first read-only Hermes digital employee — a `[SILENT]` safety-invariant watchdog and a daily pre-market digest — that orchestrates the local `ai-quant-platform` without ever touching the trading chain.
@@ -19,7 +23,7 @@ Every task's requirements implicitly include this section.
 - **Script deployment rule (verified):** Hermes cron scripts MUST physically reside in `~/.hermes/scripts/`. Symlinks and absolute repo paths are **blocked** (`cron/scheduler.py` resolves the path and requires `path.relative_to(scripts_dir)`). Deploy by **copying** a thin wrapper.
 - **Subprocess cwd:** every `quant-system` invocation runs with `cwd=<ai-quant-platform>` so the platform resolves its own config/data dirs (matches manual runs).
 - **Observability:** every job run appends one timestamped JSONL record; the watchdog stays silent (empty stdout) unless a deviation or error occurs.
-- **Absolute paths:** repo = `/Users/sunyibo/programs/Hermes-quant-agent`; platform = `/Users/sunyibo/programs/ai-quant-platform`; CLI = `/Users/sunyibo/programs/ai-quant-platform/ai-quant/bin/quant-system`.
+- **Absolute paths:** repo = `${HOME}/programs/Hermes-quant-agent`; platform = `${HOME}/programs/ai-quant-platform`; CLI = `${HOME}/programs/ai-quant-platform/ai-quant/bin/quant-system`.
 
 **Phase 0a defaults (adjustable later, resolves design-doc §12 open items):** notification channel = `local` (no Discord/messaging platform is configured yet); watchdog cadence = every 30 min; digest = daily 08:00 local; options universe = platform `sample` provider. **AI News / macro calendar are intentionally deferred** — they are HTTP-only (no CLI surface), so they belong to the later API/auth phase, not Phase 0a.
 
@@ -73,7 +77,7 @@ Responsibilities are split so each file holds one concern and the pure functions
 - Consumes: nothing (first task).
 - Produces:
   - `hqa.config.REPO_DIR: Path` — repo root (`.../Hermes-quant-agent`).
-  - `hqa.config.AIQP_DIR: Path` — `/Users/sunyibo/programs/ai-quant-platform` (override env `HQA_AIQP_DIR`).
+  - `hqa.config.AIQP_DIR: Path` — `${HOME}/programs/ai-quant-platform` (override env `HQA_AIQP_DIR`).
   - `hqa.config.QUANT_SYSTEM_BIN: Path` — `AIQP_DIR/ai-quant/bin/quant-system` (override env `HQA_QUANT_SYSTEM_BIN`).
   - `hqa.config.LOG_DIR: Path` — `REPO_DIR/logs` (override env `HQA_LOG_DIR`).
   - `hqa.config.EXPECTED_SAFETY: dict[str, str]` — `{"dry_run":"true","paper_trading":"true","live_trading_enabled":"false","kill_switch":"true"}`.
@@ -83,7 +87,7 @@ Responsibilities are split so each file holds one concern and the pure functions
 Run:
 
 ```bash
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 mkdir -p hqa scripts/hermes tests logs
 git init -q 2>/dev/null || true
 python3 -m venv .venv
@@ -148,7 +152,7 @@ import hqa.config as config
 
 def test_repo_and_platform_paths():
     assert config.REPO_DIR.name == "Hermes-quant-agent"
-    assert config.AIQP_DIR == Path("/Users/sunyibo/programs/ai-quant-platform")
+    assert config.AIQP_DIR == Path("${HOME}/programs/ai-quant-platform")
     assert config.QUANT_SYSTEM_BIN == config.AIQP_DIR / "ai-quant" / "bin" / "quant-system"
     assert config.LOG_DIR == config.REPO_DIR / "logs"
 
@@ -188,7 +192,7 @@ import os
 from pathlib import Path
 
 REPO_DIR = Path(__file__).resolve().parent.parent
-AIQP_DIR = Path(os.environ.get("HQA_AIQP_DIR", "/Users/sunyibo/programs/ai-quant-platform"))
+AIQP_DIR = Path(os.environ.get("HQA_AIQP_DIR", "${HOME}/programs/ai-quant-platform"))
 QUANT_SYSTEM_BIN = Path(
     os.environ.get("HQA_QUANT_SYSTEM_BIN", str(AIQP_DIR / "ai-quant" / "bin" / "quant-system"))
 )
@@ -914,7 +918,7 @@ Create `scripts/hermes/hqa-doctor-watchdog.sh`:
 # Thin wrapper: Hermes blocks symlinks/abs paths, so this physical file cd's
 # into the repo and exec's the version-controlled Python module.
 set -euo pipefail
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 exec /usr/bin/env python3 -m hqa.doctor_watchdog "$@"
 ```
 
@@ -924,7 +928,7 @@ Create `scripts/hermes/hqa-premarket-digest.sh`:
 #!/bin/bash
 # HQA pre-market digest wrapper (deployed into ~/.hermes/scripts/).
 set -euo pipefail
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 exec /usr/bin/env python3 -m hqa.premarket_digest "$@"
 ```
 
@@ -982,14 +986,14 @@ git commit -q -m "feat: add cron wrappers and installer"
 Run:
 
 ```bash
-bash /Users/sunyibo/programs/Hermes-quant-agent/scripts/install.sh
+bash ${HOME}/programs/Hermes-quant-agent/scripts/install.sh
 ```
 
 Expected output:
 
 ```
-installed: /Users/sunyibo/.hermes/scripts/hqa-doctor-watchdog.sh
-installed: /Users/sunyibo/.hermes/scripts/hqa-premarket-digest.sh
+installed: ${HOME}/.hermes/scripts/hqa-doctor-watchdog.sh
+installed: ${HOME}/.hermes/scripts/hqa-premarket-digest.sh
 ```
 
 - [ ] **Step 2: Smoke-test the wrappers by hand (no cron yet)**
@@ -999,8 +1003,8 @@ Run:
 ```bash
 ~/.hermes/scripts/hqa-doctor-watchdog.sh ; echo "watchdog-exit=$?"
 ~/.hermes/scripts/hqa-premarket-digest.sh ; echo "digest-exit=$?"
-tail -n 1 /Users/sunyibo/programs/Hermes-quant-agent/logs/doctor_watchdog.jsonl
-tail -n 1 /Users/sunyibo/programs/Hermes-quant-agent/logs/premarket_digest.jsonl
+tail -n 1 ${HOME}/programs/Hermes-quant-agent/logs/doctor_watchdog.jsonl
+tail -n 1 ${HOME}/programs/Hermes-quant-agent/logs/premarket_digest.jsonl
 ```
 
 Expected:
@@ -1017,13 +1021,13 @@ hermes cron create '30m' \
   --name hqa-safety-watchdog \
   --script hqa-doctor-watchdog.sh --no-agent \
   --deliver local \
-  --workdir /Users/sunyibo/programs/Hermes-quant-agent
+  --workdir ${HOME}/programs/Hermes-quant-agent
 
 hermes cron create '0 8 * * *' \
   --name hqa-premarket-digest \
   --script hqa-premarket-digest.sh --no-agent \
   --deliver local \
-  --workdir /Users/sunyibo/programs/Hermes-quant-agent
+  --workdir ${HOME}/programs/Hermes-quant-agent
 ```
 
 - [ ] **Step 4: Verify the jobs are registered and fire**

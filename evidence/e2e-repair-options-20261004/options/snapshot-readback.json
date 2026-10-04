@@ -1,0 +1,16 @@
+{
+  "status": "available",
+  "count": 20,
+  "scanned_tickers": 33,
+  "failed": [
+    [
+      "XLY",
+      "ValueError"
+    ]
+  ],
+  "sha256": {
+    "2026-10-02_meta.json": "bcfbffacc6769fcdf4512810918cc59b5ea5114a21eaf578726a4a777c4a408d",
+    "2026-10-02.3261b97b6f41475199e936f0f6d08a40.jsonl": "85c07fe74ea160588c43155d222cc57912745f8f6186b03a207d5eb23966123b"
+  },
+  "unchanged": true
+}

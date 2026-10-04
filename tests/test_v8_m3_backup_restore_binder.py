@@ -46,10 +46,10 @@ def test_v8_m3_g02_intent_backup_ciphertext_only_and_preserves_expiry(
     )
 
 
-def test_v8_m3_g02_intent_expiry_tombstone_no_silent_revive(
+def test_v8_m3_g02_bound_conversation_expiry_has_no_silent_revive(
     tmp_path: Path, clock: Clock, crypto: DeterministicCryptoFake
 ) -> None:
-    _intent.test_expiry_deletes_ciphertext_leaves_tombstone_and_prevents_revival(
+    _intent.test_bound_conversation_expiry_deletes_ciphertext_without_downstream_tombstone(
         tmp_path, clock, crypto
     )
 

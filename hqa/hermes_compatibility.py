@@ -152,8 +152,6 @@ _CURRENT_LEDGER_KEYS = _LOCAL_LEDGER_KEYS | {
     "admission_mode",
     "admission_workspace_id",
     "configured_release_workspace_id",
-    "candidate_admission_id",
-    "candidate_admission_digest",
     "connector_liveness_ready",
     "connector_liveness_reason",
     "connector_worker_id",
@@ -406,9 +404,7 @@ def _load_platform_contract(
         resolved.relative_to(root)
         if path.is_symlink() or not resolved.is_file():
             raise CompatibilityError("platform_contract_manifest_unavailable")
-        flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(
-            os, "O_NOFOLLOW", 0
-        )
+        flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | getattr(os, "O_NOFOLLOW", 0)
         descriptor = os.open(resolved, flags)
     except (OSError, ValueError) as exc:
         raise CompatibilityError("platform_contract_manifest_unavailable") from exc
@@ -423,9 +419,7 @@ def _load_platform_contract(
                 raise CompatibilityError("platform_contract_manifest_schema")
             raw = os.read(descriptor, 65_537)
         except OSError as exc:
-            raise CompatibilityError(
-                "platform_contract_manifest_unavailable"
-            ) from exc
+            raise CompatibilityError("platform_contract_manifest_unavailable") from exc
     finally:
         os.close(descriptor)
     if not raw or len(raw) > 65_536:
@@ -438,7 +432,12 @@ def _load_platform_contract(
         )
     except CompatibilityError:
         raise
-    except (UnicodeDecodeError, json.JSONDecodeError, ValueError, RecursionError) as exc:
+    except (
+        UnicodeDecodeError,
+        json.JSONDecodeError,
+        ValueError,
+        RecursionError,
+    ) as exc:
         raise CompatibilityError("platform_contract_manifest_schema") from exc
     if type(document) is not dict or set(document) != _PLATFORM_CONTRACT_KEYS:
         raise CompatibilityError("platform_contract_manifest_schema")
@@ -492,14 +491,10 @@ def _load_platform_contract(
         or document.get("hermes_contract_version_min") != 1
         or tuple(document.get("required_bool_features") or ())
         != _LOCAL_REQUIRED_BOOL_FEATURES
-        or document.get("required_exact_features")
-        != _LOCAL_REQUIRED_EXACT_FEATURES
-        or tuple(document.get("required_durable") or ())
-        != _LOCAL_REQUIRED_DURABLE
-        or document.get("durable_evidence_template")
-        != _LOCAL_DURABLE_EVIDENCE_TEMPLATE
-        or tuple(document.get("hqa_cli_operations") or ())
-        != HERMES_RUN_CLI_OPERATIONS
+        or document.get("required_exact_features") != _LOCAL_REQUIRED_EXACT_FEATURES
+        or tuple(document.get("required_durable") or ()) != _LOCAL_REQUIRED_DURABLE
+        or document.get("durable_evidence_template") != _LOCAL_DURABLE_EVIDENCE_TEMPLATE
+        or tuple(document.get("hqa_cli_operations") or ()) != HERMES_RUN_CLI_OPERATIONS
         or tuple(endpoint_pairs) != _LOCAL_HTTP_ENDPOINTS
         or tuple(write_contract.get("run_submit_fields") or ())
         != HERMES_RUN_SUBMIT_FIELDS
@@ -507,8 +502,7 @@ def _load_platform_contract(
         != HERMES_RUN_FORBIDDEN_FIELDS
         or fork_requires.get("preserve_source")
         is not HERMES_SESSION_FORK_PRESERVE_SOURCE
-        or fork_requires.get("fork_point_format")
-        != HERMES_SESSION_FORK_POINT_FORMAT
+        or fork_requires.get("fork_point_format") != HERMES_SESSION_FORK_POINT_FORMAT
     ):
         raise CompatibilityError("platform_contract_manifest_drift")
     return PlatformCompatibilityContract(
@@ -664,9 +658,7 @@ def _collect_reprobe_identity(
                 *platform_trigger_files,
                 *PLATFORM_LOCAL_AGENT_TRIGGER_FILES,
             )
-        platform_digest = _contract_digest(
-            config.platform_repo, platform_trigger_files
-        )
+        platform_digest = _contract_digest(config.platform_repo, platform_trigger_files)
     except CompatibilityError:
         platform_digest = "unavailable"
         blockers.append("platform_reprobe_trigger_unavailable")
@@ -869,8 +861,6 @@ def _validate_current_ledger_projection(
     admission_mode = ledger["admission_mode"]
     admission_workspace = ledger["admission_workspace_id"]
     configured_workspace = ledger["configured_release_workspace_id"]
-    candidate_id = ledger["candidate_admission_id"]
-    candidate_digest = ledger["candidate_admission_digest"]
     connector_ready = ledger["connector_liveness_ready"]
     connector_reason = ledger["connector_liveness_reason"]
     connector_worker = ledger["connector_worker_id"]
@@ -882,7 +872,7 @@ def _validate_current_ledger_projection(
     event_cursor = ledger["release_event_cursor"]
 
     if (
-        admission_mode not in {"closed", "candidate", "local_trust", "release"}
+        admission_mode not in {"closed", "local_trust", "release"}
         or admission_workspace != "ws-local-main"
         or not _is_bounded_id(configured_workspace)
         or type(connector_ready) is not bool
@@ -897,15 +887,6 @@ def _validate_current_ledger_projection(
         or event_cursor < 0
         or event_cursor > _MAX_EVENT_CURSOR
     ):
-        raise CompatibilityError("platform_health_schema")
-
-    candidate_pair_absent = candidate_id is None and candidate_digest is None
-    candidate_pair_valid = (
-        _is_bounded_id(candidate_id)
-        and type(candidate_digest) is str
-        and _SHA256_RE.fullmatch(candidate_digest) is not None
-    )
-    if not candidate_pair_absent and not candidate_pair_valid:
         raise CompatibilityError("platform_health_schema")
 
     if connector_age is not None:
@@ -944,7 +925,6 @@ def _validate_current_ledger_projection(
     elif connector_reason == "connector_liveness_unavailable":
         connector_shape_valid = connector_identity_absent or (
             admission_mode == "closed"
-            and (candidate_pair_valid or release_authorized)
             and ledger["mutation_enabled"] is True
             and connector_candidate_observation
         )
@@ -987,21 +967,12 @@ def _validate_current_ledger_projection(
         raise CompatibilityError("platform_health_schema")
     if (
         admission_mode == "closed"
-        and candidate_pair_valid
-        and connector_reason != "connector_liveness_unavailable"
-    ):
-        raise CompatibilityError("platform_health_schema")
-    if (
-        admission_mode == "closed"
         and release_authorized
         and connector_reason not in {"ready", "connector_liveness_unavailable"}
     ):
         raise CompatibilityError("platform_health_schema")
     if connector_ready:
-        if (
-            connector_reason != "ready"
-            or not connector_record_present
-        ):
+        if connector_reason != "ready" or not connector_record_present:
             raise CompatibilityError("platform_health_schema")
     elif connector_reason == "ready":
         raise CompatibilityError("platform_health_schema")
@@ -1014,7 +985,6 @@ def _validate_current_ledger_projection(
     if admission_workspace != configured_workspace:
         if (
             admission_mode != "closed"
-            or not candidate_pair_absent
             or release_authorized
             or composer_ready
             or release_stamp is not None
@@ -1033,23 +1003,8 @@ def _validate_current_ledger_projection(
         raise CompatibilityError("platform_mutation_enabled_drift")
     if release_authorized and ledger["mutation_enabled"] is not True:
         raise CompatibilityError("platform_health_schema")
-    if (
-        release_authorized
-        and admission_mode == "closed"
-        and not candidate_pair_absent
-    ):
-        raise CompatibilityError("platform_health_schema")
-    if admission_mode == "candidate" and (
-        not candidate_pair_valid
-        or release_authorized
-        or not connector_ready
-        or ledger["mutation_enabled"] is not True
-        or composer_ready is not True
-    ):
-        raise CompatibilityError("platform_health_schema")
     if admission_mode == "local_trust" and (
         profile != "local_agent_v0_2"
-        or not candidate_pair_absent
         or release_authorized
         or not connector_ready
         or ledger["mutation_enabled"] is not True
@@ -1061,7 +1016,6 @@ def _validate_current_ledger_projection(
         raise CompatibilityError("platform_health_schema")
     if admission_mode == "release" and (
         not release_authorized
-        or not candidate_pair_valid
         or release_stamp is None
         or public_cutover is None
         or ledger["mutation_enabled"] is not True
@@ -1076,9 +1030,7 @@ def _validate_current_ledger_projection(
         raise CompatibilityError("platform_health_schema")
     if public_cutover is not None and release_stamp is None:
         raise CompatibilityError("platform_health_schema")
-    if release_authorized and (
-        release_stamp is None or public_cutover is None
-    ):
+    if release_authorized and (release_stamp is None or public_cutover is None):
         raise CompatibilityError("platform_health_schema")
 
 
@@ -1269,8 +1221,7 @@ def _validate_hermes_capabilities(
         raise CompatibilityError("bool_feature_drift")
     required_exact = contract.document["required_exact_features"]
     if not isinstance(required_exact, dict) or any(
-        features.get(name) != expected
-        for name, expected in required_exact.items()
+        features.get(name) != expected for name, expected in required_exact.items()
     ):
         raise CompatibilityError("exact_feature_drift")
 
@@ -1390,9 +1341,7 @@ def _run_probes(config: CompatibilityConfig) -> Tuple[List[Dict[str, Any]], List
             )
             blockers.append(code)
         try:
-            authorization_token = _read_owner_only_api_key(
-                config.hermes_api_key_file
-            )
+            authorization_token = _read_owner_only_api_key(config.hermes_api_key_file)
         except CompatibilityError as exc:
             code = _safe_error_code(
                 str(exc),

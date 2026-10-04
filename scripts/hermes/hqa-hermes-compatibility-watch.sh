@@ -65,6 +65,10 @@ fi
 export HQA_HERMES_COMPAT_HERMES_CLI="$HQA_INSTALLED_HERMES_CLI"
 
 cd __HQA_REPO_DIR__
+if [ "__HERMES_SCRIPTS_DIR__" = "$HOME/.hermes/scripts" ] && \
+   [ -f "$HOME/.local/state/hermes-official/installation.json" ]; then
+  exec "__HQA_REPO_DIR__/.venv/bin/python" -m hqa.hermes_official_update health
+fi
 exec python3 -m hqa.hermes_compatibility_cli check \
   --no-agent \
   --profile local_agent_v0_2 \

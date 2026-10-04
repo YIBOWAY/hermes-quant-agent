@@ -1,5 +1,9 @@
 # Phase 0b — Observability & Governance Foundation Implementation Plan
 
+> **历史实施计划，不是现行施工队列。** 唯一现行计划见
+> [`2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)。
+> 保留本文当时事实；不要按 checkbox 续写。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build the Hermes-layer review/error-log system (the "记得你如何做错过" cognition store) and the broker-sim acceptance-gate checker — both read-only w.r.t. the trading chain.
@@ -15,7 +19,7 @@
 - **Layer separation (D-2):** The review store is Hermes-layer, dedicated, separate from the Phase 0a `logs/*.jsonl` run-logs and from the platform review pool.
 - **Dual format (D-3):** `review/entries.jsonl` is authoritative; `review/entries.md` is a lossless render from it.
 - **Python 3.9 compat:** every module starts with `from __future__ import annotations`.
-- **Absolute paths:** repo = `/Users/sunyibo/programs/Hermes-quant-agent`.
+- **Absolute paths:** repo = `${HOME}/programs/Hermes-quant-agent`.
 - **Test toolchain:** `./.venv/bin/pytest -q` (use `-o addopts=""` for raw counts). Baseline before this phase: **25 passed**.
 
 ---

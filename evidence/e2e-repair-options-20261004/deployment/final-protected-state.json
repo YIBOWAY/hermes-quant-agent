@@ -1,0 +1,13 @@
+{
+  "captured_at": "2026-10-04T01:22:24.999486+00:00",
+  "protected_hashes": {
+    "trials/trials.jsonl": "bd4a21b2f3cf6ea5fc01c2baa77528715288b677de9e43642815c31077597f50",
+    "assistant_remote/book.json": "677229c79edeaa5abd028b288cb69a53711398ab6b99d698965a94d161020cba",
+    "research_intake/policy.json": "c39d76243ef862c018f2a2fe77d0deaa5a4326701d718da7769d461d21f81dab",
+    "research_intake/admission_v2/recipes.json": "2f9e89417ba13edb19fe0283c59a2c01177fa4ef7c7ba33816847ffa6c9e05eb"
+  },
+  "changed_since_previous_audit": [],
+  "trial_rows": 91,
+  "source_sha": "67b526e16ca418ec012ad4029a00fed413c794a9",
+  "mirror_sha": "67b526e16ca418ec012ad4029a00fed413c794a9"
+}

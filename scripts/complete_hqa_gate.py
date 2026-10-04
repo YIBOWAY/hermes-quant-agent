@@ -96,7 +96,13 @@ def load_canonical_json(content: bytes, *, field: str) -> object:
         raise
     except (json.JSONDecodeError, RecursionError) as exc:
         raise GateError("%s_invalid" % field) from exc
-    if _canonical_json(document) != content:
+    try:
+        canonical = _canonical_json(document)
+    except UnicodeEncodeError as exc:
+        raise GateError("%s_not_utf8" % field) from exc
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise GateError("%s_nonfinite" % field) from exc
+    if canonical != content:
         raise GateError("%s_not_canonical" % field)
     return document
 

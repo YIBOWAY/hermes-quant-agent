@@ -1,5 +1,9 @@
 # D-31 Wave 2 — Bridge/Chat Foundations, Approvals Mutation, Candidate Apply, Scene-B Reality, Page Parity
 
+> **历史已交付计划。** 下文 worker 指令、旧 chat/approval/candidate 路径和 success
+> criteria 都不是现行 NEXT 或授权；当前只按
+> [`../../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md) 指向的唯一现行计划执行。
+
 > **Delivery addendum (2026-07-15): CLOSED AS PARTIAL D-31.** Candidate apply、Tasks
 > 只读模型和 Scene-B Gate 1→Gate 2→Futu final→Gate 3 人工 commit 已完成；有效
 > promotion 是 `promo-b7bbab8cf571a5f4ff43aa652aebf3bc`，reviewed commit 是
@@ -11,9 +15,9 @@
 > list/detail/messages **只读**接线。chat write、Hermes approval mutation、unified Results 和
 > legacy redirects 仍关闭；本轮 session read 无 LLM/provider 调用、无新数据库 migration。
 > 权威事实见
-> [`../../audits/2026-07-15-d31-wave2-evidence.md`](../../audits/2026-07-15-d31-wave2-evidence.md)，
+> [`../../audits/2026-07-15-d31-wave2-evidence.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/audits/2026-07-15-d31-wave2-evidence.md)，
 > 后续见
-> [`2026-07-15-d31-wave3-official-api-bff.md`](2026-07-15-d31-wave3-official-api-bff.md)。
+> [`2026-07-15-d31-wave3-official-api-bff.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/superpowers/plans/2026-07-15-d31-wave3-official-api-bff.md)。
 
 > **For agentic workers:** Use superpowers:subagent-driven-development. Wave 1 three-plan delivery remains complete and partial relative to full D-31.
 

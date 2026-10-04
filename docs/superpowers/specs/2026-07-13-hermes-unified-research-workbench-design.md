@@ -1,7 +1,7 @@
 # Hermes 统一研究工作台设计 spec（D-31）
 
-> **历史设计，不是现行计划。** 2026-08-13 起只按
-> [`../../plans/2026-08-13-personal-quant-assistant.md`](../../plans/2026-08-13-personal-quant-assistant.md)
+> **历史设计，不是现行计划。** 现只按
+> [`../../plans/2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)
 > 施工。`/hermes` 仍是首页，但目标是五个动词，不是再做一套工作台产品。
 
 > 状态：**产品与架构设计已确认**（2026-07-13）；第一批三份正式 implementation
@@ -11,7 +11,7 @@
 >
 > **2026-07-16 execution amendment（优先于本文后续旧顺序）：** D-32 已冻结真正 Agent v0.2
 > + 完整 `/hermes` Web Chat，唯一 active implementation plan 是
-> [`../plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md`](../plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md)。
+> [`../plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/superpowers/plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md)。
 > Discord/历史 Session 在 Web 只读，网页写入须新建或显式 fork 到 managed Session。尚未 live
 > apply 的 migration 006 与 multi-Attempt research 冲突；当前 runner 会重放旧 SQL，因此选择
 > 修订未上线的 006 并重做证据，不能默认追加 007。Scene-B 三道 Gate 保持各自权威和 route，
@@ -25,7 +25,7 @@
 > 的 Slice 0-8 交付记录。D-31 扩大并修订 D-17 的具体 UI 范围，但继承全部安全门。
 >
 > 三方代码/运行时边界：`Hermes-quant-agent`（HQA）拥有研究编排；
-> `/Users/sunyibo/programs/ai-quant-platform` 拥有领域后端、PostgreSQL 和平台前端；本机受控
+> `${HOME}/programs/ai-quant-platform` 拥有领域后端、PostgreSQL 和平台前端；本机受控
 > Hermes source/install/runtime 是 canonical Session/Run/event/provider/approval/stop 的第三个
 > owned dependency，必须固定身份后在独立 branch/worktree 开发。
 
@@ -744,7 +744,7 @@ CI/常规测试不得调用真实 Grok/Codex、不得外网、不得触发回测
 > **2026-07-16 execution amendment：** 本节原有“另写 bridge/chat plan”的顺序已经完成其
 > 历史作用，不再是 active queue。D-32 已冻结真正 Agent v0.2 + 完整 `/hermes` Web Chat，
 > 唯一 implementation plan 为
-> [`../plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md`](../plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md)。
+> [`../plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/superpowers/plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md)。
 > Discord 保持可用但不是临时网页方案；公共 composer 在最终 Gate 前保持 OFF。新复核还发现
 > migration 006 的 `UNIQUE(task_id)` 与 multi-Attempt research 冲突，因此不得按下文旧
 > 顺序先行 live apply；当前 runner 下不能默认追加 007，须以新计划的 revised-006、

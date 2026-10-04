@@ -1,0 +1,21 @@
+{
+  "schema": "hqa.fork_footer_copy_review/v1",
+  "reviewed_at": "2026-10-04T01:17:45.207984+00:00",
+  "status": "approved_for_local_frontend_release",
+  "source_base_sha": "2d528c7412eb7807fac994e2247e378c9ff83bec",
+  "reviewed_files": [
+    "src/frontend/components/hermes/shell/HermesWorkbenchDock.tsx"
+  ],
+  "source_sha256": {
+    "src/frontend/components/hermes/shell/HermesWorkbenchDock.tsx": "a011ceb714322e5c88a551d076fef2ba3d1f269fddde9adc6f9980e66ddb6e1a"
+  },
+  "blockers": [],
+  "assessment": "The read-only session footer no longer promises exact-message branching where the official Hermes adapter declares it unavailable. It directs users to supported continuation options in details or a new blank conversation. The diff changes precisely two Chinese/English readOnlySessionText string literals; no state, conditions, event handlers, interfaces, permissions or API calls change.",
+  "checks": {
+    "only_two_localized_string_literals_changed": true,
+    "git_diff_check_exit_code": 0
+  },
+  "existing_validation": "Main agent reports 318 Hermes tests passed. Reviewer inspected only this text diff and did not rerun tests.",
+  "scope": "Final local frontend followup release under existing authorization; subsequent production adoption is verified separately. No live trading, remote push, migration, manual cycle or new feature scope.",
+  "reviewer_product_edits": false
+}

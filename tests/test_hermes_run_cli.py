@@ -3,7 +3,6 @@ from __future__ import annotations
 import io
 import json
 from collections.abc import Mapping
-from pathlib import Path
 from typing import Any, Optional, Union
 
 import pytest
@@ -82,12 +81,10 @@ class _FakeRunAdapter:
             created=self.created,
             idempotency_key=idempotency_key,
             conversation_session_id=(
-                self.conversation_session_id
-                or str(request_body["session_id"])
+                self.conversation_session_id or str(request_body["session_id"])
             ),
             resolved_session_id=(
-                self.resolved_session_id
-                or str(request_body["session_id"])
+                self.resolved_session_id or str(request_body["session_id"])
             ),
         )
 
@@ -217,7 +214,7 @@ def test_capabilities_requires_durable_and_managed_history_contract(
             "session-fork",
         ],
         "write_contract": {
-            "run_submit_fields": ["input", "session_id", "metadata", "instructions"],
+            "run_submit_fields": ["input", "session_id", "metadata"],
             "platform_must_not_send": [
                 "conversation_history",
                 "previous_response_id",
@@ -304,84 +301,6 @@ def test_submit_receipt_keeps_root_and_resolved_tip_distinct(
     assert response["session_id"] == "web_tip"
 
 
-def test_submit_allows_only_canonical_paper_intake_instructions(
-    monkeypatch: pytest.MonkeyPatch,
-    tmp_path: Path,
-) -> None:
-    adapter = _FakeRunAdapter()
-    intake_root = tmp_path / "paper-intake"
-    source_path = intake_root / "drafts" / "factor.py"
-    monkeypatch.setattr("hqa.config.PAPER_INTAKE_DIR", intake_root)
-    request_body = {
-        "input": "private exact paper prompt",
-        "session_id": "web_managed_1",
-        "metadata": {"command_id": "cmd-2", "source": "platform"},
-        "instructions": (
-            "This run is governed by hqa.paper_intake/v1. You must use web_search "
-            "to discover the requested paper unless the user supplied an exact URL; "
-            "you must use web_extract on the selected paper URL and inspect at least "
-            "4096 UTF-8 bytes of paper text. Then derive one Python factor "
-            "implementation and create it with the write_file tool at this exact "
-            f"absolute path: {source_path}. Do not claim completion unless all three "
-            "tool-backed steps succeeded."
-        ),
-    }
-
-    code, response, _ = _run(
-        monkeypatch,
-        "submit",
-        _body(idempotency_key="paper-key-1", request_body=request_body),
-        adapter=adapter,
-    )
-
-    assert code == 0
-    assert response["ok"] is True
-    assert adapter.calls[-1][1]["request_body"] == request_body  # type: ignore[index]
-
-
-@pytest.mark.parametrize(
-    "instructions",
-    [
-        "This run is governed by hqa.paper_intake/v1.",
-        (
-            "This run is governed by hqa.paper_intake/v1. You must use web_search "
-            "to discover the requested paper unless the user supplied an exact URL; "
-            "you must use web_extract on the selected paper URL and inspect at least "
-            "4096 UTF-8 bytes of paper text. Then derive one Python factor "
-            "implementation and create it with the write_file tool at this exact "
-            "absolute path: /tmp/outside.py. Do not claim completion unless all three "
-            "tool-backed steps succeeded."
-        ),
-    ],
-)
-def test_submit_rejects_noncanonical_system_instructions(
-    monkeypatch: pytest.MonkeyPatch,
-    tmp_path: Path,
-    instructions: str,
-) -> None:
-    adapter = _FakeRunAdapter()
-    monkeypatch.setattr("hqa.config.PAPER_INTAKE_DIR", tmp_path / "paper-intake")
-
-    code, response, _ = _run(
-        monkeypatch,
-        "submit",
-        _body(
-            idempotency_key="paper-key-invalid",
-            request_body={
-                "input": "paper prompt",
-                "session_id": "web_managed_1",
-                "metadata": {"command_id": "cmd-2", "source": "platform"},
-                "instructions": instructions,
-            },
-        ),
-        adapter=adapter,
-    )
-
-    assert code == 2
-    assert response["error"]["code"] == "run_invalid_request"
-    assert adapter.calls == []
-
-
 @pytest.mark.parametrize(
     "forbidden",
     ["conversation_history", "previous_response_id", "prompt", "messages"],
@@ -446,6 +365,35 @@ def test_status_and_events_match_platform_process_contract(
             }
         ],
     }
+
+
+def test_events_reject_a_gap_in_the_durable_replay(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    class _GappedRunAdapter(_FakeRunAdapter):
+        def stream_events(
+            self,
+            run_id: str,
+            *,
+            since_seq: int = 0,
+        ) -> list[StreamEvent]:
+            return [
+                StreamEvent(
+                    seq=since_seq + 2,
+                    event_type="run.completed",
+                    run_id=run_id,
+                )
+            ]
+
+    code, response, _ = _run(
+        monkeypatch,
+        "events",
+        _body(run_id="run_cli_1", since_seq=4),
+        adapter=_GappedRunAdapter(),
+    )
+
+    assert code == 1
+    assert response["error"]["code"] == "run_replay_invalid"
 
 
 def test_session_ensure_and_fork_are_digest_bound(

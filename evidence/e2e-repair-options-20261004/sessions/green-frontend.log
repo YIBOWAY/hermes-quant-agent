@@ -1,0 +1,13 @@
+
+> ai-quant-platform-frontend@0.1.0 test
+> vitest run lib/hermes/resultsReadModel.test.ts lib/hermes/resultsComponents.test.ts lib/hermes/sessionForkUi.test.ts lib/hermes/sessionForkPage.test.ts lib/hermes/sessionForkNavigation.test.ts lib/hermes/workspaceClient.test.ts lib/hermes/composerAttempt.test.ts lib/hermes/composerPresentation.test.ts
+
+
+ RUN  v4.1.8 <platform-repository>/src/frontend
+
+
+ Test Files  8 passed (8)
+      Tests  92 passed (92)
+   Start at  08:27:46
+   Duration  443ms (transform 962ms, setup 0ms, import 1.38s, tests 269ms, environment 0ms)
+

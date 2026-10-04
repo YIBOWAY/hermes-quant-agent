@@ -1,5 +1,8 @@
 # Hermes gateway 0.18.2 capability evidence
 
+> **历史冻结证据，不是现役接口合同或 NEXT。** 当前边界从
+> [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md) 进入，禁止按本文旧 checkout/端口施工。
+
 > **历史合同 / 当前失配（2026-07-15）。** 本文冻结的是旧 TUI WebSocket checkout
 > `4281151ae859241351ba14d8c7682dc67ff4c126` 与 `server.py` SHA-256
 > `2a05d8979ee3e4edb0e534f4db1c421d2064f36c8290234c3cf1496365ba7d17`。当前本机 Hermes
@@ -7,7 +10,7 @@
 > `539d36e7fe90e2fc5df1d454febffab5b78736ddc9c0083fda0ee8f07d588d11`，所以 installation
 > fingerprint **不再匹配**，旧 bridge 必须 fail-closed。后文均是历史冻结证据，不能据此
 > 打开 chat/session mutation。D-31 当前采用 official API Server 的只读合同：
-> [`hermes-api-server-0.18.2.md`](hermes-api-server-0.18.2.md)。
+> [`hermes-api-server-0.18.2.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/contracts/hermes-api-server-0.18.2.md)。
 > 下文的 `127.0.0.1:9119` 只是旧 checkout 的冻结默认值；当前运行时动态 Dashboard WS 同样
 > 只作诊断。两者都不是 Wave 3 connector 的固定 transport。正式接入只以 official API
 > Server `127.0.0.1:8642` 合同为准。
@@ -16,7 +19,7 @@ Observed 2026-07-13. This document is a local compatibility snapshot, not a
 promise about newer Hermes versions.
 
 Machine-readable twin:
-[`config/hermes-gateway-capabilities.v1.json`](../../config/hermes-gateway-capabilities.v1.json).
+[`config/hermes-gateway-capabilities.v1.json`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/config/hermes-gateway-capabilities.v1.json).
 Chat write admission remains fail-closed until
 `python -m hqa.hermes_capability_cli verify-chat` exits 0 against a
 Git-bound independent review record and a matching installation fingerprint.
@@ -39,34 +42,34 @@ Exact commands (read-only; no network model call):
 ```bash
 hermes --version
 hermes serve --help
-git -C /Users/sunyibo/.hermes/hermes-agent rev-parse HEAD
-git -C /Users/sunyibo/.hermes/hermes-agent status \
+git -C ${HOME}/.hermes/hermes-agent rev-parse HEAD
+git -C ${HOME}/.hermes/hermes-agent status \
   --porcelain --untracked-files=no
 shasum -a 256 \
-  /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+  ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
 rg -n '^@method\("(session|prompt|approval|config)' \
-  /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+  ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
 rg -n \
   -e 'client_request|idempoten|request_correlation|request_lookup' \
   -e 'run_id|event_id|event_cursor' \
   -e 'requested_provider|actual_provider|fallback' \
   -e 'approval.*(digest|ttl|expir|single)' \
   -e 'interrupt.*(idempoten|reconcil)' \
-  /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+  ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
 sed -n '1138,1152p' \
-  /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+  ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
 sed -n '4515,4610p' \
-  /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+  ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
 sed -n '5161,5304p' \
-  /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+  ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
 sed -n '5528,5680p' \
-  /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+  ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
 sed -n '8420,8525p' \
-  /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+  ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
 sed -n '8114,8170p' \
-  /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+  ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
 sed -n '10199,10315p' \
-  /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+  ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
 ```
 
 Record both matching and zero-result searches. A false capability means the
@@ -80,7 +83,7 @@ from unrelated billing, process, or internal implementation code.
 
 ```text
 Hermes Agent v0.18.2 (2026.7.7.2) · upstream b03c94db
-Install directory: /Users/sunyibo/.hermes/hermes-agent
+Install directory: ${HOME}/.hermes/hermes-agent
 Install method: git
 Python: 3.11.15
 OpenAI SDK: 2.24.0
@@ -272,7 +275,7 @@ is byte-identical to the working default contract (digest above).
 | Reason | current Hermes contract lacks deterministic request recovery, replayable event identity, Run identity, immutable provider/fallback policy and actual-provider evidence. |
 
 Machine-readable twin:
-[`config/hermes-gateway-capabilities.v1.review.json`](../../config/hermes-gateway-capabilities.v1.review.json)
+[`config/hermes-gateway-capabilities.v1.review.json`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/config/hermes-gateway-capabilities.v1.review.json)
 (`verdict: "blocked"`). Chat write/stream admission remains fail-closed;
 `verify-chat` must not exit 0 until a later source-backed contract and a
 committed independent `ready` review exist against a clean matching

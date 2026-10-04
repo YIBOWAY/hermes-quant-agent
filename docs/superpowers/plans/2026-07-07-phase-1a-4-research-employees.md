@@ -1,7 +1,7 @@
 # Phase 1a-4 — 研究员工扩容 Implementation Plan (D-26)
 
 > **Superseded (2026-07-10):** 本 implementation plan 已由
-> [`2026-07-10-phase-1a-4-v2.md`](2026-07-10-phase-1a-4-v2.md) 替代。
+> [`2026-07-10-phase-1a-4-v2.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/superpowers/plans/2026-07-10-phase-1a-4-v2.md) 替代。
 > 产品需求可继续作为历史输入，但 paper repository、价格、signal identity、
 > prediction ledger 与 cron/notify 代码模板均不得直接执行。
 >
@@ -95,7 +95,7 @@ Expected: `Error: WebSocket error (status=7, code=301607): history kline symbol 
 
 Run (platform repo):
 ```bash
-cd /Users/sunyibo/programs/ai-quant-platform && ./.venv/bin/python -c "
+cd ${HOME}/programs/ai-quant-platform && ./.venv/bin/python -c "
 from quant_system.execution.account_storage import PaperAccountStorage
 from quant_system.config import load_settings
 s = load_settings()
@@ -107,7 +107,7 @@ Expected: `load() -> None` (no file created). Confirms the read-only load path e
 
 - [ ] **Step 4: Confirm `ops_status` currently calls reconcile (proves Task P3 is real work)**
 
-Run: `grep -n "reconcile_pending_sleeves" /Users/sunyibo/programs/ai-quant-platform/src/quant_system/execution/paper_strategy_operations.py`
+Run: `grep -n "reconcile_pending_sleeves" ${HOME}/programs/ai-quant-platform/src/quant_system/execution/paper_strategy_operations.py`
 Expected: a hit at the `ops_status` method (~line 282). Confirms the read-only fork is needed.
 
 If any step's expected output differs, STOP and reconcile the plan before proceeding.
@@ -203,7 +203,7 @@ def test_data_prices_missing_symbol_in_unavailable(tmp_path):
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd /Users/sunyibo/programs/ai-quant-platform && ./.venv/bin/python -m pytest tests/test_cli_data_prices.py -q`
+Run: `cd ${HOME}/programs/ai-quant-platform && ./.venv/bin/python -m pytest tests/test_cli_data_prices.py -q`
 Expected: FAIL (`No such command 'prices'` / import error).
 
 - [ ] **Step 3: Implement `data prices`**

@@ -1,5 +1,8 @@
 # Candidate Integrity and Scoped Gate 3 Implementation Plan
 
+> **历史已交付计划。** 本文不是现行计划、NEXT 或 Gate/promotion 操作授权；当前只按
+> [`../../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md) 指向的唯一现行计划和产品动作面执行。
+
 > **Delivery status (2026-07-14): DELIVERED AND POST-REVIEW HARDENED.** The
 > repo-anchored candidate repository, immutable manifest, exact Gate 2 CAS,
 > dry-run migration, exact-ID/digest one-shot loader, and isolated Gate 3
@@ -41,7 +44,7 @@
 > and committed as `524e791e5e3e22cec12a4166ad8fc3617c735566`; status reached `reviewed`,
 > cleanup reached `cleaned`, and factor `agent_candidate_wave2_sceneb_mom20_v3`
 > is in the platform promoted registry. See
-> [`../../audits/2026-07-15-d31-wave2-evidence.md`](../../audits/2026-07-15-d31-wave2-evidence.md).
+> [`../../audits/2026-07-15-d31-wave2-evidence.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/audits/2026-07-15-d31-wave2-evidence.md).
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -53,7 +56,7 @@
 
 ## Global Constraints
 
-- Canonical candidate root is <code>resolve_candidates_dir(resolve_agent_output_dir())</code>. With no explicit override and no <code>QS_AGENT_OUTPUT_DIR</code>, this is the repo-anchored absolute path <code>/Users/sunyibo/programs/ai-quant-platform/data/agent_run/agent/candidates</code>; it never depends on process CWD or <code>QS_DATA_DIR</code>.
+- Canonical candidate root is <code>resolve_candidates_dir(resolve_agent_output_dir())</code>. With no explicit override and no <code>QS_AGENT_OUTPUT_DIR</code>, this is the repo-anchored absolute path <code>${HOME}/programs/ai-quant-platform/data/agent_run/agent/candidates</code>; it never depends on process CWD or <code>QS_DATA_DIR</code>.
 - Every production candidate read/write/list/detail/review/load/migrate/promote call receives an agent-output root and derives <code>agent/candidates</code> exactly once. No active source keeps <code>Path("data/agent_run")</code>, a string default of <code>"data/agent_run"</code>, a module-level candidate-root constant, or a direct public <code>--candidates-dir</code> bypass.
 - <code>metadata.json</code> and candidate artifact bytes become immutable after atomic publication.
 - Same candidate ID plus the same manifest digest is an idempotent read of the existing object; same ID plus a different digest is a conflict and writes nothing.
@@ -1212,11 +1215,11 @@ Parametrize omissions of each of the four HQA approve options, an empty/whitespa
 Run:
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 ./ai-quant/bin/python -m pytest -q tests/test_api_agent.py \
   tests/test_cli_json_output.py tests/test_api_response_models.py
 
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 ./.venv/bin/pytest -q tests/test_quant_cli.py tests/test_factor_repro.py \
   tests/test_factor_repro_cli.py tests/test_install.py
 ~~~
@@ -1263,7 +1266,7 @@ For read-only migration visibility, list/detail may use <code>list_for_read</cod
 Run:
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 npm --prefix src/frontend run generate:api-types
 ./ai-quant/bin/python -m pytest -q tests/test_api_agent.py \
   tests/test_cli_json_output.py tests/test_api_response_models.py \
@@ -1272,7 +1275,7 @@ npm --prefix src/frontend run test
 npm --prefix src/frontend run type-check
 npm --prefix src/frontend run lint
 
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 ./.venv/bin/pytest -q tests/test_quant_cli.py tests/test_factor_repro.py \
   tests/test_factor_repro_cli.py tests/test_install.py
 ~~~
@@ -1684,7 +1687,7 @@ git commit -m "feat(agent): prepare Gate 3 diffs in isolated review worktrees"
 - [ ] **Step 1: Run focused platform safety suites**
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 ./ai-quant/bin/python -m pytest -q \
   tests/test_candidate_manifest.py \
   tests/test_candidate_repository.py \
@@ -1709,12 +1712,12 @@ Expected: all pass.
 - [ ] **Step 2: Run frontend and HQA caller gates**
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 npm --prefix src/frontend run test
 npm --prefix src/frontend run type-check
 npm --prefix src/frontend run lint
 
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 ./.venv/bin/pytest -q tests/test_quant_cli.py tests/test_factor_repro.py \
   tests/test_factor_repro_cli.py tests/test_install.py
 ~~~
@@ -1741,10 +1744,10 @@ Address accepted findings using <code>superpowers:receiving-code-review</code> a
 - [ ] **Step 4: Run complete repository gates**
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 ./scripts/verify.sh
 
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 ./.venv/bin/pytest
 ~~~
 
@@ -1767,12 +1770,12 @@ Use each live document for its existing role: agent rules in <code>AGENTS.md</co
 Commit the two repositories separately and stage only the named files:
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 git add AGENTS.md README.md docs/INDEX.md
 git commit -m "docs(agent): record candidate integrity and Gate 3 delivery"
 git diff --check HEAD^ HEAD
 
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 git add AGENTS.md README.md docs/README.md skills/hermes/hqa-quant/SKILL.md \
   docs/design/vision-daily-life.md docs/design/hermes_quant_agent_plan.md \
   docs/design/2026-07-01-roadmap-phases-0b-4.md \

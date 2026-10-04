@@ -40,15 +40,15 @@ release stamp/cutover 或 live trading 已完成。
 | operator control source | `730968a71c1f670b568c019619b1d63e436fde7d321fabe19d11b234f518c428` |
 
 首次运行输入位于
-`/Users/sunyibo/programs/Hermes-quant-agent/artifacts/alphazerobeta-e2e-20260731.CKKG3r/`。
+`${HOME}/programs/Hermes-quant-agent/artifacts/alphazerobeta-e2e-20260731.CKKG3r/`。
 
 ## 3. 两轮运行必须分开
 
 | 窗口 | 运行事实 | 论文 intake 判定 |
 |---|---|---|
-| 首次真实 Web 尝试 | Hermes Session `web_211e8ec3eb6944bcc5c83f1eaae535e9a3964b6f`、Command `2f6d48f5-7a18-458c-bfc5-28c9923ae0e8`、Run `run_ac253949311b47929d445f50f963456a` 因缺失 durable approval snapshot 投影而失败；zero orders。 | **FAIL**。该尝试没有越过 approval recovery。 |
-| 第一轮修复后完成态（2026-07-31 至 2026-08-01） | Candidate `candidate_5ddfd4db518146318beebf4a58f45d5a`；Platform Session `wm_fb5f44086e3c059ce65cf0f314a9222f`、Hermes Session `web_fb5f44086e3c059ce65cf0f314a9222fb0a1bee5`；Command `3176607c-4202-4646-8781-4bf7dcb1dab2` version 13 / attempt 1 和 Run `run_f62837e8fda84cd7a04a37239f258e2d` 为 `succeeded`。真实 provider、5 次 allow-once approval、直接 PDF/全文读取和 durable persistence 有证据；candidate 后续已 revoke。 | **FAIL（追溯纠正）**。原报告把外层成功和模型结论误写成 paper-research PASS；当时没有由运行时强制的 digest-bound intake contract、typed no-body tool receipts 与 HQA verifier，不能接受 reproducibility/non-actionable 判定。 |
-| 2026-08-01 web-search retest | Candidate `candidate_087abe73ffb54fb9914fac6817862c01`、digest `6324041cca7b8a33ca40a55b5e24318bb4225f6c6e83019c843436f0eef0afa0`；Platform Session `wm_39f4577b534c9a9bca8eb5c634339408`、Hermes Session `web_39f4577b534c9a9bca8eb5c634339408cd82dd74`；Command `850d34cd-6286-4fdb-9151-4c6b333ef895` version 11 / attempt 1 和 Run `run_7cf82203191743ff85cb373285579ab6` 为 `succeeded`；candidate 后续已 revoke。 | **FAIL**。权威 trace 为 `web_search=0`、`web_extract=1` 且失败；模型 prose 声称使用 web search，trace 直接反证。 |
+| 首次真实 Web 尝试 | Hermes Session `private-identifier-002`、Command `private-identifier-003`、Run `private-chat-identity-001` 因缺失 durable approval snapshot 投影而失败；zero orders。 | **FAIL**。该尝试没有越过 approval recovery。 |
+| 第一轮修复后完成态（2026-07-31 至 2026-08-01） | Candidate `candidate_5ddfd4db518146318beebf4a58f45d5a`；Platform Session `private-chat-identity-002`、Hermes Session `private-identifier-004`；Command `private-identifier-005` version 13 / attempt 1 和 Run `private-chat-identity-003` 为 `succeeded`。真实 provider、5 次 allow-once approval、直接 PDF/全文读取和 durable persistence 有证据；candidate 后续已 revoke。 | **FAIL（追溯纠正）**。原报告把外层成功和模型结论误写成 paper-research PASS；当时没有由运行时强制的 digest-bound intake contract、typed no-body tool receipts 与 HQA verifier，不能接受 reproducibility/non-actionable 判定。 |
+| 2026-08-01 web-search retest | Candidate `candidate_087abe73ffb54fb9914fac6817862c01`、digest `6324041cca7b8a33ca40a55b5e24318bb4225f6c6e83019c843436f0eef0afa0`；Platform Session `private-chat-identity-004`、Hermes Session `private-identifier-006`；Command `private-identifier-007` version 11 / attempt 1 和 Run `private-chat-identity-005` 为 `succeeded`；candidate 后续已 revoke。 | **FAIL**。权威 trace 为 `web_search=0`、`web_extract=1` 且失败；模型 prose 声称使用 web search，trace 直接反证。 |
 
 第一轮的 approval-projection 修复是真实闭环，但它只修复 approval recovery，不能据此把论文
 intake 也判为通过。2026-08-01 retest 是新的 candidate、新的 Session/Command/Run 和新的
@@ -58,9 +58,9 @@ preflight，不能与第一轮合并成一个“最终重跑 PASS”。
 
 | 检查项 | 状态 | 证据与解释 |
 |---|---|---|
-| Browser UI / managed Session | **PASS** | Platform Session `wm_39f4577b534c9a9bca8eb5c634339408` 精确对应 Hermes Session `web_39f4577b534c9a9bca8eb5c634339408cd82dd74`；浏览器提交和最终只读详情可复核。 |
+| Browser UI / managed Session | **PASS** | Platform Session `private-chat-identity-004` 精确对应 Hermes Session `private-identifier-006`；浏览器提交和最终只读详情可复核。 |
 | dispatch / provider / command approval | **PASS** | supervised connector 完成真实 dispatch；actual provider/model=`xai-oauth/grok-4.5`。Run usage=`489719` input、`3930` output、`493649` total；Session usage=`10` API calls、`53623` input、`436096` cache-read、`3930` output、`1668` reasoning。2 个 approval grant 均 exact allow-once 且 consumed。此项不推导论文 intake 成功。 |
-| Command / durable Run | **PASS** | Command `850d34cd-6286-4fdb-9151-4c6b333ef895` 在 version 11、attempt 1 为 `succeeded`；Run `run_7cf82203191743ff85cb373285579ab6` 为 `succeeded`。 |
+| Command / durable Run | **PASS** | Command `private-identifier-007` 在 version 11、attempt 1 为 `succeeded`；Run `private-chat-identity-005` 为 `succeeded`。 |
 | Hermes durable events | **PASS（运行事实）** | `tool.started=13`、`tool.completed=13`、`run.completed=1`；`approval.request`、`approval.decision_recorded`、`approval.responded`、`approval.release_committed`、`approval.signalled` 各 `2`。这些事件证明 lifecycle，不证明 intake 合同。 |
 | 直接 PDF / 全文读取 | **PASS** | 直接下载/读取路径取得 PDF 与全文证据；这是内容可访问性，不等于 web-search intake 合同完成。 |
 | tool trace | **FAIL（paper intake）** | `web_search=0`；`web_extract=1` 且失败；`terminal=5`（其中一次 exit 124）；`read_file=5`；`skill_view=2`。模型 prose 声称 web search，不能覆盖该 trace。 |
@@ -93,7 +93,7 @@ arXiv 主源；安装态 HQA skill 也已是 1.18.5，并明确要求实际 `web
 
 2026-08-01 retest 的正式 preflight 为：
 
-`/Users/sunyibo/programs/Hermes-quant-agent/artifacts/alphazerobeta-websearch-retest-20260801.pEDa3x/preflight/agent-v0.2-candidate-evidence.json`
+`${HOME}/programs/Hermes-quant-agent/artifacts/alphazerobeta-websearch-retest-20260801.pEDa3x/preflight/agent-v0.2-candidate-evidence.json`
 
 - SHA-256：
   `eba8099bf3801927f3d93b40d1e133546d7cbcc4eece4c58b416bf52bd29a136`
@@ -112,7 +112,7 @@ arXiv 主源；安装态 HQA skill 也已是 1.18.5，并明确要求实际 `web
 
 | 证据 | 路径 |
 |---|---|
-| retest bundle | `/Users/sunyibo/programs/Hermes-quant-agent/artifacts/alphazerobeta-websearch-retest-20260801.pEDa3x/` |
+| retest bundle | `${HOME}/programs/Hermes-quant-agent/artifacts/alphazerobeta-websearch-retest-20260801.pEDa3x/` |
 | read-only oracle summary（非 release receipt） | `oracle-summary.json`（SHA-256 `c29e42014a9562a8826fad8cc506de74ba0f80b9e88daaaf9a49d15ee3767e8c`） |
 | direct PDF | `paper/2607.18001.pdf`（`750580` bytes；SHA-256 `d9b61183059b5b17d1dc32dc9a690babd3a1e068ec48652c3d975adf70b2778f`） |
 | extracted full text | `paper/2607.18001.txt`（`152195` bytes；SHA-256 `e728f588387419626bf81f10a232fdf8ff5003ce422a98c640f0b83f84f82bdb`） |
@@ -121,9 +121,9 @@ arXiv 主源；安装态 HQA skill 也已是 1.18.5，并明确要求实际 `web
 | final live UI | `browser/03-final-live.png`（SHA-256 `c9514ce2de63a3f2e7de5447d114279712ead368c914b4e85d114640f8c0f5cd`） |
 | final read-only detail | `browser/04-final-readonly-detail.png`（SHA-256 `9222c2748ca2e83721a7f33893844ec57c0f3313eab80b82e366c2960c02b97a`） |
 | Platform restart receipt | `platform-restart-retry/restart-receipt.json`（SHA-256 `2299d5bf7d4b244b426e5e5dfccf1bfbad9d1db2348e7c07cc3215c0b8416602`，status=`passed`、`release_authorized=false`） |
-| 第一轮 exact prompt/control source | `/Users/sunyibo/programs/Hermes-quant-agent/artifacts/alphazerobeta-e2e-20260731.CKKG3r/` |
-| 第一轮 sealed preflight | `/Users/sunyibo/programs/Hermes-quant-agent/artifacts/alphazerobeta-compat-fix-e2e-20260731.luZH43/candidate-preflight-release-final/bundle/agent-v0.2-candidate-evidence.json` |
-| 第一轮 Platform restart receipt | `/Users/sunyibo/programs/Hermes-quant-agent/artifacts/alphazerobeta-compat-fix-e2e-20260731.luZH43/platform-restart-final/restart-receipt.json` |
+| 第一轮 exact prompt/control source | `${HOME}/programs/Hermes-quant-agent/artifacts/alphazerobeta-e2e-20260731.CKKG3r/` |
+| 第一轮 sealed preflight | `${HOME}/programs/Hermes-quant-agent/artifacts/alphazerobeta-compat-fix-e2e-20260731.luZH43/candidate-preflight-release-final/bundle/agent-v0.2-candidate-evidence.json` |
+| 第一轮 Platform restart receipt | `${HOME}/programs/Hermes-quant-agent/artifacts/alphazerobeta-compat-fix-e2e-20260731.luZH43/platform-restart-final/restart-receipt.json` |
 
 第一轮环境证据继续只支持其明确子项：Hermes
 `199a251d20ec62be3845681f40d220a40fabd7d8`、HQA
@@ -131,7 +131,7 @@ arXiv 主源；安装态 HQA skill 也已是 1.18.5，并明确要求实际 `web
 `2eb714d1ef4ece96a664a816b1f3392d1640809e` 的安装/restart/compatibility 记录；旧 sealed
 manifest SHA-256
 `439b5731b52e761168caaa5202e495a0c0c7f2ef2aa50f7557864eb2eb110da5`；以及 pre-028 backup
-`/Users/sunyibo/programs/Hermes-quant-agent/artifacts/maple-e2e-20260731T060327Z/live-pre028-backup/quantplatform-pre028.dump`
+`${HOME}/programs/Hermes-quant-agent/artifacts/maple-e2e-20260731T060327Z/live-pre028-backup/quantplatform-pre028.dump`
 SHA-256
 `017d29a6abb4a4cd0c51e7e6f573dab250f9f45a3b21e350cd80d3ff0b7b273e`、隔离 restore 和 schema
 fingerprint `e3f713ac05a1a990cfa9be45157e880e06709c425a4883736544d8f2b626f33a`。

@@ -141,7 +141,13 @@ def load_review(path: Path, *, forbidden_roots: tuple[Path, ...] = ()) -> tuple[
     document = _strict_json(content)
     if not isinstance(document, dict):
         raise ReviewError("review_schema_invalid")
-    if canonical_json(document) != content:
+    try:
+        canonical = canonical_json(document)
+    except UnicodeEncodeError as exc:
+        raise ReviewError("review_invalid_json") from exc
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ReviewError("review_nonfinite") from exc
+    if canonical != content:
         raise ReviewError("review_not_canonical")
     return document, {
         "path": str(path),

@@ -20,9 +20,6 @@ from hqa.intent_payload_crypto import (
     MacOSKeychainCrypto,
 )
 from hqa.intent_payloads import IntentPayloadError, IntentPayloadStore
-from hqa.paper_intake import execution_contract_digest, execution_instructions
-from hqa.research_claim import research_claim_digest
-
 
 _STDIN_LIMIT = 600_000
 _COMMANDS = frozenset({"put", "bind_resolve", "probe", "initialize-key"})
@@ -87,7 +84,12 @@ def _read_stdin_object() -> dict[str, Any]:
         )
     except _InputError:
         raise
-    except (UnicodeDecodeError, json.JSONDecodeError, ValueError, RecursionError) as exc:
+    except (
+        UnicodeDecodeError,
+        json.JSONDecodeError,
+        ValueError,
+        RecursionError,
+    ) as exc:
         raise _InputError("intent_invalid_json", "invalid JSON stdin") from exc
     if not isinstance(document, dict):
         raise _InputError("intent_invalid_json", "JSON stdin must be an object")
@@ -206,14 +208,6 @@ def _bind_resolve(store: IntentPayloadStore, request: dict[str, Any]) -> dict[st
     kind = envelope.get("kind")
     if type(kind) is str:
         result["kind"] = kind
-    claim = envelope.get("research_claim")
-    if claim is not None:
-        result["research_claim_digest"] = research_claim_digest(claim)
-    contract = envelope.get("execution_contract")
-    if contract is not None:
-        result["execution_contract"] = contract
-        result["execution_contract_digest"] = execution_contract_digest(contract)
-        result["execution_instructions"] = execution_instructions(contract)
     return result
 
 
@@ -301,7 +295,9 @@ def main(
 
     # Strip optional null payload_digest for a closed schema on success.
     if document.get("payload_digest") is None and "payload_digest" in document:
-        document = {key: value for key, value in document.items() if key != "payload_digest"}
+        document = {
+            key: value for key, value in document.items() if key != "payload_digest"
+        }
     _emit(document)
     return 0
 

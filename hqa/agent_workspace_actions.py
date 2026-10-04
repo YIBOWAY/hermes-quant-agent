@@ -1,30 +1,23 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import datetime, timezone
 import hashlib
 import json
 import math
 import re
+from dataclasses import dataclass
+from datetime import datetime, timezone
 from typing import Any, Mapping, Optional, Union
 from urllib.parse import quote
 
 from hqa.agent_workspace_contract import WorkspaceRef
-
 
 _ACTION_KINDS = frozenset(
     {
         "managed_session.create",
         "managed_session.fork",
         "conversation.turn",
-        "research.start",
-        "research.continue",
-        "research.plan.confirm",
         "run.stop.request",
         "hermes.command_approval.decide",
-        "gate1.formula_source.confirm",
-        "gate2.candidate.review",
-        "gate3.promotion_review.prepare",
     }
 )
 _COMMON_DOCUMENT_FIELDS = frozenset(
@@ -43,17 +36,6 @@ _ACTION_FIELDS = {
     },
     "conversation.turn": _COMMON_DOCUMENT_FIELDS
     | {"managed_session_ref", "payload_ref", "payload_digest"},
-    "research.start": _COMMON_DOCUMENT_FIELDS
-    | {
-        "managed_session_ref",
-        "payload_ref",
-        "payload_digest",
-        "initial_mode",
-    },
-    "research.continue": _COMMON_DOCUMENT_FIELDS
-    | {"managed_session_ref", "task_ref", "payload_ref", "payload_digest"},
-    "research.plan.confirm": _COMMON_DOCUMENT_FIELDS
-    | {"task_ref", "plan_version", "plan_digest", "confirmation_note"},
     "run.stop.request": _COMMON_DOCUMENT_FIELDS
     | {"run_ref", "task_ref", "attempt_ref", "platform_job_ref"},
     "hermes.command_approval.decide": _COMMON_DOCUMENT_FIELDS
@@ -64,17 +46,6 @@ _ACTION_FIELDS = {
         "expected_status",
         "expected_expires_at",
         "decision",
-    },
-    "gate1.formula_source.confirm": _COMMON_DOCUMENT_FIELDS
-    | {"task_ref", "reviewed_source_sha256", "confirmation_note"},
-    "gate2.candidate.review": _COMMON_DOCUMENT_FIELDS
-    | {"candidate_ref", "expected_digest", "expected_status", "note"},
-    "gate3.promotion_review.prepare": _COMMON_DOCUMENT_FIELDS
-    | {
-        "candidate_ref",
-        "expected_digest",
-        "final_backtest_receipt_ref",
-        "base_commit",
     },
 }
 _IDENTIFIER_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,199}\Z")
@@ -160,9 +131,7 @@ def _normalize_timestamp(value: Any) -> str:
         parsed = datetime.fromisoformat(parsed_value)
         if parsed.tzinfo is None or parsed.utcoffset() is None:
             raise ValueError("expected_expires_at must be timezone-aware")
-        return parsed.astimezone(timezone.utc).strftime(
-            "%Y-%m-%dT%H:%M:%S.%fZ"
-        )
+        return parsed.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
     except (ValueError, OverflowError, OSError) as exc:
         raise ValueError(
             "expected_expires_at must be a canonical timezone-aware timestamp"
@@ -239,9 +208,7 @@ class ForkIntoManagedSession:
                 "source_channel must be discord, historical, or web_managed"
             )
         _validate_source_cursor(self.fork_point)
-        _validate_digest(
-            self.new_provider_policy_digest, "new_provider_policy_digest"
-        )
+        _validate_digest(self.new_provider_policy_digest, "new_provider_policy_digest")
         _validate_payload_ttl_days(self.payload_ttl_days)
 
 
@@ -255,65 +222,8 @@ class ConversationTurn:
 
     def __post_init__(self) -> None:
         _validate_common(self.client_action_id, self.workspace)
-        _validate_ref(
-            self.managed_session_ref, "managed_session_ref", "session:"
-        )
+        _validate_ref(self.managed_session_ref, "managed_session_ref", "session:")
         _validate_payload_binding(self.payload_ref, self.payload_digest)
-
-
-@dataclass(frozen=True)
-class StartResearch:
-    client_action_id: str
-    workspace: WorkspaceRef
-    managed_session_ref: str
-    payload_ref: str
-    payload_digest: str
-    initial_mode: str
-
-    def __post_init__(self) -> None:
-        _validate_common(self.client_action_id, self.workspace)
-        _validate_ref(
-            self.managed_session_ref, "managed_session_ref", "session:"
-        )
-        _validate_payload_binding(self.payload_ref, self.payload_digest)
-        if type(self.initial_mode) is not str or self.initial_mode != "plan_only":
-            raise ValueError("initial_mode must be plan_only")
-
-
-@dataclass(frozen=True)
-class ContinueResearch:
-    client_action_id: str
-    workspace: WorkspaceRef
-    managed_session_ref: str
-    task_ref: str
-    payload_ref: str
-    payload_digest: str
-
-    def __post_init__(self) -> None:
-        _validate_common(self.client_action_id, self.workspace)
-        _validate_ref(
-            self.managed_session_ref, "managed_session_ref", "session:"
-        )
-        _validate_ref(self.task_ref, "task_ref", "task:")
-        _validate_payload_binding(self.payload_ref, self.payload_digest)
-
-
-@dataclass(frozen=True)
-class ConfirmResearchPlan:
-    client_action_id: str
-    workspace: WorkspaceRef
-    task_ref: str
-    plan_version: int
-    plan_digest: str
-    confirmation_note: str
-
-    def __post_init__(self) -> None:
-        _validate_common(self.client_action_id, self.workspace)
-        _validate_ref(self.task_ref, "task_ref", "task:")
-        if type(self.plan_version) is not int or self.plan_version < 1:
-            raise ValueError("plan_version must be a positive integer")
-        _validate_digest(self.plan_digest, "plan_digest")
-        _validate_note(self.confirmation_note, "confirmation_note")
 
 
 @dataclass(frozen=True)
@@ -330,9 +240,7 @@ class RequestStop:
         _validate_ref(self.run_ref, "run_ref", "run:")
         _validate_optional_ref(self.task_ref, "task_ref", "task:")
         _validate_optional_ref(self.attempt_ref, "attempt_ref", "attempt:")
-        _validate_optional_ref(
-            self.platform_job_ref, "platform_job_ref", "job:"
-        )
+        _validate_optional_ref(self.platform_job_ref, "platform_job_ref", "job:")
 
 
 @dataclass(frozen=True)
@@ -351,10 +259,7 @@ class DecideHermesCommandApproval:
         _validate_ref(self.approval_ref, "approval_ref", "approval:")
         _validate_ref(self.run_ref, "run_ref", "run:")
         _validate_digest(self.command_digest, "command_digest")
-        if (
-            type(self.expected_status) is not str
-            or self.expected_status != "pending"
-        ):
+        if type(self.expected_status) is not str or self.expected_status != "pending":
             raise ValueError("expected_status must be pending")
         if type(self.decision) is not str or self.decision not in (
             "allow_once",
@@ -368,94 +273,19 @@ class DecideHermesCommandApproval:
         )
 
 
-@dataclass(frozen=True)
-class ConfirmFormulaSource:
-    client_action_id: str
-    workspace: WorkspaceRef
-    task_ref: str
-    reviewed_source_sha256: str
-    confirmation_note: str
-
-    def __post_init__(self) -> None:
-        _validate_common(self.client_action_id, self.workspace)
-        _validate_ref(self.task_ref, "task_ref", "task:")
-        _validate_digest(
-            self.reviewed_source_sha256, "reviewed_source_sha256"
-        )
-        _validate_note(self.confirmation_note, "confirmation_note")
-
-
-@dataclass(frozen=True)
-class ReviewCandidateCAS:
-    client_action_id: str
-    workspace: WorkspaceRef
-    candidate_ref: str
-    expected_digest: str
-    expected_status: str
-    note: str
-
-    def __post_init__(self) -> None:
-        _validate_common(self.client_action_id, self.workspace)
-        _validate_ref(self.candidate_ref, "candidate_ref", "candidate:")
-        _validate_digest(self.expected_digest, "expected_digest")
-        if (
-            type(self.expected_status) is not str
-            or self.expected_status != "pending"
-        ):
-            raise ValueError("expected_status must be pending")
-        _validate_note(self.note, "note")
-
-
-@dataclass(frozen=True)
-class PreparePromotionReview:
-    client_action_id: str
-    workspace: WorkspaceRef
-    candidate_ref: str
-    expected_digest: str
-    final_backtest_receipt_ref: str
-    base_commit: str
-
-    def __post_init__(self) -> None:
-        _validate_common(self.client_action_id, self.workspace)
-        _validate_ref(self.candidate_ref, "candidate_ref", "candidate:")
-        _validate_digest(self.expected_digest, "expected_digest")
-        _validate_ref(
-            self.final_backtest_receipt_ref,
-            "final_backtest_receipt_ref",
-            "receipt:",
-        )
-        if (
-            type(self.base_commit) is not str
-            or _HEX40_RE.fullmatch(self.base_commit) is None
-        ):
-            raise ValueError("base_commit must be a lowercase 40-hex commit")
-
-
 _UserAction = Union[
     CreateManagedSession,
     ForkIntoManagedSession,
     ConversationTurn,
-    StartResearch,
-    ContinueResearch,
-    ConfirmResearchPlan,
     RequestStop,
     DecideHermesCommandApproval,
-    ConfirmFormulaSource,
-    ReviewCandidateCAS,
-    PreparePromotionReview,
 ]
 _ACTION_TYPES = (
     CreateManagedSession,
     ForkIntoManagedSession,
     ConversationTurn,
-    StartResearch,
-    ContinueResearch,
-    ConfirmResearchPlan,
     RequestStop,
     DecideHermesCommandApproval,
-    ConfirmFormulaSource,
-    ReviewCandidateCAS,
-    PreparePromotionReview,
 )
 
 
@@ -498,39 +328,6 @@ def _action_to_raw_document(action: _UserAction) -> dict[str, Any]:
             }
         )
         return _strict_json_document(document)
-    if type(action) is StartResearch:
-        document.update(
-            {
-                "kind": "research.start",
-                "managed_session_ref": action.managed_session_ref,
-                "payload_ref": action.payload_ref,
-                "payload_digest": action.payload_digest,
-                "initial_mode": action.initial_mode,
-            }
-        )
-        return _strict_json_document(document)
-    if type(action) is ContinueResearch:
-        document.update(
-            {
-                "kind": "research.continue",
-                "managed_session_ref": action.managed_session_ref,
-                "task_ref": action.task_ref,
-                "payload_ref": action.payload_ref,
-                "payload_digest": action.payload_digest,
-            }
-        )
-        return _strict_json_document(document)
-    if type(action) is ConfirmResearchPlan:
-        document.update(
-            {
-                "kind": "research.plan.confirm",
-                "task_ref": action.task_ref,
-                "plan_version": action.plan_version,
-                "plan_digest": action.plan_digest,
-                "confirmation_note": action.confirmation_note,
-            }
-        )
-        return _strict_json_document(document)
     if type(action) is RequestStop:
         document.update(
             {
@@ -552,40 +349,6 @@ def _action_to_raw_document(action: _UserAction) -> dict[str, Any]:
                 "expected_status": action.expected_status,
                 "expected_expires_at": action.expected_expires_at,
                 "decision": action.decision,
-            }
-        )
-        return _strict_json_document(document)
-    if type(action) is ConfirmFormulaSource:
-        document.update(
-            {
-                "kind": "gate1.formula_source.confirm",
-                "task_ref": action.task_ref,
-                "reviewed_source_sha256": action.reviewed_source_sha256,
-                "confirmation_note": action.confirmation_note,
-            }
-        )
-        return _strict_json_document(document)
-    if type(action) is ReviewCandidateCAS:
-        document.update(
-            {
-                "kind": "gate2.candidate.review",
-                "candidate_ref": action.candidate_ref,
-                "expected_digest": action.expected_digest,
-                "expected_status": action.expected_status,
-                "note": action.note,
-            }
-        )
-        return _strict_json_document(document)
-    if type(action) is PreparePromotionReview:
-        document.update(
-            {
-                "kind": "gate3.promotion_review.prepare",
-                "candidate_ref": action.candidate_ref,
-                "expected_digest": action.expected_digest,
-                "final_backtest_receipt_ref": (
-                    action.final_backtest_receipt_ref
-                ),
-                "base_commit": action.base_commit,
             }
         )
         return _strict_json_document(document)
@@ -624,9 +387,10 @@ def parse_user_action_v1(document: Mapping[str, Any]) -> _UserAction:
         raise ValueError("unknown UserActionV1 kind")
     if set(document) != _ACTION_FIELDS[kind]:
         raise ValueError("UserActionV1 document requires exact fields")
-    if type(document.get("schema_version")) is not int or document.get(
-        "schema_version"
-    ) != 1:
+    if (
+        type(document.get("schema_version")) is not int
+        or document.get("schema_version") != 1
+    ):
         raise ValueError("schema_version must be the integer 1")
     common = {
         "client_action_id": document["client_action_id"],
@@ -654,30 +418,6 @@ def parse_user_action_v1(document: Mapping[str, Any]) -> _UserAction:
             payload_ref=document["payload_ref"],
             payload_digest=document["payload_digest"],
         )
-    if document["kind"] == "research.start":
-        return StartResearch(
-            **common,
-            managed_session_ref=document["managed_session_ref"],
-            payload_ref=document["payload_ref"],
-            payload_digest=document["payload_digest"],
-            initial_mode=document["initial_mode"],
-        )
-    if document["kind"] == "research.continue":
-        return ContinueResearch(
-            **common,
-            managed_session_ref=document["managed_session_ref"],
-            task_ref=document["task_ref"],
-            payload_ref=document["payload_ref"],
-            payload_digest=document["payload_digest"],
-        )
-    if document["kind"] == "research.plan.confirm":
-        return ConfirmResearchPlan(
-            **common,
-            task_ref=document["task_ref"],
-            plan_version=document["plan_version"],
-            plan_digest=document["plan_digest"],
-            confirmation_note=document["confirmation_note"],
-        )
     if document["kind"] == "run.stop.request":
         return RequestStop(
             **common,
@@ -696,29 +436,6 @@ def parse_user_action_v1(document: Mapping[str, Any]) -> _UserAction:
             expected_expires_at=document["expected_expires_at"],
             decision=document["decision"],
         )
-    if document["kind"] == "gate1.formula_source.confirm":
-        return ConfirmFormulaSource(
-            **common,
-            task_ref=document["task_ref"],
-            reviewed_source_sha256=document["reviewed_source_sha256"],
-            confirmation_note=document["confirmation_note"],
-        )
-    if document["kind"] == "gate2.candidate.review":
-        return ReviewCandidateCAS(
-            **common,
-            candidate_ref=document["candidate_ref"],
-            expected_digest=document["expected_digest"],
-            expected_status=document["expected_status"],
-            note=document["note"],
-        )
-    if document["kind"] == "gate3.promotion_review.prepare":
-        return PreparePromotionReview(
-            **common,
-            candidate_ref=document["candidate_ref"],
-            expected_digest=document["expected_digest"],
-            final_backtest_receipt_ref=document["final_backtest_receipt_ref"],
-            base_commit=document["base_commit"],
-        )
     raise ValueError("unknown UserActionV1 kind")
 
 
@@ -734,16 +451,6 @@ def route_for_action(action: _UserAction) -> str:
         return "/api/hermes/managed-sessions/{}/turns".format(
             quote(action.managed_session_ref, safe="")
         )
-    if type(action) is StartResearch:
-        return "/api/hermes/research-tasks"
-    if type(action) is ContinueResearch:
-        return "/api/hermes/research-tasks/{}/attempts".format(
-            quote(action.task_ref, safe="")
-        )
-    if type(action) is ConfirmResearchPlan:
-        return "/api/hermes/research-tasks/{}/plan-confirmations".format(
-            quote(action.task_ref, safe="")
-        )
     if type(action) is RequestStop:
         return "/api/hermes/runs/{}/stop-requests".format(
             quote(action.run_ref, safe="")
@@ -751,15 +458,5 @@ def route_for_action(action: _UserAction) -> str:
     if type(action) is DecideHermesCommandApproval:
         return "/api/hermes/command-approvals/{}/decisions".format(
             quote(action.approval_ref, safe="")
-        )
-    if type(action) is ConfirmFormulaSource:
-        return "/api/hermes/gate1/formula-confirmations"
-    if type(action) is ReviewCandidateCAS:
-        return "/api/hermes/gate2/candidates/{}/reviews".format(
-            quote(action.candidate_ref, safe="")
-        )
-    if type(action) is PreparePromotionReview:
-        return "/api/hermes/gate3/candidates/{}/promotion-preparations".format(
-            quote(action.candidate_ref, safe="")
         )
     raise TypeError("unknown UserActionV1 type")

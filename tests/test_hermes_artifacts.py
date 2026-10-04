@@ -450,3 +450,96 @@ def test_read_rejects_invalid_manifest_contract(tmp_path, corruption) -> None:
         feed.read()
 
     assert excinfo.value.code == "hermes_artifact_feed_corrupt"
+
+
+def test_rebuild_accepts_ledger_probe_fields_and_projects_split(tmp_path) -> None:
+    risk_path = tmp_path / "logs" / "portfolio_risk.jsonl"
+    risk_path.parent.mkdir(parents=True)
+    artifact = _risk_artifact()
+    artifact["account"]["equity"] = 1_053_879.53
+    artifact["reason_codes"] = ["paper_account_ledger_split"]
+    artifact["status"] = "degraded"
+    artifact["account_source"] = {
+        "primary": "backend_api",
+        "legacy_cli": {
+            "status": "split",
+            "equity": 999_997.30,
+            "cash": 999_691.37,
+        },
+    }
+    risk_path.write_text(json.dumps(artifact) + "\n", encoding="utf-8")
+    feed = hermes_artifacts.HermesArtifactFeed(
+        tmp_path / "artifacts" / "hermes-feed.v1.json",
+        portfolio_risk_path=risk_path,
+        prediction_ledger=predictions.PredictionLedger(
+            tmp_path / "predictions",
+            run_history=lambda symbols, start, end: (
+                0,
+                _history_payload(start=start, end=end),
+            ),
+            now=lambda: "2026-07-11T04:00:00Z",
+        ),
+        foresight_publisher=market_foresight.MarketForesightPublisher(
+            tmp_path / "foresight",
+            prediction_ledger=predictions.PredictionLedger(
+                tmp_path / "predictions",
+                run_history=lambda symbols, start, end: (
+                    0,
+                    _history_payload(start=start, end=end),
+                ),
+                now=lambda: "2026-07-11T04:00:00Z",
+            ),
+        ),
+        now=lambda: "2026-07-11T05:00:00Z",
+    )
+
+    manifest = feed.rebuild()
+
+    assert manifest["read_status"] == "available"
+    item = next(row for row in manifest["items"] if row["kind"] == "portfolio_risk")
+    assert item["status"] == "degraded"
+    assert item["data"]["account_equity"] == 1_053_879.53
+    assert item["data"]["ledger_split"] is True
+    assert "paper_account_ledger_split" in item["data"]["reason_codes"]
+
+
+def test_rebuild_rejects_unknown_ledger_probe_status(tmp_path) -> None:
+    risk_path = tmp_path / "logs" / "portfolio_risk.jsonl"
+    risk_path.parent.mkdir(parents=True)
+    artifact = _risk_artifact()
+    artifact["account_source"] = {
+        "primary": "backend_api",
+        "legacy_cli": {"status": "sometimes"},
+    }
+    risk_path.write_text(json.dumps(artifact) + "\n", encoding="utf-8")
+    feed = hermes_artifacts.HermesArtifactFeed(
+        tmp_path / "artifacts" / "hermes-feed.v1.json",
+        portfolio_risk_path=risk_path,
+        prediction_ledger=predictions.PredictionLedger(
+            tmp_path / "predictions",
+            run_history=lambda symbols, start, end: (
+                0,
+                _history_payload(start=start, end=end),
+            ),
+            now=lambda: "2026-07-11T04:00:00Z",
+        ),
+        foresight_publisher=market_foresight.MarketForesightPublisher(
+            tmp_path / "foresight",
+            prediction_ledger=predictions.PredictionLedger(
+                tmp_path / "predictions",
+                run_history=lambda symbols, start, end: (
+                    0,
+                    _history_payload(start=start, end=end),
+                ),
+                now=lambda: "2026-07-11T04:00:00Z",
+            ),
+        ),
+        now=lambda: "2026-07-11T05:00:00Z",
+    )
+
+    manifest = feed.rebuild()
+
+    assert manifest["read_status"] == "degraded"
+    assert {
+        row["kind"] for row in manifest["sources"] if row["status"] == "degraded"
+    } == {"portfolio_risk"}

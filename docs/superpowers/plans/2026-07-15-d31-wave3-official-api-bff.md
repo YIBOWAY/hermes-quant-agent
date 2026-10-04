@@ -3,7 +3,7 @@
 > **计划角色更新（2026-07-16）：PREDECESSOR DELIVERY RECORD。** 本文件保留 3A/3B、
 > reconcile-only 3C、3C.1 foundation、3E-A 和 3F mechanism 的交付事实及九项 blocker 输入，
 > 但不再维护 active backlog，也不得从下面的旧顺序/checkbox 推导下一步。唯一当前计划是
-> [`2026-07-16-agent-v0-2-full-hermes-web-chat.md`](2026-07-16-agent-v0-2-full-hermes-web-chat.md)。
+> [`2026-07-16-agent-v0-2-full-hermes-web-chat.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/superpowers/plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md)。
 > 后续复核发现尚未 live apply 的 migration 006 之 `UNIQUE(task_id)` 与 multi-Attempt
 > research 冲突；本文件早先“先授权/apply 006”的表述已被新计划撤销。当前 runner 会重放
 > 旧 SQL，D-32 选择修订未上线的 006 并重做证据，不能默认追加 007。
@@ -60,7 +60,7 @@ Browser
 ## 已冻结边界
 
 - official API read-only 合同：
-  [`../../contracts/hermes-api-server-0.18.2.md`](../../contracts/hermes-api-server-0.18.2.md)。
+  [`../../contracts/hermes-api-server-0.18.2.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/contracts/hermes-api-server-0.18.2.md)。
 - 旧 TUI WebSocket 合同已经漂移，只保留历史审计；不得用于当前准入。
 - 浏览器永远拿不到 Hermes bearer key、provider secret 或 HQA runtime token。
 - 平台只绑定 loopback；远程访问必须先落 TLS、登录、授权、CSRF 和审计。

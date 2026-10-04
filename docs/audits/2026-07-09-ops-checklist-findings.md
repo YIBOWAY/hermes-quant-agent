@@ -2,7 +2,7 @@
 
 > **Historical ops snapshot:** this records the 2026-07-09 follow-up only. For
 > the active cross-repo plan and current git layers, start at
-> [`../README.md`](../README.md).
+> [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md).
 
 Companion to `2026-07-09-adversarial-review-personal-quant-assistant.md`.
 Stop-bleed code was already in the working tree; this note records the five ops

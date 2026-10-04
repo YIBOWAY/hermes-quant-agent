@@ -284,6 +284,41 @@ def test_main_preserves_explicit_request_id_and_as_of(monkeypatch) -> None:
     ]
 
 
+@pytest.mark.parametrize(
+    "arguments",
+    (
+        ["weekly", "--as-of", ""],
+        [
+            "weekly",
+            "--as-of",
+            "2026-07-12T01:05:00Z",
+            "--request-id",
+            "",
+        ],
+    ),
+)
+def test_main_rejects_explicit_empty_identity_fields(
+    monkeypatch,
+    capsys,
+    tmp_path,
+    arguments,
+) -> None:
+    from hqa.research_automation import ResearchAutomation
+
+    runtime = ResearchAutomation(
+        tmp_path / "automation",
+        services=None,
+        now=lambda: "2026-07-12T01:05:00Z",
+    )
+    monkeypatch.setattr(research_automation_cli, "_runtime", lambda: runtime)
+
+    assert research_automation_cli.main(arguments) == 2
+    assert json.loads(capsys.readouterr().out)["error"]["code"] == (
+        "automation_invalid_request"
+    )
+    assert not runtime.automation_dir.exists()
+
+
 def test_main_sanitizes_stable_errors(monkeypatch, capsys) -> None:
     class Runner:
         def run(self, **kwargs):

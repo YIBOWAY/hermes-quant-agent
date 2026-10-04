@@ -13,21 +13,18 @@ import math
 import re
 import sys
 from dataclasses import asdict, dataclass
-from pathlib import Path
 from typing import Any, Callable, Mapping, Optional, Sequence
 
-from hqa import config
 from hqa.hermes_managed_session import (
     OfficialHermesManagedSessionPort,
     derive_managed_session_id,
 )
 from hqa.hermes_run_adapter import (
+    HermesRunError,
     OfficialHermesHttpAdapter,
     UrllibLoopbackHttpTransport,
     evaluate_durable_run_availability,
-    HermesRunError,
 )
-from hqa.paper_intake import build_execution_contract, execution_instructions
 
 _STDIN_LIMIT = 1_200_000
 _STDOUT_LIMIT = 4_194_304
@@ -42,7 +39,7 @@ HERMES_RUN_CLI_OPERATIONS = (
     "session-ensure",
     "session-fork",
 )
-HERMES_RUN_SUBMIT_FIELDS = ("input", "session_id", "metadata", "instructions")
+HERMES_RUN_SUBMIT_FIELDS = ("input", "session_id", "metadata")
 HERMES_RUN_FORBIDDEN_FIELDS = (
     "conversation_history",
     "previous_response_id",
@@ -123,7 +120,12 @@ def _read_stdin_object() -> dict[str, Any]:
         )
     except _InputError:
         raise
-    except (UnicodeDecodeError, json.JSONDecodeError, ValueError, RecursionError) as exc:
+    except (
+        UnicodeDecodeError,
+        json.JSONDecodeError,
+        ValueError,
+        RecursionError,
+    ) as exc:
         raise _InputError("run_invalid_json", "invalid JSON stdin") from exc
     if not isinstance(document, dict):
         raise _InputError("run_invalid_json", "JSON stdin must be an object")
@@ -330,8 +332,7 @@ def _capabilities(
         not isinstance(features, Mapping)
         or features.get("run_submission") is not True
         or features.get("managed_run_sessions") is not True
-        or features.get("managed_run_history_authority")
-        != "hermes_session_db"
+        or features.get("managed_run_history_authority") != "hermes_session_db"
         or features.get("managed_session_fork_mode")
         != "preserve_source_exact_message_cursor"
     ):
@@ -378,7 +379,7 @@ def _submit(
     _require_exact_fields(
         raw_body,
         required={"input", "session_id", "metadata"},
-        optional={"instructions"},
+        optional=set(),
     )
     prompt = raw_body.get("input")
     session_id = _require_session_id(raw_body.get("session_id"))
@@ -391,39 +392,6 @@ def _submit(
         raise _InputError("run_invalid_request", "input is invalid or oversized")
     if not isinstance(metadata, Mapping):
         raise _InputError("run_invalid_request", "metadata must be an object")
-    instructions = raw_body.get("instructions")
-    if instructions is not None:
-        marker = "exact absolute path: "
-        suffix = (
-            ". Do not claim completion unless all three tool-backed steps succeeded."
-        )
-        try:
-            if (
-                type(instructions) is not str
-                or len(instructions.encode("utf-8")) > 4_096
-            ):
-                raise ValueError
-            if instructions.count(marker) != 1 or not instructions.endswith(suffix):
-                raise ValueError
-            source_text = instructions.split(marker, 1)[1][: -len(suffix)]
-            source_path = Path(source_text)
-            if not source_path.is_absolute() or source_path.suffix != ".py":
-                raise ValueError
-            canonical_root = (config.PAPER_INTAKE_DIR / "drafts").resolve()
-            canonical_source = source_path.resolve()
-            canonical_source.relative_to(canonical_root)
-            if source_path != canonical_source:
-                raise ValueError
-            expected = execution_instructions(
-                build_execution_contract(source_file_ref=str(canonical_source))
-            )
-            if instructions != expected:
-                raise ValueError
-        except (OSError, ValueError):
-            raise _InputError(
-                "run_invalid_request",
-                "paper intake instructions are not canonical",
-            )
     try:
         # Reject non-finite/non-JSON metadata and freeze a plain dict before the
         # adapter sends the body.  No conversation history is accepted here:
@@ -436,8 +404,6 @@ def _submit(
         "session_id": session_id,
         "metadata": dict(metadata),
     }
-    if instructions is not None:
-        body["instructions"] = instructions
     handle = adapter.submit_or_get(
         idempotency_key=idempotency_key,
         request_body=body,
@@ -446,9 +412,7 @@ def _submit(
     conversation_session_id = _require_session_id(
         handle.conversation_session_id or session_id
     )
-    resolved_session_id = _require_session_id(
-        handle.resolved_session_id or session_id
-    )
+    resolved_session_id = _require_session_id(handle.resolved_session_id or session_id)
     return {
         "ok": True,
         "run_id": run_id,
@@ -497,7 +461,11 @@ def _events(
     rows: list[dict[str, Any]] = []
     next_seq = since_seq
     for event in events:
-        if event.run_id != run_id or event.seq <= next_seq:
+        if (
+            event.run_id != run_id
+            or type(event.seq) is not int
+            or event.seq != next_seq + 1
+        ):
             raise HermesRunError(
                 "run_replay_invalid",
                 "Hermes Run event replay is invalid",

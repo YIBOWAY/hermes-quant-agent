@@ -7,15 +7,16 @@ as one update unit and never changes Agent, release, or trading gates.
 
 from __future__ import annotations
 
-import json
+import hashlib
 import ipaddress
+import json
 import os
 import re
 import subprocess
 import tempfile
 import time
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Sequence
@@ -100,7 +101,10 @@ def _run(
         ) from exc
     except (OSError, subprocess.CalledProcessError) as exc:
         stderr = getattr(exc, "stderr", "") or ""
-        detail = stderr.strip().splitlines()[-1] if stderr.strip() else "command failed"
+        detail = "exit={} stderr_sha256={}".format(
+            getattr(exc, "returncode", "unavailable"),
+            hashlib.sha256(stderr.encode("utf-8", errors="replace")).hexdigest(),
+        )
         raise HermesUpdateError(
             "command_failed",
             f"{command[0]} failed in {cwd}: {detail}",
@@ -330,6 +334,7 @@ def _cleanup_candidate(
         config.hermes_root,
         "worktree",
         "remove",
+        "--force",
         str(candidate_path),
     )
     _git(
@@ -459,7 +464,7 @@ def apply_update(config: UpdateConfig) -> UpdateReceipt:
         "user.email=hqa-hermes-update@localhost",
         "merge",
         "--no-edit",
-        f"{config.remote}/{config.official_branch}",
+        preflight.official_head,
         check=False,
     )
     if merge.returncode != 0:
@@ -488,6 +493,14 @@ def apply_update(config: UpdateConfig) -> UpdateReceipt:
                 cwd=candidate_path,
                 timeout=config.command_timeout_seconds,
             )
+        if (
+            _git_text(config, candidate_path, "rev-parse", "HEAD") != candidate_head
+            or _tracked_dirty(config, candidate_path)
+        ):
+            raise HermesUpdateError(
+                "candidate_validation_modified_source",
+                "candidate validation changed tracked source bytes",
+            )
     except HermesUpdateError:
         receipt = UpdateReceipt(
             status="validation_failed",
@@ -512,14 +525,14 @@ def apply_update(config: UpdateConfig) -> UpdateReceipt:
             config.runtime_worktree,
             "merge",
             "--ff-only",
-            candidate_branch,
+            candidate_head,
         )
         _git(
             config,
             config.hermes_root,
             "merge",
             "--ff-only",
-            f"{config.remote}/{config.official_branch}",
+            preflight.official_head,
         )
         root_after = _git_text(config, config.hermes_root, "rev-parse", "HEAD")
         runtime_after = _git_text(
@@ -548,31 +561,35 @@ def apply_update(config: UpdateConfig) -> UpdateReceipt:
             "rev-parse",
             "HEAD",
         )
-        rollback_error = False
-        try:
-            _git(
-                config,
-                config.runtime_worktree,
-                "reset",
-                "--hard",
-                preflight.runtime_head,
-            )
-            _git(
-                config,
-                config.hermes_root,
-                "reset",
-                "--hard",
-                preflight.root_head,
-            )
-            for command in (*config.install_commands, *config.restart_commands):
-                _run(
-                    command,
-                    cwd=config.runtime_worktree,
-                    timeout=config.command_timeout_seconds,
+        rollback_error = (
+            promoted_root not in {preflight.root_head, preflight.official_head}
+            or promoted_runtime not in {preflight.runtime_head, candidate_head}
+        )
+        if not rollback_error:
+            try:
+                _git(
+                    config,
+                    config.runtime_worktree,
+                    "reset",
+                    "--keep",
+                    preflight.runtime_head,
                 )
-            _probe_health(config)
-        except HermesUpdateError:
-            rollback_error = True
+                _git(
+                    config,
+                    config.hermes_root,
+                    "reset",
+                    "--keep",
+                    preflight.root_head,
+                )
+                for command in (*config.install_commands, *config.restart_commands):
+                    _run(
+                        command,
+                        cwd=config.runtime_worktree,
+                        timeout=config.command_timeout_seconds,
+                    )
+                _probe_health(config)
+            except HermesUpdateError:
+                rollback_error = True
         if not rollback_error:
             _cleanup_candidate(
                 config,
@@ -605,12 +622,6 @@ def apply_update(config: UpdateConfig) -> UpdateReceipt:
         _write_receipt(config, receipt)
         return receipt
 
-    _cleanup_candidate(
-        config,
-        candidate_path=candidate_path,
-        candidate_branch=candidate_branch,
-        candidate_head=candidate_head,
-    )
     receipt = UpdateReceipt(
         status="applied",
         receipt_id=receipt_id,
@@ -622,8 +633,21 @@ def apply_update(config: UpdateConfig) -> UpdateReceipt:
         candidate_head=candidate_head,
         root_after=root_after,
         runtime_after=runtime_after,
-        candidate_path=None,
+        candidate_path=candidate_path,
     )
+    _write_receipt(config, receipt)
+    try:
+        _cleanup_candidate(
+            config,
+            candidate_path=candidate_path,
+            candidate_branch=candidate_branch,
+            candidate_head=candidate_head,
+        )
+    except HermesUpdateError:
+        receipt = replace(receipt, error_code="candidate_cleanup_failed")
+        _write_receipt(config, receipt)
+        return receipt
+    receipt = replace(receipt, candidate_path=None)
     _write_receipt(config, receipt)
     return receipt
 
@@ -700,27 +724,60 @@ def rollback_update(
             "rollback refuses because Hermes advanced after this receipt",
         )
 
-    _git(
-        config,
-        config.runtime_worktree,
-        "reset",
-        "--hard",
-        str(document["runtime_before"]),
-    )
-    _git(
-        config,
-        config.hermes_root,
-        "reset",
-        "--hard",
-        str(document["root_before"]),
-    )
-    for command in (*config.install_commands, *config.restart_commands):
-        _run(
-            command,
-            cwd=config.runtime_worktree,
-            timeout=config.command_timeout_seconds,
+    try:
+        _git(
+            config,
+            config.runtime_worktree,
+            "reset",
+            "--keep",
+            str(document["runtime_before"]),
         )
-    _probe_health(config)
+        _git(
+            config,
+            config.hermes_root,
+            "reset",
+            "--keep",
+            str(document["root_before"]),
+        )
+        for command in (*config.install_commands, *config.restart_commands):
+            _run(
+                command,
+                cwd=config.runtime_worktree,
+                timeout=config.command_timeout_seconds,
+            )
+        _probe_health(config)
+    except HermesUpdateError:
+        actual_root = _git_text(config, config.hermes_root, "rev-parse", "HEAD")
+        actual_runtime = _git_text(
+            config,
+            config.runtime_worktree,
+            "rev-parse",
+            "HEAD",
+        )
+        failed = UpdateReceipt(
+            status="rollback_failed",
+            receipt_id=str(document["receipt_id"]),
+            receipt_path=receipt_path.resolve(),
+            backup_bundle=Path(str(document["backup_bundle"])),
+            root_before=str(document["root_before"]),
+            runtime_before=str(document["runtime_before"]),
+            official_head=str(document["official_head"]),
+            candidate_head=(
+                str(document["candidate_head"])
+                if document.get("candidate_head")
+                else None
+            ),
+            root_after=actual_root,
+            runtime_after=actual_runtime,
+            candidate_path=(
+                Path(str(document["candidate_path"]))
+                if document.get("candidate_path")
+                else None
+            ),
+            error_code="manual_rollback_failed",
+        )
+        _write_receipt(config, failed)
+        return failed
 
     rolled_back = UpdateReceipt(
         status="rolled_back",

@@ -170,6 +170,21 @@ def test_ensure_rejects_upstream_identity_substitution() -> None:
     assert session_id not in str(captured.value)
 
 
+def test_ensure_rejects_same_id_that_belongs_to_a_fork_parent() -> None:
+    digest = "8" * 64
+    session_id = derive_managed_session_id(digest)
+    transport = _ScriptedTransport(
+        gets=[_session(session_id, parent_session_id="different-parent")],
+    )
+    port = OfficialHermesManagedSessionPort(transport=transport)  # type: ignore[arg-type]
+
+    with pytest.raises(HermesRunError) as captured:
+        port.ensure(action_digest=digest, session_id=session_id)
+
+    assert captured.value.code == "managed_session_identity_mismatch"
+    assert transport.calls == [("GET", f"/api/sessions/{session_id}", None)]
+
+
 def test_ensure_preserves_retryable_transport_outcome_when_no_commit_is_visible() -> None:
     digest = "7" * 64
     session_id = derive_managed_session_id(digest)
@@ -297,9 +312,39 @@ def test_fork_ack_loss_recovers_exact_child_without_mutating_source() -> None:
     assert receipt.resolved_source_session_id == "historical-source"
 
 
+def test_fork_rejects_substituted_source_session_before_post() -> None:
+    digest = "9" * 64
+    target_id = derive_managed_session_id(digest)
+    transport = _ScriptedTransport(
+        gets=[_session("different-source", source="discord")],
+    )
+    port = OfficialHermesManagedSessionPort(transport=transport)  # type: ignore[arg-type]
+
+    with pytest.raises(HermesRunError) as captured:
+        port.fork(
+            action_digest=digest,
+            source_session_id="requested-source",
+            session_id=target_id,
+            fork_point="message:1",
+        )
+
+    assert captured.value.code == "managed_session_identity_mismatch"
+    assert transport.calls == [
+        ("GET", "/api/sessions/requested-source", None),
+    ]
+
+
 @pytest.mark.parametrize(
     "fork_point",
-    ["", "cursor:latest", "message:0", "message:-1", "message:01", "message: 1"],
+    [
+        "",
+        "cursor:latest",
+        "message:0",
+        "message:-1",
+        "message:01",
+        "message: 1",
+        "message:" + "9" * 5_000,
+    ],
 )
 def test_fork_rejects_non_exact_cursor_before_transport(fork_point: str) -> None:
     transport = _ScriptedTransport(gets=[])

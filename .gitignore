@@ -27,3 +27,17 @@ data/_runtime/*
 # never publish local bearer tokens, ports, process IDs, or server instances.
 .superpowers/brainstorm/.last-*
 .superpowers/brainstorm/*/state/
+
+# Local tool/build caches
+node_modules/
+.understand-anything/
+
+# Rotating CLI logs written to repo root
+longbridge.*.log
+
+# Public snapshot: local runtime and raw evidence stay private.
+/.superpowers/
+/.understand-anything/
+/artifacts/
+/evidence/
+/output/

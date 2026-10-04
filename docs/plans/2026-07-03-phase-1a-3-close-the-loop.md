@@ -1,5 +1,9 @@
 # Phase 1a-3 — Close-the-Loop Implementation Plan (D-20/D-21/D-22/D-23)
 
+> **历史实施计划，不是现行施工队列。** 唯一现行计划见
+> [`2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)。
+> 保留本文当时事实；不要按 checkbox 续写。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Close the two verified gaps between "backtest report" and "paper money allocated":

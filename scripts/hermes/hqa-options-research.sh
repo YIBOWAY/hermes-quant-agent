@@ -11,5 +11,5 @@ fi
 export HQA_AIQP_DIR="__HQA_PLATFORM_DIR__"
 unset PYTHONPATH PYTHONHOME PYTHONSTARTUP PYTHONINSPECT
 export PYTHONNOUSERSITE=1
-exec /usr/bin/python3 -s "__HERMES_SCRIPTS_DIR__/hqa-paper-gate-show.py" \
+exec /usr/bin/python3 -s "__HERMES_SCRIPTS_DIR__/hqa-platform-runtime.py" \
   hermes vertical-a execute-from-hermes

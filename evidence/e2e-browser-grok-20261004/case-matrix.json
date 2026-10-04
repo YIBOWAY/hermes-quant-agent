@@ -1,0 +1,4153 @@
+{
+  "schema": "hqa.public_e2e_case_matrix/v1",
+  "publication": "privacy-filtered derivative; original outcomes retained, omitted raw artifacts indexed by SHA only",
+  "summary": {
+    "total_cases": 147,
+    "status_counts": {
+      "PASS": 82,
+      "OBSERVATION": 2,
+      "FAIL": 6,
+      "PASS_REJECTION": 9,
+      "FAIL_INTERMITTENT": 1,
+      "PASS_WITH_SIDE_EFFECT": 1,
+      "PASS_ISOLATED": 5,
+      "FAIL_USABILITY": 1,
+      "PASS_ISOLATED_REAL_PRICE": 5,
+      "PASS_WITH_DATA_LIMIT": 2,
+      "PASS_WITH_FINDING": 2,
+      "BLOCKED_DATA": 2,
+      "PASS_GUARD": 8,
+      "NOT_EXECUTED_DATA_BLOCKED": 1,
+      "BLOCKED_PROVIDER": 2,
+      "FAIL_NAVIGATION": 1,
+      "PASS_SYNTHETIC": 14,
+      "FAIL_SAVED_PARAMETER_IDENTITY": 1,
+      "PASS_WITH_UI_LIMIT": 1,
+      "INCONCLUSIVE_BROWSER_DOWNLOAD": 1
+    },
+    "scope_counts": {
+      "formal": 113,
+      "isolated": 34
+    },
+    "disclaimer": "case是操作场景，不是独立统计样本；PASS_REJECTION仅证明正确拒绝，不是成功分支。页面覆盖不是所有分支全部通过。"
+  },
+  "local_source_commit": "ef022b724b25dabf6719b5dccc7da9c802bbc488",
+  "later_local_repair_commit": "67b526e16ca418ec012ad4029a00fed413c794a9",
+  "commit_scope": "local provenance only; these are not claimed present in public GitHub history",
+  "cases": [
+    {
+      "id": "H01",
+      "scope": "formal",
+      "action": "首页今日/研究/模拟三标签",
+      "expected": "三账加载并区分候选和启用",
+      "actual": "7候选、2启用；研究账/模拟效果可读",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8156662c3af6712d1095",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fb44786c0f7f334b1852",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-9b519a9180d50c1f5561",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-59066194d64aedb69125",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cc4c75e5c0c8c351927b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-81a1dc15772021d93af5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H02",
+      "scope": "formal",
+      "action": "首页核对Grok当前状态",
+      "expected": "启用与执行受阻均可辨认",
+      "actual": "首页仍笼统写模拟运行中；账户深页才明确版本失配",
+      "status": "OBSERVATION",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8156662c3af6712d1095",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fb44786c0f7f334b1852",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-211a0349299d462dc377",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fa63c23dd44eae76537e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H03",
+      "scope": "formal",
+      "action": "发送只读查询两个模拟策略",
+      "expected": "真实模型与工具完成且可追溯",
+      "actual": "约7分40秒完成；正确答7笔与0笔，工具内部消息被保护",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cc4c75e5c0c8c351927b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-81a1dc15772021d93af5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-57c3954aea5b1bedcdb1",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e8d769e9b1d7caa1f896",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c800bbc996a80df57b45",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cb0e86dfd821ab0bce1b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H04",
+      "scope": "formal",
+      "action": "重载已完成聊天",
+      "expected": "同一session恢复已保存正文",
+      "actual": "刷新及详情均保留原请求和回复",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-3c892d3e56be3780d359",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-10ad7c8a918dba066314",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-70c1500a9a6e6fb6317d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8875ad3c7312909a60e3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H05",
+      "scope": "formal",
+      "action": "新对话后快速填写并发送停止测试",
+      "expected": "消息绑定新URL对应session",
+      "actual": "URL为新3b943会话，请求账和正文却写入旧34c705会话；新会话空",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d873e4324b81cf3c3a50",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4f780fd6d7ebc7fb71aa",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0c82ad661edb5ab829a8",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-bb95a3f24a34e350cf9a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-70c1500a9a6e6fb6317d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8875ad3c7312909a60e3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": "E01",
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H06",
+      "scope": "formal",
+      "action": "等待新对话已就绪后再发唯一无工具标记",
+      "expected": "只写新会话",
+      "actual": "1f9f03新会话原生仅2消息，唯一标记正确返回",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fb8cb7968291d136386f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-87515f30d9bb70fdedea",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1830f2792258d8a7efe3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ccceb5bfa516588306a6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-bd1b39a8a4eb9f73be02",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cb92cc7ea39cef25918a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fee5878d5141af1a6657",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cd8bdfc1bca2c5909177",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H07",
+      "scope": "formal",
+      "action": "停止本轮sleep等待测试run",
+      "expected": "停止请求和最终状态分开",
+      "actual": "停止请求和原生运行终态均确认为cancelled；实际会话、运行ID和消息正文未公开。",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fbb344306a5b2fba4607",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-01b2bdaf840d1437fddf",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-2292a1d94fca12ddb882",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1014c9968d8c2e8924eb",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0c82ad661edb5ab829a8",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-bb95a3f24a34e350cf9a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H08",
+      "scope": "formal",
+      "action": "展开最近会话",
+      "expected": "可见真实session链接",
+      "actual": "列表可读，包含本轮和历史记录",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-415ae854470b34d9d159",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cb2f02cbd5e3477c94c6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H09",
+      "scope": "formal",
+      "action": "展开诊断和5类运行详情",
+      "expected": "正常/失败/空记录如实展示",
+      "actual": "日收盘研究失败、自动化3/4、消息成功回执等可读",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-640f5f6428a7fbae00cb",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-33be9f538794fb0be72d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c800bbc996a80df57b45",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cb0e86dfd821ab0bce1b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H10",
+      "scope": "formal",
+      "action": "打开统一结果目录",
+      "expected": "来源与样例身份可辨认",
+      "actual": "8类已有记录，降级/不可用/样例明确",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-279b134bfeaa0112e93c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-eff31c1c14d90bd6204c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H11",
+      "scope": "formal",
+      "action": "按类型过滤并搜索不存在词",
+      "expected": "筛选保留，0结果诚实",
+      "actual": "组合风险过滤及空搜索均正确",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-3814c1ad3c100268d876",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1de7b02da2b8edd91f4d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-97ec40f2169f3731b40d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d12a4fc6dfa5e43109a7",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H12",
+      "scope": "formal",
+      "action": "打开可用机会摘要",
+      "expected": "正文与来源可读",
+      "actual": "当前有效、原JSON与0关联诚实可读",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c7c8bb6b674f7f9c6123",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f2e09e8264a7a567eaf3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H13",
+      "scope": "formal",
+      "action": "打开不可用组合风险详情",
+      "expected": "显示保存的失败依据",
+      "actual": "API有失败原件，前端因响应合同冲突显示results_response_invalid",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a3a6787efc7df56ba305",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-25ae88fab6c6ebec9921",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": "E05",
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H14",
+      "scope": "formal",
+      "action": "直达本轮Web会话详情",
+      "expected": "正文与分支资格可读",
+      "actual": "Web来源明确source_session_not_external，不允许分支",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-70c1500a9a6e6fb6317d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8875ad3c7312909a60e3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H15",
+      "scope": "formal",
+      "action": "外部会话从指定消息继续",
+      "expected": "可创建分支或事前明确不支持",
+      "actual": "UI允许确认后报managed_session_provision_failed，旧会话未变",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fd9bf6e0c8ac82f5b790",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-be876616b36fb8587795",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4a24df34d3f17f40cdea",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-7d7ca4dc6ba71737c6c4",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e127925a38c095597904",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a9ec0969129b2f8c14d3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": "E07",
+      "original_status_unchanged": true
+    },
+    {
+      "id": "H16",
+      "scope": "formal",
+      "action": "390宽度稳定首页及对话抽屉",
+      "expected": "手机导航/对话可用无整页横溢出",
+      "actual": "实测clientWidth=scrollWidth=390，抽屉打开；已恢复尺寸",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-128b9b5e860715125836",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-95a83a7ccafd2ca2a8cf",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-92783718505d0652e514",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d12dec671ba4c71dcf16",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "C01",
+      "scope": "formal",
+      "action": "研究成果/模板/因子分类",
+      "expected": "内容与选中类别一致",
+      "actual": "9/4/7目录与详情可切",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b8368de40277c571a1f8",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-29f54a110fa4bdfb9673",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a43af92b7183d48ca2b9",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-304bba419b3d0240ee92",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f73b93f0316440bb4ba5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-804d7e1ff892dfad313f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "C02",
+      "scope": "formal",
+      "action": "目录搜索不存在词再清空",
+      "expected": "无匹配不混入旧条目",
+      "actual": "空状态和恢复可用",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b862fbdd0f8f00a1f622",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-bccd9756f1f9dcce14c0",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a43af92b7183d48ca2b9",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-304bba419b3d0240ee92",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "C03",
+      "scope": "formal",
+      "action": "展开模板源码后切动量因子",
+      "expected": "仅展示当前条目依据",
+      "actual": "残留3条reversal_momentum源码，API momentum仅1条；重复复现",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c2d2da31a486ab97067f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1f3f89e2bd0ca52a8db4",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-2bbd746186758f55ba75",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ca277a0e23cd7c6c49e2",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-59e24afecd6a10580794",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-373f07252ea57340d094",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": "E04",
+      "original_status_unchanged": true
+    },
+    {
+      "id": "R01",
+      "scope": "formal",
+      "action": "从目录进入按用途研究",
+      "expected": "固定方案与版本状态明确",
+      "actual": "9方案保留旧版本警告、股票池偏差与统计限制",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f1d0c9d43ffa775344d4",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c34027f8d19977cbf2fd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "R02",
+      "scope": "formal",
+      "action": "更改调仓日期并展开规则/来源",
+      "expected": "当期排名成交和依据改变",
+      "actual": "2026-07-31日期切换、规则/来源/资金核对可读",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-783e77083907e06b3a48",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-80d4197f91977d0b5f8b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "R03",
+      "scope": "formal",
+      "action": "用途筛选指数趋势",
+      "expected": "方案选择收窄到对应用途",
+      "actual": "下拉仅SPY/QQQ趋势，明细随之改变",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-bf71e409ceff96133899",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-13e10b10cb15086bf55a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "R04",
+      "scope": "formal",
+      "action": "原ETF诊断选择无执行器草稿",
+      "expected": "不借用别的策略结果",
+      "actual": "草稿明确无执行器，无可核验结果",
+      "status": "PASS_REJECTION",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ec209c6461ba8c38d4c5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-2fb4522f1fedd271a1e6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0f1e0c3380cbd54d2711",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8b603da5ab61d567b9f3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "R05",
+      "scope": "formal",
+      "action": "滚动验证标签",
+      "expected": "区间和历史边界可读",
+      "actual": "训练/验证/测试分段、曲线、旧版本提示均可读",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a896346e92c99d8584a6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-387bced16fd07b8a5b56",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "R06",
+      "scope": "formal",
+      "action": "因子增量切换RSI",
+      "expected": "基线/增强及变化联动",
+      "actual": "数值和曲线随因子切换，变化方向定义明确",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8bf5406369d2ecaf8bab",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-7879c096f4b6e0815365",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5166dce5a2f8df705a29",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-dae01ee52f2da8cdd2ed",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "R07",
+      "scope": "formal",
+      "action": "正式模拟复盘和缺项展开",
+      "expected": "事实不随AI失败丢失",
+      "actual": "4成交日/32估值日/2仓，AI失败/历史未独立封存明确",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-52ec587d34ffe10af99b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b60865872bd23bfae3c2",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ffbdb5bfcd1ae40343ab",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-90f353f66ad9ceef7dd3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "R08",
+      "scope": "formal",
+      "action": "记分卡与隔夜因子索引",
+      "expected": "冻结研究口径和锚点定位正确",
+      "actual": "27因子旧结果、1/5/21区间、锚点URL正确",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-11900f78cc145b69263b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-eaa8de7aa042688a1122",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-96899f7fa5a79ae1d545",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-2fc23d9aa7c81d36c82f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "P01",
+      "scope": "formal",
+      "action": "打开模拟账户",
+      "expected": "所有只读列表能加载",
+      "actual": "策略配置GET500，单个历史失配配置使整列表中断",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-25130cf5aa86c64045cf",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f4810a5fe977a3966a91",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-211a0349299d462dc377",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fa63c23dd44eae76537e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": "E02",
+      "original_status_unchanged": true
+    },
+    {
+      "id": "P02",
+      "scope": "formal",
+      "action": "展开两个正式策略仓",
+      "expected": "启用/信号/成交/估值区分",
+      "actual": "两条已启用策略仓的执行资格与成交状态分别可读；真实金额、持仓和账户标识未公开。",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-211a0349299d462dc377",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fa63c23dd44eae76537e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-dc10ebae4d983c035ff3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-be9285a30c79f8116407",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "P03",
+      "scope": "formal",
+      "action": "冻结账户手动和高级表单",
+      "expected": "禁止新订单/买卖",
+      "actual": "下单和再平衡禁用，地图快捷表单也禁用",
+      "status": "PASS_REJECTION",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-25130cf5aa86c64045cf",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f4810a5fe977a3966a91",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6cd6522b40c119e4bbf7",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-de0a10137ffa10b80173",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "P04",
+      "scope": "formal",
+      "action": "正式历史回放标签",
+      "expected": "锁保持且不改持续账户",
+      "actual": "全局回放锁开启，按钮禁用；无假造回放",
+      "status": "PASS_REJECTION",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b97fb6359593868ec4c5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-81fd93b7ddea0c628424",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "P05",
+      "scope": "formal",
+      "action": "持仓地图余额及四类账本标签",
+      "expected": "表格/来源/现金口径可读",
+      "actual": "余额及四类账本标签均可打开；真实账户数值与明细留在本地原件。",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-94b408013c061823019f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fa6459708923a68d5658",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5089745d000d670021a4",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-7dd7927e77e3e111032a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6040b03806d234c2f97d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4629c0c3dbf9b3a3c7f2",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a104921c6560dd35ba56",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-2b2813eeeeb7fa232066",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-9531420a07aacae01647",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c44e5cbfe508a15c139e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b12e6a1198bb6cdbf629",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-58469bffcd60eaa45688",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "P06",
+      "scope": "formal",
+      "action": "地图打开禁用下单抽屉/关闭/刷新",
+      "expected": "冻结边界与只读刷新正确",
+      "actual": "抽屉显示冻结并禁用提交，关闭和刷新可用",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6cd6522b40c119e4bbf7",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-de0a10137ffa10b80173",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-786793f3b26396505fdb",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-25957c4e14a45b2b4d17",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "P07",
+      "scope": "formal",
+      "action": "从账户链接打开持仓地图",
+      "expected": "点击进入view=map",
+      "actual": "部分点击成功，后续3次跨Agent稳定不跳；根因未定，不限定手机",
+      "status": "FAIL_INTERMITTENT",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-94b408013c061823019f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fa6459708923a68d5658",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-af8985690cbca0075bc5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c3ae5fd4f50ea5a74648",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": "E08",
+      "original_status_unchanged": true
+    },
+    {
+      "id": "L01",
+      "scope": "formal",
+      "action": "候选库搜索/空结果/技术详情",
+      "expected": "保留历史身份且不冒称可启用",
+      "actual": "7候选仅供复核，NIGHT筛选和来源指纹可读",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b1d032065eec05487ada",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ae4eaa129714972bbe14",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4cb34eb6aae8b90ff8d3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5d9c6c8761568d28acb5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-51de3859bae4c6938346",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e4337da03b87646ce56c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "L02",
+      "scope": "formal",
+      "action": "我的策略历史链",
+      "expected": "保存、失败、原方法、增量与准入分开",
+      "actual": "旧记录与未通过原因可读；不触发重验",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ae4d908f7e6bfd1ab187",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d6aaa6e91e9c89a60672",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "L03",
+      "scope": "formal",
+      "action": "组合因子表单联动",
+      "expected": "缺因子禁止保存，完整参数可保存",
+      "actual": "填写后按钮可用，去掉因子后禁用；正式未提交",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1639a01b7eff1634bd3d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4dfb126c35ed102e54df",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-444eb7ff51570b099031",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-2647e6e94ac96ff15390",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8d9626a6b56779316cbb",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5807dfab75efc0bf7b44",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "B01",
+      "scope": "formal",
+      "action": "独立回测正式历史默认列表",
+      "expected": "样例不混入真实历史",
+      "actual": "默认隐藏1样例，空真实回测诚实",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-db9b0908df71270fe192",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b095177359e0cf5c185f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "B02",
+      "scope": "formal",
+      "action": "显式include_sample并打开保存详情",
+      "expected": "样例明显标注",
+      "actual": "演示/非真实标识、曲线/订单/成交/归因详情可读",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ebefc16ce8727d11ae83",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-3b708dddf0f1e7b7fe34",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c40192923163f2686c47",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-2857f553caeac8190529",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "B03",
+      "scope": "formal",
+      "action": "选择不可执行草稿",
+      "expected": "事前禁用或明确拒绝",
+      "actual": "独立回测按钮仍可点；策略目录则禁用，接口在隔离会拒绝",
+      "status": "OBSERVATION",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-dabd2048cfc43659d2b8",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b67178d28fae56205371",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5597f0835d5497223712",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6c2aa363d1b2eaf7429b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "F01",
+      "scope": "formal",
+      "action": "打开正式因子体检并切择时",
+      "expected": "读取可用诊断并标明缺样本",
+      "actual": "7因子、QQQ择时可读；GET实际自动追加1条排除资格的探索记录",
+      "status": "PASS_WITH_SIDE_EFFECT",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-7b00ad9bd78e9a197e74",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4af846fe29a1eb809a7a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ca5e167aefff9f90d9fb",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e682b25a9a26d05aab46",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "F02",
+      "scope": "formal",
+      "action": "因子看板发送至回测",
+      "expected": "参数预填，不自动运行",
+      "actual": "来源/股票池/基准/日期/窗口/因子都保留",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-75ba1732eca8e9145700",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-84e155e11d11b43db581",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "S01",
+      "scope": "formal",
+      "action": "策略目录切草稿及月频复现",
+      "expected": "表单随策略改变",
+      "actual": "草稿禁用，月频参数及小池限制明确",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ec76655d15bf8d08221f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e8a098062dd5de88b2a4",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5597f0835d5497223712",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6c2aa363d1b2eaf7429b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4c85c932d825f417e2e4",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0a4afebea6d7900b9f7b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "S02",
+      "scope": "formal",
+      "action": "打开策略方法文档",
+      "expected": "文档入口及内容可读",
+      "actual": "流程、覆盖范围、运行位置可读",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6c26f379f1e29edd3914",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-83af3664c37d1ab13626",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "E01",
+      "scope": "formal",
+      "action": "实验管理空目录",
+      "expected": "参数与空态可见",
+      "actual": "参数扫描表单完整，无已保存真实实验",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ee289a33f48c0edbbc87",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-9540e9a2051e8277ae43",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "O01",
+      "scope": "formal",
+      "action": "SPY推荐详情直达",
+      "expected": "旧推荐不可用及只读链分开",
+      "actual": "陈旧快照受阻，未伪装可用推荐",
+      "status": "PASS_REJECTION",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0d5737213ee5f1d96eaf",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-16a3be35f08bca8b6419",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "O02",
+      "scope": "formal",
+      "action": "SPY加载实时链",
+      "expected": "只读取期权报价，不下单",
+      "actual": "实际链表返回，保存推荐仍不可用",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-88a8f6102bffc7d3ba64",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-114e8ec2b16fee863314",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I01",
+      "scope": "isolated",
+      "action": "固定sample参数创建回测",
+      "expected": "实际请求到结果落盘详情",
+      "actual": "backtest-20261003T184837Z-051e69b4完成；sample显式",
+      "status": "PASS_ISOLATED",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-29c0a45faa67673c5a26",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6aadec620178f31f56f5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e3a0cb0f848cf0fde09d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-bb4d724da3eabc1df770",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d6e5707edb0ae7c8f3cf",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-37d25f11150693c0ce15",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I02",
+      "scope": "isolated",
+      "action": "逆序起止日期提交sample回测",
+      "expected": "日期输入错误应明确",
+      "actual": "拒绝但误归为provider_unavailable:ValueError，提示不指向日期",
+      "status": "FAIL_USABILITY",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-349931f43137d16105d2",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-260215715115aaa40ca6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": "E09",
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I03",
+      "scope": "isolated",
+      "action": "提交无执行器草稿回测",
+      "expected": "不代跑其他策略",
+      "actual": "invalid_backtest_request且说明runnable列表",
+      "status": "PASS_REJECTION",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-9476b6a9d38f55f73b98",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f396e47b7c6dd9aba9e5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I04",
+      "scope": "isolated",
+      "action": "保存动量固定组合",
+      "expected": "保存不自动配资",
+      "actual": "待验证、2标的、月频/Top1/3日规则正确",
+      "status": "PASS_ISOLATED",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5ba4985f18211d7c303c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-3108318aebc7bed278b8",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a8f6ecae923f1754989f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-36735d3d5d4cab7cd9cd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8b45ccac15bb88bf15a3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ed4d51b4ba5877a2d239",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I05",
+      "scope": "isolated",
+      "action": "验证隔离新策略",
+      "expected": "无真实价格不得通过或配资",
+      "actual": "后台轮询到no_real_prices，失败保存且无启用",
+      "status": "PASS_REJECTION",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cf5cfe3e4f5f9b1b1299",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0b76ee7e467107078b06",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6ca5859b0e917220dc42",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8c104ea68c73c38ffac6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I06",
+      "scope": "isolated",
+      "action": "空隔离账户缺价下单",
+      "expected": "拒绝而不造价",
+      "actual": "price_unavailable，现金100万/0持仓保持",
+      "status": "PASS_REJECTION",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-eaa29a20d100e51aa378",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-24c68f5ff3544d150234",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d16c31d9e95f3fe226ea",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-881413aa878183881010",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I07",
+      "scope": "isolated",
+      "action": "隔离账户冻结再解冻",
+      "expected": "提交权限随状态改变",
+      "actual": "冻结按钮禁用各订单表单，解冻恢复；只改测试账",
+      "status": "PASS_ISOLATED",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-48438ef1a984696af66d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d112b3d1a1653d879e36",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8063b5704dced9144e60",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b59daa712d74ad580fa2",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I08",
+      "scope": "isolated",
+      "action": "创建手动配置并开仅信号仓",
+      "expected": "实验仓与正式仓分开",
+      "actual": "1实验仓/0正式仓/0资金划拨，配置保存",
+      "status": "PASS_ISOLATED",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d75c8c535dae95592684",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-90faec57fea58c38608a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-2196903897f0bb389e1e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a476a93576594677db92",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ccf26ad2a2d16738796c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-31456f67cc2815b805f0",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6e8df4c3fe698cb0cad4",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-eecaa7b3d8238a4efa46",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I09",
+      "scope": "isolated",
+      "action": "导入已核真源离线报价后买AAPL1股",
+      "expected": "独立账户按价格/费用记账",
+      "actual": "333.856845成交、0.0333856845佣金；原封存报价333.69",
+      "status": "PASS_ISOLATED_REAL_PRICE",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-937f08d75642cada1e51",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cfb42a6928ff160f62f7",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I10",
+      "scope": "isolated",
+      "action": "1美元限价买AAPL1股并再检查",
+      "expected": "未触价保持挂单，不重复成交",
+      "actual": "pending，检查后仍未触价",
+      "status": "PASS_ISOLATED_REAL_PRICE",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0c2509465d3c0dbc061e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5d0fc8895623331cbbda",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1ba5b7367384c3481dac",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-50acb1f23726d46a6efc",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I11",
+      "scope": "isolated",
+      "action": "撤销隔离挂单",
+      "expected": "释放冻结且保留撤单历史",
+      "actual": "pending清空，reserved_cash=0，取消原件保留",
+      "status": "PASS_ISOLATED_REAL_PRICE",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f138a379cc90d221d2e4",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-29505e41d8a6fd2f8f23",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I12",
+      "scope": "isolated",
+      "action": "卖出AAPL1股后再次卖1股",
+      "expected": "平仓后超卖拒绝",
+      "actual": "2笔总成交，后一次order_unfilled/no position；最终NAV999999.599572",
+      "status": "PASS_ISOLATED_REAL_PRICE",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-7ae32a9e5a255712caf5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f9229c76d970b0625781",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cab8f9d64c7dc204261e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-25f3e9b8f6269b220bc0",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-45405c86fed0ff5fa5cb",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-999302beb65c5ed36747",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I13",
+      "scope": "isolated",
+      "action": "打开隔离地图",
+      "expected": "持仓/订单/余额体现操作结果",
+      "actual": "0持仓0挂单、3订单历史、现金损耗0.400428",
+      "status": "PASS_ISOLATED_REAL_PRICE",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-45405c86fed0ff5fa5cb",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-999302beb65c5ed36747",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I14",
+      "scope": "isolated",
+      "action": "sample回放10万元Top1",
+      "expected": "风控拦截过大订单与仓位并留证",
+      "actual": "blocked、0成交20风控；详情有具体规则",
+      "status": "PASS_REJECTION",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-970ed4df540408ee53df",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d3b249b20ad066fd78ef",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c7cd117ad7d81f6f4795",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-2417af9a21de388b5336",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f2250684e1981c0ab44c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-7c01a646b7237c24d9c0",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6dd3a045f73c45ebc377",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-3752a7c775a6e7bac21a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I15",
+      "scope": "isolated",
+      "action": "sample回放1万元Top1",
+      "expected": "保留仓位上限",
+      "actual": "blocked、0成交10风控，单仓超过50%",
+      "status": "PASS_REJECTION",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-00189118538044d2701e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4ce9891577e4efdd8047",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I16",
+      "scope": "isolated",
+      "action": "sample四标的Top3回放",
+      "expected": "合规订单成交，其他仍阻断",
+      "actual": "filled、9样例成交17风控；不是自然模拟策略成交",
+      "status": "PASS_ISOLATED",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-dc47b06b9738c78083c0",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ebe06dd3813806395b76",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "I17",
+      "scope": "isolated",
+      "action": "旧复现详情路径重定向",
+      "expected": "保留同一run_id",
+      "actual": "转/strategies/replication-20261003T185311Z-ab915d70",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-65b3bdba019700c7ab63",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1c0a6bd11b02ed75766a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/M01",
+      "scope": "formal",
+      "action": "打开市场研判默认页，等待异步加载",
+      "expected": "显示真实风险结果/数据截至/来源，未加载不能冒充空终态",
+      "actual": "最终9/9指标、2026-10-02、48.7/100及已保存Grok解读；最初无数据只为加载瞬态",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-570b39452622c3a30573",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ced491d6feb8fcf8080e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/M02",
+      "scope": "formal",
+      "action": "切换宏观与估值tab",
+      "expected": "指标分组变化且来源日期可读",
+      "actual": "CAPE/PE/PB/GDP/利差表可读并含样本范围",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d7fa403467f78e4da419",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-67615b3b8b2b1880fd0c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/M03",
+      "scope": "formal",
+      "action": "展开价格板块、切换近21日和板块ETF",
+      "expected": "行情比较范围/周期改变",
+      "actual": "月周期以及板块ETF数据成功加载",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-bf5df1c71f1fe7998cdd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4bd68ea2b5402e57c362",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-df55fab7ab4669451b22",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1a040af6fbce4e27b577",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/M04",
+      "scope": "formal",
+      "action": "亚洲泡沫→ETF估值",
+      "expected": "显示12市场及缺失的估值，不造数",
+      "actual": "58/60有效，ASHR估值未知，日期10-02",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cab64974bca642fc10b3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-099407dfcbf578da70e6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/M05",
+      "scope": "formal",
+      "action": "选择中国台湾，切指数/龙头驱动",
+      "expected": "详情绑定所选市场，缺项如实展示",
+      "actual": "可切换到EWT，指数/龙头详情内容改变",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-22b2ae1c35ee6544a524",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f97431772008e22cdabd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-122e661e0f73555626dc",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-bcc3eac35b1ed3fc7f38",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/M06",
+      "scope": "formal",
+      "action": "全局搜索NVDA→点击证券结果→1个月→加载",
+      "expected": "跳转对应个股，查询参数及图表标的一致",
+      "actual": "URL为NVDA、2026-09-03至10-03、1d、futu；21行，截至10-02；截图9为过渡，终态在工具输出核读",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5dfd04f96dcd2cc7effe",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-afe6bd9c4f156580e2fc",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e2b52a337e591c3573d8",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6e73159f73f3cdf5126f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/C01",
+      "scope": "formal",
+      "action": "未选股票打开公司页",
+      "expected": "禁用更新并提供开始说明",
+      "actual": "空表单/禁用刷新/说明均存在",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d4b68cf93cbce3daf26a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c00e719b2d66cf5ac5b5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/C02",
+      "scope": "formal",
+      "action": "输入NVDA→查看快照",
+      "expected": "只读已保存记录并标注陈旧",
+      "actual": "旧9-15快照可读、明确陈旧、14/14与PIT限制",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-95db112351c2ae72cca5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4f26b72c4db2b758fe8f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/C03",
+      "scope": "formal",
+      "action": "财务tab",
+      "expected": "显示来源财报与一致性检查",
+      "actual": "报表/16项检查可读",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fcbf09e2d2bf037bdaac",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-70839d997c1ade8a67ad",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/C04",
+      "scope": "formal",
+      "action": "事件与观点tab",
+      "expected": "显示来源事件列表与原文",
+      "actual": "事件/新闻/机构观点显示，源链接保留",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-7dfd3f8a564e5d1a5088",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d0ea335308c6568b5129",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/C05",
+      "scope": "formal",
+      "action": "数据来源tab",
+      "expected": "展示快照ID、可用性、权限原因",
+      "actual": "14项来源及历史额度/期权权限失败明确，旧检查日期可见",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f2fb639a0b8849580880",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fedfc36af62bc108c52f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/C06",
+      "scope": "formal",
+      "action": "点击更新公司资料后离开再回读NVDA",
+      "expected": "真实刷新保存，全部成功或部分失败均说明",
+      "actual": "保存时间10-03 18:37:50UTC，最新报价233.95；13/14，内部人记录不可用",
+      "status": "PASS_WITH_DATA_LIMIT",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8b553846145462e943ec",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4938ca171c2da16c2f51",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-ea7fc7c26fe9b4b18da5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-403b3763052e78967bad",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-045e65232c0e0669e4d0",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-34ead71755d6b3c341b2",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-41d27eb8ee3d8379dd4c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-3f47962240ebbbaef637",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/C07",
+      "scope": "formal",
+      "action": "比较NVDA/AAPL/MSFT已保存快照",
+      "expected": "不启动新公司刷新，保留不同报告期和缺快照",
+      "actual": "NVDA/AAPL有不同日期与报告期；MSFT显示尚无快照",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-954bf01463f305cd9f5c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f9ae9bc01d0bf8fb0f71",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/C08",
+      "scope": "formal",
+      "action": "检查当前NVDA数据源权限",
+      "expected": "真实能力结果有日期，不能以安装替代权限",
+      "actual": "10-03 18:44:31UTC完成；指定历史quota_exceeded、期权quote permission_denied，其余已列可用",
+      "status": "PASS_WITH_DATA_LIMIT",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1daa76b7e60b951ab11f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f0067fb9bce698d6b487",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/B01",
+      "scope": "formal",
+      "action": "侧栏日报打开当前页",
+      "expected": "正文/日期/账户/行情/研究记录可读",
+      "actual": "页面加载；运行记录1条显式SAMPLE。源码brief/page.tsx:464/511与backend brief/auto_archive.py:923有意标warn并显示演示记录，不属于伪造真实；可用性噪声观察。",
+      "status": "PASS_WITH_FINDING",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-364b8f7c1e31d129486a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1fb03de37067f7ca9f88",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/B02",
+      "scope": "formal",
+      "action": "切近7日收益区间",
+      "expected": "保留日期范围且更新曲线",
+      "actual": "参数/曲线区间切换可用",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f366836a54181b93da70",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-67c6fd96520b50b6e86a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/B03",
+      "scope": "formal",
+      "action": "周报tab→W39归档",
+      "expected": "打开对应历史周报且有源日报",
+      "actual": "brw记录正文/来源日报/上篇链接显示",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4d303fc0ce6ed9c8acb7",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b6c8969e41692610a417",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/B04",
+      "scope": "formal",
+      "action": "月报tab→8月归档",
+      "expected": "打开对应月报且保留覆盖期",
+      "actual": "月报列表和8月正文可读",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1eb62e7fe53f1818203a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4d48aa1e895f0ca0106d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c7886ef4ba00d6aabe92",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-83cf416a6878ba0dbe6d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/B05",
+      "scope": "formal",
+      "action": "日报tab→9月30日",
+      "expected": "进入真实保存日详情",
+      "actual": "指定日期日报及来源入口可读；账户相关数值未公开。",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0f5756b57ac004471027",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-9ef2e7310675ae87d37f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/O01",
+      "scope": "formal",
+      "action": "SPY卖出看跌、平衡、DTE10–21、最低年化15→开始分析",
+      "expected": "按表单筛选并明确结果限制",
+      "actual": "真实完成50候选/100返回；表内多条年化低于15%，首行9.26%，是否软评分需独立源码核验；已由local/diagnostic-findings.json确认最低年化仅软评分，未作为候选硬筛选。",
+      "status": "FAIL",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c9a63f2871373c87f699",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a1fa31fe61abcc09b6f7",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b6cd97e56ef49161b51a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "published",
+          "path": "browser-secondary/22-options-screen-result.jpg",
+          "original_id": "original-36d3c22d19a13b047179"
+        }
+      ],
+      "later_repair_issue": "E03",
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/O02",
+      "scope": "formal",
+      "action": "打开筛选首条详情",
+      "expected": "原合约详细计算及评分说明展开",
+      "actual": "行详情展开成功",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f971559ab23093b756c0",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e52fe7a5e14b3869ead2",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/O03",
+      "scope": "formal",
+      "action": "打开正式最新期权推荐并展开扫描详情",
+      "expected": "显示可用推荐或具体受阻原因",
+      "actual": "10-02快照旧计算校验失效，0候选；33/34成功、XLY失败；无受支持结果可验",
+      "status": "BLOCKED_DATA",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-dad74e91f5768a863767",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a8a289469e1f16fdfa1f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/O04",
+      "scope": "formal",
+      "action": "历史日期9-25、备兑看涨、医疗保健、21–45筛选",
+      "expected": "过滤变化，旧快照不得冒充当前",
+      "actual": "筛选反映选择；继续明确旧快照不显示推荐",
+      "status": "PASS_GUARD",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-abf0ee9e8d721c6f5cd2",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4e0fe7716dc02a55b783",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e618b202b2bc2e06f6fe",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-14fbfcc9d95cb00980b6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/O05",
+      "scope": "formal",
+      "action": "推荐CSV/标的详情/候选展开",
+      "expected": "有正式候选才可验导出与详情",
+      "actual": "0候选，CSV禁用，无标的详情链接；未通过重生成制造候选；主Agent后续直达SPY详情并读取实时链通过，见O01/O02；CSV及候选展开仍因0候选未验。",
+      "status": "NOT_EXECUTED_DATA_BLOCKED",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-dad74e91f5768a863767",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a8a289469e1f16fdfa1f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/O06",
+      "scope": "formal",
+      "action": "买方AAPL默认330目标→运行",
+      "expected": "无效看涨目标必须拒绝",
+      "actual": "明确目标低于当前股价，未返回假结果",
+      "status": "PASS_GUARD",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5cf7c1ac4ced06da01b0",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-57691760a1c3bb371af1",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/O07",
+      "scope": "formal",
+      "action": "目标改400后运行真实买方分析",
+      "expected": "有效输入返回有效推荐或明确数据失败",
+      "actual": "报价已过期，明确修改目标价无法修复；无法验成功推荐与情景表",
+      "status": "BLOCKED_DATA",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-efaca27201f39ce5cae6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4f6268f41319a9a2777b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/O08",
+      "scope": "formal",
+      "action": "打开IV Rank说明",
+      "expected": "可读术语帮助",
+      "actual": "说明打开，仍保留数据错误态",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-73186a0df13910a87261",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8e37e5fc8f7b4cba6074",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/N01",
+      "scope": "formal",
+      "action": "打开AI新闻动态",
+      "expected": "已保存/真实外部资讯及来源可读",
+      "actual": "真实feed加载并标AIHOT、抓取时间、只读边界",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-3d1ec75e4f51f68175b4",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a89c248f3e170c4adb10",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/N02",
+      "scope": "formal",
+      "action": "全部→模型发布→7d→不存在关键词",
+      "expected": "请求参数变化且诚实0结果",
+      "actual": "行数0并显示当前筛选无新闻",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c00575ae8bd308abd571",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6069b6aa0b9c82031532",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/N03",
+      "scope": "formal",
+      "action": "日报→10月2日历史",
+      "expected": "显示选定日期日报及来源原文",
+      "actual": "日报主体与14天索引可读，可切旧日报",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-be03836ac314a113e61e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-47c66bb61f1f59fdae3c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e01a4e7bab285693a026",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-016353f3707dd34b88e2",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/S01",
+      "scope": "formal",
+      "action": "设置检查安全/脱敏/深页入口",
+      "expected": "安全只读，敏感值掩码",
+      "actual": "live关闭、kill_switch开、配置遮罩、六实验页入口存在",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e00e2a515b5f57554069",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d39aedfac7210e618e1c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/S02",
+      "scope": "formal",
+      "action": "设置中文→英文→中文",
+      "expected": "语言切换保留当前路径",
+      "actual": "中英文settings页面成功切换并恢复中文",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-45f096e4b8c89eb75861",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d0477ed2bd56a78732d7",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/P01",
+      "scope": "formal",
+      "action": "设置→Polymarket",
+      "expected": "真实市场或明确供应源错误，不替样本",
+      "actual": "真实源失败，fallback/unavailable，0盘口；中文页主错误提示为英文",
+      "status": "BLOCKED_PROVIDER",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-069fae0c0ccdc95073b6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-79d9b360abdac90b63de",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/P02",
+      "scope": "formal",
+      "action": "Polymarket最大市场数3→运行扫描器",
+      "expected": "只读扫描结果或明确可追查失败",
+      "actual": "provider_timeout/outcome_unknown，未调用模拟套利、采集或回测",
+      "status": "BLOCKED_PROVIDER",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4be7a1d1ee082e4ed831",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-3ef3852c0edceabee057",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T01",
+      "scope": "formal",
+      "action": "期权工具→希腊字母→计算",
+      "expected": "选择真实链合约输出敏感度",
+      "actual": "AAPL261005C332500，delta/gamma等返回；页面称实时但无报价时间",
+      "status": "PASS_WITH_FINDING",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-bc985c397c1e10e9397d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1dc92acc55c44c0a5107",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T02",
+      "scope": "formal",
+      "action": "策略排名→运行",
+      "expected": "结构/盈亏/风险表可读",
+      "actual": "4结构排名返回，净支出/最大盈亏齐全",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e5856aa6a3995a7bd741",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8c478a296b63b42510ae",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T03",
+      "scope": "formal",
+      "action": "合约评分→运行",
+      "expected": "合约表可读并绑定当前代码",
+      "actual": "合约评分表返回",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6daba7f065a38a0693af",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-928721a23f24129e17ad",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T04",
+      "scope": "formal",
+      "action": "模拟器→运行模拟",
+      "expected": "本地到期盈亏图和边界，无账户成交",
+      "actual": "盈亏边界/曲线返回",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d7de372d760746783d66",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6d274d13497cbaea4160",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T05",
+      "scope": "formal",
+      "action": "曲面→加载",
+      "expected": "按到期/价位展示真实IV",
+      "actual": "多到期IV矩阵显示",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-322580aa467fe4a82dab",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-44759a04e1a5f80f8c1b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T06",
+      "scope": "formal",
+      "action": "微笑→加载",
+      "expected": "按行权价展示当前链IV",
+      "actual": "微笑曲线/点返回",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-25f9dced2128927c14e1",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cbb2c4ece9087e6ef7f4",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T07",
+      "scope": "formal",
+      "action": "信号→隐含波动率",
+      "expected": "返回计算值或明确失败",
+      "actual": "隐含波动率返回",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f3d08af33d08257b977d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8d2e9336de8f31ca2e49",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T08",
+      "scope": "formal",
+      "action": "信号→牛市看跌价差",
+      "expected": "缺必要指标时不能造入场信号",
+      "actual": "恐慌评分缺指标，不给信号",
+      "status": "PASS_GUARD",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f6ddedd084390c582e73",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d0d1c20a58e38e04f655",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T09",
+      "scope": "formal",
+      "action": "信号→恐慌评分",
+      "expected": "注明实际输入覆盖",
+      "actual": "0/6输入，null分数，不冒充完整判断",
+      "status": "PASS_GUARD",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-abcace1a3817d9bd36e8",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-84da6c0d29e63ce032ab",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T10",
+      "scope": "formal",
+      "action": "信号→IV排名",
+      "expected": "无匹配IV历史不能替用股价HV",
+      "actual": "明确缺同口径期权IV历史，IV Rank未知",
+      "status": "PASS_GUARD",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6626b8c9a1964a092153",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b38cc8927376cf79da26",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T11",
+      "scope": "formal",
+      "action": "信号→市场情绪",
+      "expected": "部分评分不等于完整市场判断",
+      "actual": "1/4输入，partial_score1.55，完整分数null",
+      "status": "PASS_GUARD",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0cb292ce0f75caf45428",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d80024e3dcf06f2cd06e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T12",
+      "scope": "formal",
+      "action": "信号→财报IV回落",
+      "expected": "无事件配对历史不能计算",
+      "actual": "sample_count0、event_aligned_iv_history_missing",
+      "status": "PASS_GUARD",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-56ae66ebcd8365f25b5e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-3655b4cc02ec4d2e8a25",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T13",
+      "scope": "formal",
+      "action": "信号→异常活跃",
+      "expected": "真实链volume/OI归因清楚",
+      "actual": "成交量/OI事件返回；明确无法归因大宗交易",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5dba92637ffacc040b6d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f3ace13453a436617542",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T14",
+      "scope": "formal",
+      "action": "研究→策略模板",
+      "expected": "加载固定模板列表",
+      "actual": "多模板返回",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e03c6157f1f955eb45a8",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8191b976dcc11e7d9565",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T15",
+      "scope": "formal",
+      "action": "研究→构建策略",
+      "expected": "本地模型结构输出，不持久配资",
+      "actual": "Bull Call Spread腿/成本/最大盈亏/假设返回",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cb1433c816cb0a48c3d2",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-11a0b61bdf595ac21ff5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T16",
+      "scope": "formal",
+      "action": "研究→加载自选",
+      "expected": "只读现有清单",
+      "actual": "现有自选列表读取完成；未调用加入自选",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-bc37a544831a256b6e27",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-810957aa8d8af068c841",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T17",
+      "scope": "formal",
+      "action": "研究→评估提醒",
+      "expected": "仅计算，不能发送通知",
+      "actual": "空triggered_alerts且明确endpoint不发通知",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-22ce1f8b5719ddd5ddf2",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e86763e699bdc6ee070f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T18",
+      "scope": "formal",
+      "action": "研究→100股对冲建议",
+      "expected": "看涨卖出合约不超持股，来源腿可读",
+      "actual": "1put/1call、coverage100股、腿时间/费用边界显示",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6f03d6510ff7bc2c3bdc",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-43d2e143ef3efc09012e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/T19",
+      "scope": "formal",
+      "action": "研究→档案完整度",
+      "expected": "无档案不能补材料凑分",
+      "actual": "no_saved_profile、health_score null",
+      "status": "PASS_GUARD",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-816b04e60e51dbf95caa",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-603631693b623d78e7f5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/A01",
+      "scope": "formal",
+      "action": "设置→智能体工作室",
+      "expected": "只读历史源码/审计，不复活旧写控件",
+      "actual": "3历史候选、源码、审计、Hermes返回链接可读",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e3ac4a5a24f38b79ab34",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6e963469ad49b112b263",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/R01",
+      "scope": "formal",
+      "action": "390×844查看历史日报并打开导航",
+      "expected": "移动端可用且导航可发现",
+      "actual": "手机日报与分组抽屉成功，默认sidebar隐藏",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-65b458c6e1d46e742fea",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-e02d4fbbbc97a93346af",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0149cf647df0737eeb2c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-abc2f2c52580d19b54b4",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/R02",
+      "scope": "formal",
+      "action": "手机抽屉→Hermes",
+      "expected": "首页稳定内容应可用",
+      "actual": "导航成功但保存到加载瞬态，稳定首页窄屏未验；主Agent后续补验稳定390宽首页和对话抽屉，通过，见H16。",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f6817e5929f12ade6c7e",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-00d009abdd3cc850e215",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-128b9b5e860715125836",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d12dec671ba4c71dcf16",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/R03",
+      "scope": "formal",
+      "action": "模拟账户→打开持仓地图，两次",
+      "expected": "点击后URL应为?view=map且显示地图",
+      "actual": "href正确，2次点击URL仍/paper-trading，waitForURL超时；69证据",
+      "status": "FAIL_NAVIGATION",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-3e681e2c2d9f3c67a57a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-2cfbbfaf1f26506de345",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-895ef1b1ea492f69c842",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-53371fe83d3a63fe76dd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5df0dd383e429fbbc911",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-efdc3f8c6f2ab2f706cd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": "E08",
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary/R04",
+      "scope": "formal",
+      "action": "稳定账户390宽布局",
+      "expected": "无全页横向溢出，表格可局部滚动",
+      "actual": "document/body/scrollWidth=390；按钮仍只读冻结；已reset viewport",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-af9a4aa6f090d143d0c8",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-f3c4cb823a307cc9aad9",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IF01",
+      "scope": "isolated",
+      "action": "factor-lab查询改sample并应用",
+      "expected": "样例看板加载且数据身份明确",
+      "actual": "sample横截面体检返回注册因子诊断",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-aa70e1e59a55e6170e84",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8e27ab62031860075603",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IF02",
+      "scope": "isolated",
+      "action": "4ETF，2024-01-02至03-29，lookback5、5分位、sample→运行因子",
+      "expected": "保存运行并跳因子详情；图表/表格可读",
+      "actual": "factor-20261003T185122Z-14b39cdb；1364因子行、236信号、341IC行；IC/分位图可见，SAMPLE/NOT REAL明确",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-bc89e04adc036caf7386",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-485a4fadfff656c3befc",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IF03",
+      "scope": "isolated",
+      "action": "返回因子实验室→显示样例运行",
+      "expected": "默认不混入样例，显式选择后可见保存记录",
+      "actual": "include_sample=1可见保存样例记录",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fe4be2449d639e031f8f",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0efee78ee503b9536b01",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IF04",
+      "scope": "isolated",
+      "action": "sample面板→单标的择时",
+      "expected": "可切择时体检",
+      "actual": "单标的择时页可读",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-8c9b864cab39b1cecf48",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-1a6d3dfc6b8e0c437d33",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IE01",
+      "scope": "isolated",
+      "action": "sample、3/5两个lookback、topN1、12训练/5验证/5步长→运行实验",
+      "expected": "仅2参数组并保存fold结果",
+      "actual": "phase4_sample_experiment_20261003T185230362946Z_0d008ec2846f；2run8fold，样例标识明确",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-53c47c570011e0d536bf",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-52195ca5f8d3219df58d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IE02",
+      "scope": "isolated",
+      "action": "实验sweep/folds/runs/summary逐tab",
+      "expected": "热力图/分折/对比/摘要可读取",
+      "actual": "四标签内容均实际点击返回；巨大Sharpe是固定合成数据，不是alpha",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-53c47c570011e0d536bf",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-52195ca5f8d3219df58d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a20c19fdd9b83631766b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-25718eb024396cd7e0bd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4b3e7f44ff7331037ef0",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-b40544a42380bfce2536",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0a988e617d69d27a1d62",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-cc7fc3819da67073df16",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IE03",
+      "scope": "isolated",
+      "action": "点击发送至回测，仅检查预填",
+      "expected": "保留输入与最佳参数，不自动提交",
+      "actual": "sample、4标的、日期、lookback3、topN1、100000资金、1+5成本正确预填；未提交回测",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d323ac15a9582574132d",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-874efb949574c6b5dfd2",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IS01",
+      "scope": "isolated",
+      "action": "目录选择短期反转长期动量、sample、默认2023-01-01至2026-05-22→运行",
+      "expected": "执行月频研究并显式样例",
+      "actual": "replication-20261003T185311Z-ab915d70；26月；组合曲线、月收益、持仓；小池和方法未完整复现限制保留",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-22ed662c22abc984f7dd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5ffe66936a1a689818c6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IS02",
+      "scope": "isolated",
+      "action": "打开保存复现动态详情并等待hydration",
+      "expected": "读取保存结果，表单应保留本次sample参数",
+      "actual": "动态详情和图表成功；但数据源表单重置Futu，结果badge仍sample，运行按钮可用；源码确认表单仅取default_payload",
+      "status": "FAIL_SAVED_PARAMETER_IDENTITY",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-9f465e8fa8b734b02cc3",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-c29e13a467edf5bd04ef",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-4491a6cbdccb03cd7e3a",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-012ecbaf278c532a3971",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": "E06",
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IS03",
+      "scope": "isolated",
+      "action": "保存复现详情→打开文档",
+      "expected": "可到方法说明页",
+      "actual": "/zh/docs/reversal-momentum含覆盖范围/未覆盖实证/运行入口",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-066205d1ed311172e4e7",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-d1d8f6cec1d05825d6a5",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IP01",
+      "scope": "isolated",
+      "action": "预测市场数据源改sample→加载市场",
+      "expected": "显式SAMPLE盘口，不替代真实数据",
+      "actual": "2markets5books，模拟数据说明可见",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-0b417a5ecfe7aba98f48",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-6c9a3e0a62a1a815fb62",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IP02",
+      "scope": "isolated",
+      "action": "扫描器独立选sample、最多2市场→运行",
+      "expected": "返回只读样例扫描结果",
+      "actual": "3candidates，JSON/source/sample/隔离report_path齐全",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-06cb6444ea762945021b",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-2e1d5570053ee608a7df",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IP03",
+      "scope": "isolated",
+      "action": "sample→生成模拟套利",
+      "expected": "仅生成模拟提案，不实盘",
+      "actual": "dry arbitrage返回模拟提案及safety",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-51ca42238cafffe8c446",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-3a875e6511d52cba33c0",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IP04",
+      "scope": "isolated",
+      "action": "sample→运行准回测",
+      "expected": "保存样例准回测与指标",
+      "actual": "pm-backtest-20261003T185359Z-aef88b7a，2机会；4图产物名但界面仅文字名称，非可视图表",
+      "status": "PASS_WITH_UI_LIMIT",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-34e61c44c25edcef1956",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-fba87dbd40dacd8f3f9c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IP05",
+      "scope": "isolated",
+      "action": "sample采集1秒、间隔1秒、2市场",
+      "expected": "只写隔离样例历史，自动回填时间",
+      "actual": "10records/2markets；18:54:09–10UTC自动填到回放表单",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-31ed2bd2993c8fe33653",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-5859ce053362b3f13cf6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IP06",
+      "scope": "isolated",
+      "action": "用刚采集时间窗sample→历史回放",
+      "expected": "真实读取隔离历史产物并绘图",
+      "actual": "pm-timeseries-20261003T185416Z-debd2468；2snapshot6opportunities4synthetictrades；4图显示",
+      "status": "PASS_SYNTHETIC",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-abf42f3516ad72c16a1c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-76c32da4a46bdada59a6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "browser-secondary-isolated/IP07",
+      "scope": "isolated",
+      "action": "历史回放→打开报告（两次观察）",
+      "expected": "下载/显示保存报告",
+      "actual": "新tab短暂出现后关闭；download事件10秒超时。未声明浏览器报告交付成功，交本地agent只读核原件/API 独立原件审查GET200/1401bytes与磁盘SHA相同；Content-Type application/octet-stream，无Content-Disposition，仅HTTP可取已证实。",
+      "status": "INCONCLUSIVE_BROWSER_DOWNLOAD",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-abf42f3516ad72c16a1c",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        },
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-76c32da4a46bdada59a6",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "RD01",
+      "scope": "formal",
+      "action": "访问/zh",
+      "expected": "/zh/hermes",
+      "actual": "<local-service>/zh/hermes",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a118531505cf31b566cd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "RD02",
+      "scope": "formal",
+      "action": "访问/zh/replications",
+      "expected": "/zh/strategies",
+      "actual": "<local-service>/zh/strategies",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a118531505cf31b566cd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "RD03",
+      "scope": "formal",
+      "action": "访问/zh/order-book",
+      "expected": "/zh/polymarket",
+      "actual": "<local-service>/zh/polymarket",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a118531505cf31b566cd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "RD04",
+      "scope": "formal",
+      "action": "访问/zh/data-explorer",
+      "expected": "/zh/watch?pane=quotes",
+      "actual": "<local-service>/zh/watch?pane=quotes",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a118531505cf31b566cd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "RD05",
+      "scope": "formal",
+      "action": "访问/zh/market-cross-section",
+      "expected": "/zh/watch?pane=cross",
+      "actual": "<local-service>/zh/watch?pane=cross",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a118531505cf31b566cd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "RD06",
+      "scope": "formal",
+      "action": "访问/zh/asia-radar",
+      "expected": "/zh/watch?pane=radar",
+      "actual": "<local-service>/zh/watch?pane=radar",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a118531505cf31b566cd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "RD07",
+      "scope": "formal",
+      "action": "访问/zh/position-map",
+      "expected": "/zh/paper-trading?view=map",
+      "actual": "<local-service>/zh/paper-trading?view=map",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a118531505cf31b566cd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    },
+    {
+      "id": "RD08",
+      "scope": "formal",
+      "action": "访问/zh/hermes/sessions",
+      "expected": "/zh/hermes",
+      "actual": "<local-service>/zh/hermes",
+      "status": "PASS",
+      "evidence": [
+        {
+          "availability": "local_only_not_published",
+          "original_id": "original-a118531505cf31b566cd",
+          "index": "../github-sync-20261004/public/local-originals-manifest.json"
+        }
+      ],
+      "later_repair_issue": null,
+      "original_status_unchanged": true
+    }
+  ],
+  "repair_map": [
+    {
+      "id": "E01",
+      "original_cases": [
+        "H05"
+      ],
+      "original_problem": "新对话快速发送写入旧会话",
+      "later_repair": "修复深链反向覆盖；切换及资格核验完成前禁止提交。隔离延迟路由测试和后续正式只读标记对照均通过。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/components/hermes/ComposerSubmitController.tsx",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/sessions/red-session-switch.log",
+      "evidence_after": "evidence/e2e-repair-options-20261004/sessions/green-exact-binding.log",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E02",
+      "original_cases": [
+        "P01"
+      ],
+      "original_problem": "旧配置失配导致整个配置列表500",
+      "later_repair": "历史目录逐项报告失配和缺坏原件；执行读取继续严格拒绝。正式列表及浏览器复验通过。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/quant_system/execution/paper_strategy_sleeve_storage.py",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/paper-forms/backend-red.txt",
+      "evidence_after": "evidence/e2e-repair-options-20261004/paper-forms/paper-api-final.xml",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E03",
+      "original_cases": [
+        "browser-secondary/O01"
+      ],
+      "original_problem": "最低年化条件未实际筛选",
+      "later_repair": "用户选定条件参与筛选，合格、观察和排除原因分开；默认阈值未降低。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/quant_system/options/screener.py",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/options/comparison.json",
+      "evidence_after": "evidence/e2e-repair-options-20261004/options/pytest-options.xml",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E04",
+      "original_cases": [
+        "C03"
+      ],
+      "original_problem": "切换因子残留上一策略源码",
+      "later_repair": "来源对象使用独立key，详情随条目身份重建；自动浏览器与正式复验通过。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/components/collection/CollectionWorkbench.tsx",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/frontend/collection-e2e.log",
+      "evidence_after": "evidence/e2e-repair-options-20261004/frontend/collection-e2e.log",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E05",
+      "original_cases": [
+        "H13"
+      ],
+      "original_problem": "风险失败原件被详情合同拒收",
+      "later_repair": "合法失败记录仍可读且保持失败；错误身份、损坏和超大载荷继续拒绝。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/lib/hermes/resultsReadModel.ts",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/sessions/red-results.log",
+      "evidence_after": "evidence/e2e-repair-options-20261004/sessions/green-hermes-suite.log",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E06",
+      "original_cases": [
+        "browser-secondary-isolated/IS02"
+      ],
+      "original_problem": "保存策略详情未恢复当次参数",
+      "later_repair": "从完整保存请求恢复表单；缺字段或元数据时只读；原参数及边界反例通过。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/components/forms/StrategyCatalogWorkbench.tsx",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/frontend/strategy-red.log",
+      "evidence_after": "evidence/e2e-repair-options-20261004/frontend/strategy-green.log",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E07",
+      "original_cases": [
+        "H15"
+      ],
+      "original_problem": "不支持的历史分支仍显示可操作",
+      "later_repair": "官方模式明确不可精确分支，入口和页脚同步说明；正常历史阅读和新空会话保留。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/quant_system/api/routes/hermes.py",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/sessions/red-fork.log",
+      "evidence_after": "evidence/e2e-repair-options-20261004/sessions/green-backend.log",
+      "later_outcome": "repaired_and_locally_reverified"
+    },
+    {
+      "id": "E08",
+      "original_cases": [
+        "P07",
+        "browser-secondary/R03"
+      ],
+      "original_problem": "账户到地图链接偶发不跳转",
+      "later_repair": "局部切换改用原生链接；隔离3次及正式2次Document导航通过。底层Next竞态唯一根因仍未证明，属于兼容修复。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/frontend/app/paper-trading/page.tsx",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/paper-forms/frontend-red.txt",
+      "evidence_after": "evidence/e2e-repair-options-20261004/paper-forms/frontend-green.txt",
+      "later_outcome": "compatibility_change_reverified_underlying_cause_unproven"
+    },
+    {
+      "id": "E09",
+      "original_cases": [
+        "I02"
+      ],
+      "original_problem": "逆序日期被误报为数据源错误",
+      "later_repair": "前端指出日期关系，后端在数据访问和入队前返回422；正式浏览器无POST，隔离同步/异步反例通过。",
+      "source_url": "https://github.com/YIBOWAY/ai-quant-platform/blob/main/src/quant_system/api/routes/backtest.py",
+      "source_link_scope": "published main snapshot; local historical commits are provenance labels only",
+      "evidence_before": "evidence/e2e-repair-options-20261004/paper-forms/backend-red.txt",
+      "evidence_after": "evidence/e2e-repair-options-20261004/paper-forms/paper-api-final.xml",
+      "later_outcome": "repaired_and_locally_reverified"
+    }
+  ]
+}

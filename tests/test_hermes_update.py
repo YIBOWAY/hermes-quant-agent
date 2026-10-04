@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 
 def _git(repo: Path, *args: str) -> str:
     return subprocess.run(
@@ -91,6 +93,28 @@ def test_check_blocks_when_the_runtime_has_tracked_changes(tmp_path) -> None:
     assert report.blockers == ("runtime_tracked_changes",)
 
 
+def test_failed_command_reports_a_digest_without_echoing_stderr(tmp_path) -> None:
+    from hqa.hermes_update import HermesUpdateError, _run
+
+    secret = "do-not-print-this-token"
+
+    with pytest.raises(HermesUpdateError) as captured:
+        _run(
+            (
+                sys.executable,
+                "-c",
+                f"import sys; sys.stderr.write({secret!r}); raise SystemExit(7)",
+            ),
+            cwd=tmp_path,
+            timeout=5,
+        )
+
+    assert captured.value.code == "command_failed"
+    assert "exit=7" in str(captured.value)
+    assert "stderr_sha256=" in str(captured.value)
+    assert secret not in str(captured.value)
+
+
 def test_apply_validates_in_isolation_then_promotes_both_worktrees(tmp_path) -> None:
     from hqa.hermes_update import UpdateConfig, apply_update
 
@@ -116,6 +140,121 @@ def test_apply_validates_in_isolation_then_promotes_both_worktrees(tmp_path) -> 
     assert (runtime / "upstream.txt").read_text(encoding="utf-8") == "official-v2\n"
     assert receipt.receipt_path.is_file()
     assert receipt.backup_bundle.is_file()
+
+
+def test_apply_removes_a_successful_candidate_with_validation_output(tmp_path) -> None:
+    from hqa.hermes_update import UpdateConfig, apply_update
+
+    root, runtime, state = _topology(tmp_path)
+
+    receipt = apply_update(
+        UpdateConfig(
+            hermes_root=root,
+            runtime_worktree=runtime,
+            state_dir=state,
+            validation_commands=(
+                (
+                    sys.executable,
+                    "-c",
+                    "from pathlib import Path; Path('validation-output.txt').write_text('ok')",
+                ),
+            ),
+        )
+    )
+
+    assert receipt.status == "applied"
+    assert receipt.receipt_path.is_file()
+    assert list((state / "candidates").iterdir()) == []
+
+
+def test_applied_receipt_survives_candidate_cleanup_failure(
+    tmp_path,
+    monkeypatch,
+) -> None:
+    import hqa.hermes_update as updater
+
+    root, runtime, state = _topology(tmp_path)
+    config = updater.UpdateConfig(
+        hermes_root=root,
+        runtime_worktree=runtime,
+        state_dir=state,
+        validation_commands=(("git", "diff", "--check"),),
+    )
+
+    def fail_cleanup(*_args, **_kwargs):
+        raise updater.HermesUpdateError("command_failed", "cleanup failed")
+
+    monkeypatch.setattr(updater, "_cleanup_candidate", fail_cleanup)
+
+    receipt = updater.apply_update(config)
+
+    assert receipt.status == "applied"
+    assert receipt.error_code == "candidate_cleanup_failed"
+    assert receipt.candidate_path is not None
+    assert receipt.candidate_path.is_dir()
+    document = json.loads(receipt.receipt_path.read_text(encoding="utf-8"))
+    assert document["status"] == "applied"
+    assert document["error_code"] == "candidate_cleanup_failed"
+    assert document["candidate_path"] == str(receipt.candidate_path)
+    assert updater.rollback_update(config, receipt.receipt_path).status == "rolled_back"
+
+
+def test_apply_promotes_only_the_official_commit_that_was_validated(tmp_path) -> None:
+    from hqa.hermes_update import UpdateConfig, apply_update
+
+    root, runtime, state = _topology(tmp_path)
+    seed = tmp_path / "seed"
+    advance = tmp_path / "advance-official"
+    advance.write_text(
+        "#!/bin/bash\n"
+        f"git -C {seed!s} commit --allow-empty -q -m 'official v3'\n"
+        f"git -C {seed!s} push -q origin main\n"
+        f"git -C {root!s} fetch -q origin main\n",
+        encoding="utf-8",
+    )
+    advance.chmod(0o700)
+
+    receipt = apply_update(
+        UpdateConfig(
+            hermes_root=root,
+            runtime_worktree=runtime,
+            state_dir=state,
+            validation_commands=((str(advance),),),
+        )
+    )
+
+    assert receipt.status == "applied"
+    assert receipt.root_after == receipt.official_head
+    assert _git(root, "rev-parse", "origin/main") != receipt.official_head
+    assert _git(runtime, "merge-base", "--is-ancestor", receipt.official_head, "HEAD") == ""
+
+
+def test_apply_rejects_validation_that_changes_tracked_candidate_bytes(tmp_path) -> None:
+    from hqa.hermes_update import UpdateConfig, apply_update
+
+    root, runtime, state = _topology(tmp_path)
+    root_before = _git(root, "rev-parse", "HEAD")
+    runtime_before = _git(runtime, "rev-parse", "HEAD")
+
+    receipt = apply_update(
+        UpdateConfig(
+            hermes_root=root,
+            runtime_worktree=runtime,
+            state_dir=state,
+            validation_commands=(
+                (
+                    sys.executable,
+                    "-c",
+                    "from pathlib import Path; Path('official.txt').write_text('different')",
+                ),
+            ),
+        )
+    )
+
+    assert receipt.status == "validation_failed"
+    assert receipt.error_code == "candidate_validation_failed"
+    assert _git(root, "rev-parse", "HEAD") == root_before
+    assert _git(runtime, "rev-parse", "HEAD") == runtime_before
 
 
 def test_apply_keeps_a_conflicted_candidate_without_touching_live_worktrees(
@@ -164,6 +303,47 @@ def test_rollback_restores_only_the_exact_applied_receipt(tmp_path) -> None:
     assert _git(runtime, "rev-parse", "HEAD") == applied.runtime_before
 
 
+def test_manual_rollback_failure_writes_actual_heads_without_retry(tmp_path) -> None:
+    from hqa.hermes_update import UpdateConfig, apply_update, rollback_update
+
+    root, runtime, state = _topology(tmp_path)
+    apply_config = UpdateConfig(
+        hermes_root=root,
+        runtime_worktree=runtime,
+        state_dir=state,
+        validation_commands=(("git", "diff", "--check"),),
+    )
+    applied = apply_update(apply_config)
+    fail = tmp_path / "fail-install"
+    count = tmp_path / "fail-install.count"
+    fail.write_text(
+        "#!/bin/bash\n"
+        f"printf x >> {count!s}\n"
+        "exit 1\n",
+        encoding="utf-8",
+    )
+    fail.chmod(0o700)
+    rollback_config = UpdateConfig(
+        hermes_root=root,
+        runtime_worktree=runtime,
+        state_dir=state,
+        install_commands=((str(fail),),),
+    )
+
+    receipt = rollback_update(rollback_config, applied.receipt_path)
+
+    assert receipt.status == "rollback_failed"
+    assert receipt.error_code == "manual_rollback_failed"
+    assert count.read_text(encoding="utf-8") == "x"
+    assert receipt.root_after == _git(root, "rev-parse", "HEAD")
+    assert receipt.runtime_after == _git(runtime, "rev-parse", "HEAD")
+    assert receipt.backup_bundle == applied.backup_bundle
+    document = json.loads(applied.receipt_path.read_text(encoding="utf-8"))
+    assert document["status"] == "rollback_failed"
+    assert document["root_after"] == receipt.root_after
+    assert document["runtime_after"] == receipt.runtime_after
+
+
 def test_apply_rolls_back_if_the_live_restart_check_fails(tmp_path) -> None:
     from hqa.hermes_update import UpdateConfig, apply_update
 
@@ -196,6 +376,83 @@ def test_apply_rolls_back_if_the_live_restart_check_fails(tmp_path) -> None:
     assert receipt.error_code == "post_promotion_failed"
     assert _git(root, "rev-parse", "HEAD") == root_before
     assert _git(runtime, "rev-parse", "HEAD") == runtime_before
+
+
+def test_failed_apply_rollback_preserves_concurrent_tracked_edit(tmp_path) -> None:
+    from hqa.hermes_update import UpdateConfig, apply_update
+
+    root, runtime, state = _topology(tmp_path)
+    runtime_before = _git(runtime, "rev-parse", "HEAD")
+    restart = tmp_path / "restart"
+    restart.write_text(
+        "#!/bin/bash\n"
+        f"count_file={tmp_path / 'restart.count'!s}\n"
+        'count="$(cat "$count_file" 2>/dev/null || printf 0)"\n'
+        'count="$((count + 1))"\n'
+        'printf "%s" "$count" > "$count_file"\n'
+        '[ "$count" -gt 1 ]\n',
+        encoding="utf-8",
+    )
+    restart.chmod(0o700)
+    edit = "unfinished concurrent edit\n"
+
+    receipt = apply_update(
+        UpdateConfig(
+            hermes_root=root,
+            runtime_worktree=runtime,
+            state_dir=state,
+            validation_commands=(
+                (
+                    sys.executable,
+                    "-c",
+                    (
+                        "from pathlib import Path; "
+                        f"Path({str(runtime / 'integration.txt')!r}).write_text({edit!r})"
+                    ),
+                ),
+            ),
+            restart_commands=((str(restart),),),
+        )
+    )
+
+    assert receipt.status == "rolled_back_after_failure"
+    assert _git(runtime, "rev-parse", "HEAD") == runtime_before
+    assert (runtime / "integration.txt").read_text(encoding="utf-8") == edit
+
+
+def test_automatic_rollback_refuses_an_unexpected_concurrent_commit(tmp_path) -> None:
+    from hqa.hermes_update import UpdateConfig, apply_update
+
+    root, runtime, state = _topology(tmp_path)
+    restart = tmp_path / "commit-then-fail"
+    restart.write_text(
+        "#!/bin/bash\n"
+        f"printf concurrent > {runtime / 'concurrent.txt'!s}\n"
+        f"git -C {runtime!s} add concurrent.txt\n"
+        f"git -C {runtime!s} commit -q -m concurrent\n"
+        "exit 1\n",
+        encoding="utf-8",
+    )
+    restart.chmod(0o700)
+
+    receipt = apply_update(
+        UpdateConfig(
+            hermes_root=root,
+            runtime_worktree=runtime,
+            state_dir=state,
+            validation_commands=(("git", "diff", "--check"),),
+            restart_commands=((str(restart),),),
+        )
+    )
+
+    assert receipt.status == "rollback_failed"
+    assert receipt.error_code == "automatic_rollback_failed"
+    assert receipt.root_after == _git(root, "rev-parse", "HEAD")
+    assert receipt.runtime_after == _git(runtime, "rev-parse", "HEAD")
+    assert receipt.runtime_after != receipt.candidate_head
+    assert (runtime / "concurrent.txt").read_text(encoding="utf-8") == "concurrent"
+    assert receipt.candidate_path is not None
+    assert receipt.candidate_path.is_dir()
 
 
 def test_cli_check_emits_a_machine_readable_operator_report(tmp_path) -> None:

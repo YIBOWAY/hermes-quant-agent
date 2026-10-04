@@ -3,25 +3,22 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
-import subprocess
+import sys
 import time
 from pathlib import Path
 from types import ModuleType
-from typing import Any
 
 import pytest
 
-from hqa import paper_research_cli
-
 REPO = Path(__file__).resolve().parent.parent
-LAUNCHER_SOURCE = REPO / "scripts" / "hermes" / "hqa-paper-gate-show.py"
-_DATABASE_URL = "postgresql://runtime:secret@127.0.0.1:5432/quantplatform"
+RUNTIME_SOURCE = REPO / "scripts/hermes/hqa-platform-runtime.py"
+DATABASE_URL = "postgresql://runtime:secret@127.0.0.1:5432/quantplatform"
 
 
-def _load_launcher() -> ModuleType:
+def _load_runtime() -> ModuleType:
     spec = importlib.util.spec_from_file_location(
-        "hqa_paper_gate_timeout_test",
-        LAUNCHER_SOURCE,
+        "hqa_platform_runtime_boundary_test",
+        RUNTIME_SOURCE,
     )
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
@@ -46,171 +43,118 @@ def _wait_for_pid_exit(pid: int, *, timeout: float = 3.0) -> bool:
     return not _pid_exists(pid)
 
 
-def test_registry_uses_fixed_python_without_inheriting_python_injection(
+def test_chat_research_uses_fixed_python_and_replaces_python_injection(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    path_marker = tmp_path / "path-python-executed"
-    shim_dir = tmp_path / "shim"
-    shim_dir.mkdir()
-    shim = shim_dir / "python3"
-    shim.write_text(
-        "#!/bin/bash\n"
-        f"printf 'executed\\n' > \"{path_marker}\"\n"
-        "exit 99\n",
-        encoding="utf-8",
+    runtime = _load_runtime()
+    data_root = tmp_path / "data"
+    data_root.mkdir()
+    observed: dict[str, object] = {}
+
+    class Process:
+        returncode = 0
+
+        @staticmethod
+        def communicate(*, input: bytes, timeout: float) -> None:
+            observed["input"] = input
+            observed["timeout"] = timeout
+
+    def popen(argv, **kwargs):
+        observed["argv"] = argv
+        observed.update(kwargs)
+        return Process()
+
+    runtime_env = (
+        "QS_DATABASE_ENABLED=true\n"
+        f"QS_DATABASE_URL={DATABASE_URL}\n"
+        "QS_DATABASE_AUTO_MIGRATE=false\n"
+        f"QS_DATA_DIR={data_root}\n"
+        f"QS_QUANT_BACKEND_PYTHON={Path(sys.executable).resolve()}\n"
     )
-    shim.chmod(0o700)
-    injected_marker = tmp_path / "injected"
-    injected = tmp_path / "python-injected"
-    injected.mkdir()
-    (injected / "sitecustomize.py").write_text(
-        "from pathlib import Path\n"
-        f"Path({str(injected_marker)!r}).write_text('executed')\n",
-        encoding="utf-8",
-    )
-    launcher = tmp_path / "fixed-launcher.py"
-    launcher.write_text(
-        "import json, os, sys\n"
-        "assert sys.flags.no_user_site == 1\n"
-        "for key in ('PYTHONPATH', 'PYTHONHOME', 'PYTHONSTARTUP', "
-        "'PYTHONINSPECT', 'PYTHONUSERBASE'):\n"
-        "    assert key not in os.environ\n"
-        "assert os.environ['PYTHONNOUSERSITE'] == '1'\n"
-        "assert sys.argv[1:] == ['hermes', 'paper-gate', 'show']\n"
-        "request = json.load(sys.stdin)\n"
-        "print(json.dumps({'contract': 'agent-v0.2-paper-gate-cli/v1', "
-        "'operation': 'show', 'ok': True, "
-        "'gate': {**request, 'status': 'pending'}}, "
-        "sort_keys=True, separators=(',', ':')))\n",
-        encoding="utf-8",
-    )
-    launcher.chmod(0o700)
-    monkeypatch.setenv("PATH", f"{shim_dir}:/usr/bin:/bin")
-    monkeypatch.setenv("PYTHONPATH", str(injected))
-    monkeypatch.setenv("PYTHONHOME", "/tmp/escaped-python-home")
-    monkeypatch.setenv("PYTHONSTARTUP", str(injected / "sitecustomize.py"))
+    monkeypatch.setattr(runtime, "_read_runtime_env", lambda: runtime_env)
+    monkeypatch.setattr(runtime, "_HQA_DIR", REPO)
+    checked_python = runtime._backend_python(runtime._runtime_values(runtime_env))
+    assert checked_python == Path(sys.executable).resolve()
+    monkeypatch.setattr(runtime, "_backend_python", lambda _values: checked_python)
+    monkeypatch.setattr(runtime.subprocess, "Popen", popen)
+    monkeypatch.setenv("PATH", str(tmp_path / "attacker-bin"))
+    monkeypatch.setenv("PYTHONPATH", str(tmp_path / "attacker-pythonpath"))
+    monkeypatch.setenv("PYTHONHOME", str(tmp_path / "attacker-pythonhome"))
+    monkeypatch.setenv("PYTHONSTARTUP", str(tmp_path / "attacker-startup"))
     monkeypatch.setenv("PYTHONINSPECT", "1")
-    monkeypatch.setenv("PYTHONUSERBASE", str(tmp_path / "escaped-user-base"))
+    monkeypatch.setenv("PYTHONUSERBASE", str(tmp_path / "attacker-userbase"))
 
-    registry = paper_research_cli.SubprocessPaperGateRegistry(
-        executable=launcher,
-        cwd=tmp_path,
-        timeout_seconds=5,
-    )
-    shown = registry.show(
-        "paper-gate-fixed-python",
-        workspace_id="ws-local-main",
-        platform_session_id="platform-session-one",
-    )
+    result = runtime._run_chat_research(b"{}\n")
 
-    assert shown["status"] == "pending"
-    assert not path_marker.exists()
-    assert not injected_marker.exists()
-
-
-def test_registry_outer_timeout_leaves_launcher_room_for_group_cleanup() -> None:
-    launcher = _load_launcher()
-
-    cleanup_budget = (
-        launcher._PAPER_GATE_TIMEOUT_SECONDS
-        + launcher._PROCESS_TERMINATE_GRACE_SECONDS
-        + launcher._PROCESS_GROUP_REAP_SECONDS
-    )
-    assert paper_research_cli._PLATFORM_TIMEOUT_SECONDS >= cleanup_budget + 5
-    assert launcher._VERTICAL_A_TIMEOUT_SECONDS == 120.0
+    assert result == 0
+    assert observed["argv"] == [
+        str(Path(sys.executable).resolve()),
+        "-B",
+        "-s",
+        "-m",
+        "hqa.chat_research_cli",
+    ]
+    child_env = observed["env"]
+    assert isinstance(child_env, dict)
+    assert child_env["PYTHONPATH"] == str(REPO)
+    for name in (
+        "PYTHONHOME",
+        "PYTHONSTARTUP",
+        "PYTHONINSPECT",
+        "PYTHONUSERBASE",
+    ):
+        assert name not in child_env
+    assert child_env["QS_LIVE_TRADING_ENABLED"] == "false"
+    assert observed["start_new_session"] is True
 
 
-@pytest.mark.parametrize(
-    ("argv", "selected_keys", "include_platform_context"),
-    [
-        (
-            ["hermes", "paper-gate", "show"],
-            "_DATABASE_KEYS",
-            False,
-        ),
-        (
-            ["hermes", "vertical-a", "execute-from-hermes"],
-            "_VERTICAL_A_KEYS",
-            True,
-        ),
-    ],
-)
-def test_runtime_port_timeout_kills_and_reaps_entire_process_group(
+def test_chat_research_timeout_reaps_the_entire_process_group(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
-    argv: list[str],
-    selected_keys: str,
-    include_platform_context: bool,
 ) -> None:
-    launcher = _load_launcher()
-    platform = tmp_path / "platform"
-    quant_system = platform / "ai-quant" / "bin" / "quant-system"
-    quant_system.parent.mkdir(parents=True)
-    runtime_env = platform / "data" / "_runtime" / "agent-v0.2-backend.env"
-    runtime_env.parent.mkdir(parents=True)
-    runtime_env.write_text(
-        "QS_DATABASE_ENABLED=true\n"
-        f"QS_DATABASE_URL={_DATABASE_URL}\n"
-        "QS_DATABASE_AUTO_MIGRATE=false\n",
-        encoding="utf-8",
-    )
-    runtime_env.chmod(0o600)
+    runtime = _load_runtime()
+    data_root = tmp_path / "data"
+    data_root.mkdir()
+    hqa_root = tmp_path / "hqa-root"
+    package = hqa_root / "hqa"
+    package.mkdir(parents=True)
+    (package / "__init__.py").write_text("", encoding="utf-8")
     pids_path = tmp_path / "spawned-pids.json"
     child_code = (
-        "import os, signal, time\n"
+        "import signal,time\n"
         "signal.signal(signal.SIGTERM, signal.SIG_IGN)\n"
-        "while True:\n"
-        "    time.sleep(1)\n"
+        "while True: time.sleep(1)\n"
     )
-    quant_system.write_text(
-        "#!/usr/bin/python3 -s\n"
-        "import json, os, signal, subprocess, time\n"
-        f"child_code = {child_code!r}\n"
-        "child = subprocess.Popen(['/usr/bin/python3', '-s', '-c', child_code])\n"
-        f"open({str(pids_path)!r}, 'w', encoding='utf-8').write("
-        "json.dumps({'parent': os.getpid(), 'child': child.pid}))\n"
+    (package / "chat_research_cli.py").write_text(
+        "import json,os,signal,subprocess,sys,time\n"
+        f"child_code={child_code!r}\n"
+        "child=subprocess.Popen([sys.executable,'-c',child_code])\n"
+        f"open({str(pids_path)!r},'w',encoding='utf-8').write("
+        "json.dumps({'parent':os.getpid(),'child':child.pid}))\n"
         "signal.signal(signal.SIGTERM, signal.SIG_IGN)\n"
-        "while True:\n"
-        "    time.sleep(1)\n",
+        "while True: time.sleep(1)\n",
         encoding="utf-8",
     )
-    quant_system.chmod(0o700)
-    monkeypatch.setattr(launcher, "_PLATFORM_DIR", platform)
-    monkeypatch.setattr(launcher, "_QUANT_SYSTEM", quant_system)
-    monkeypatch.setattr(launcher, "_RUNTIME_ENV", runtime_env)
-    original_popen = launcher.subprocess.Popen
-
-    def popen_after_fixture_ready(
-        *args: Any,
-        **kwargs: Any,
-    ) -> subprocess.Popen[bytes]:
-        process = original_popen(*args, **kwargs)
-        ready_deadline = time.monotonic() + 5.0
-        while (
-            not pids_path.is_file()
-            and process.poll() is None
-            and time.monotonic() < ready_deadline
-        ):
-            time.sleep(0.01)
-        if not pids_path.is_file():
-            launcher._terminate_process_group(process)
-            raise AssertionError("process-group fixture did not become ready")
-        return process
-
-    monkeypatch.setattr(launcher.subprocess, "Popen", popen_after_fixture_ready)
-
-    result = launcher._run_platform(
-        argv,
-        request=b"{}\n",
-        selected_keys=getattr(launcher, selected_keys),
-        include_platform_context=include_platform_context,
-        timeout_seconds=1.0,
+    runtime_env = (
+        "QS_DATABASE_ENABLED=true\n"
+        f"QS_DATABASE_URL={DATABASE_URL}\n"
+        "QS_DATABASE_AUTO_MIGRATE=false\n"
+        f"QS_DATA_DIR={data_root}\n"
+        f"QS_QUANT_BACKEND_PYTHON={Path(sys.executable).resolve()}\n"
     )
+    monkeypatch.setattr(runtime, "_read_runtime_env", lambda: runtime_env)
+    monkeypatch.setattr(runtime, "_HQA_DIR", hqa_root)
+    monkeypatch.setattr(runtime, "_CHAT_RESEARCH_TIMEOUT_SECONDS", 0.2)
+    monkeypatch.setattr(runtime, "_PROCESS_TERMINATE_GRACE_SECONDS", 0.1)
+    monkeypatch.setattr(runtime, "_PROCESS_GROUP_REAP_SECONDS", 1.0)
+    monkeypatch.setattr(runtime, "_PROCESS_GROUP_POLL_SECONDS", 0.01)
+
+    result = runtime._run_chat_research(b"{}\n")
 
     assert result == 78
-    assert "paper_gate_env_error=quant_system_timeout" in capsys.readouterr().err
+    assert "platform_runtime_error=chat_research_timeout" in capsys.readouterr().err
     assert pids_path.is_file()
     pids = json.loads(pids_path.read_text(encoding="utf-8"))
     assert _wait_for_pid_exit(pids["parent"])

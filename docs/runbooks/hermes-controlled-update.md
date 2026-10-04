@@ -61,7 +61,7 @@ trading 或任何研究 Gate。
 
 ```bash
 ~/.hermes/scripts/hqa-hermes-update.sh rollback \
-  --receipt /Users/sunyibo/.hermes/hqa-update/receipts/<id>/receipt.json
+  --receipt ${HOME}/.hermes/hqa-update/receipts/<id>/receipt.json
 ```
 
 回滚前会再次检查：

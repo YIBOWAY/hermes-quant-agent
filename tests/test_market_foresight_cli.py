@@ -5,6 +5,19 @@ import json
 from hqa import market_foresight_cli
 
 
+def test_runtime_rebuilds_the_current_v11_feed() -> None:
+    _publisher, feed = market_foresight_cli._runtime()
+
+    assert feed.weekly_review_path == market_foresight_cli.config.WEEKLY_REVIEW_PROJECTION_PATH
+    assert feed.opportunity_summary_path == (
+        market_foresight_cli.config.OPPORTUNITY_SUMMARY_PROJECTION_PATH
+    )
+    assert feed.automation_status_path == (
+        market_foresight_cli.config.AUTOMATION_STATUS_PROJECTION_PATH
+    )
+    assert feed._schema_version == "1.1"
+
+
 def test_propose_emits_json_artifact_and_refreshes_feed(monkeypatch, capsys) -> None:
     artifact = {
         "schema_version": "1.0",

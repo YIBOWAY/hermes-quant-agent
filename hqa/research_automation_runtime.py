@@ -13,6 +13,7 @@ from typing import Any, Callable, Optional
 
 from hqa import (
     config,
+    paper_account_source,
     portfolio_risk,
     quant_cli,
     reviewlog,
@@ -327,6 +328,9 @@ class Full9HServices:
         now: Callable[[], str] = runlog.utc_now_iso,
         run_snapshot: Callable[
             [str], tuple[int, str]
+        ] = paper_account_source.fetch_backend_snapshot,
+        run_snapshot_legacy: Callable[
+            [str], tuple[int, str]
         ] = quant_cli.run_paper_account_snapshot,
         run_history: Callable[
             [list[str], str, str], tuple[int, str]
@@ -342,6 +346,7 @@ class Full9HServices:
         self.paths = paths
         self._now = now
         self._run_snapshot = run_snapshot
+        self._run_snapshot_legacy = run_snapshot_legacy
         self._run_history = run_history
         self._send_adapter = send_adapter
         self.notification_target = notification_target
@@ -394,6 +399,25 @@ class Full9HServices:
                 skipped_unreadable.append(source_date)
                 continue
             thresholds = config.load_signal_thresholds(self.paths.thresholds_path)
+            refuse_reason = (
+                thresholds["refuse_reason"] if thresholds["refused"] else None
+            )
+            if refuse_reason is None:
+                refuse_reason = signals.admit_scan_candidates(
+                    candidates,
+                    score_scale=thresholds["score_scale"],
+                )
+            if refuse_reason is not None:
+                result = {
+                    "status": "refused",
+                    "refuse_reason": refuse_reason,
+                    "source_date": source_date,
+                    "candidate_count": len(candidates),
+                    "signal_count": 0,
+                }
+                if skipped_unreadable:
+                    result["skipped_unreadable_source_dates"] = skipped_unreadable
+                return result
             records = signals.build_signal_records(
                 candidates,
                 min_score=thresholds["min_score"],
@@ -449,6 +473,8 @@ class Full9HServices:
             history_fallback_provider=fallback_provider,
             history_retry_sleep=time.sleep,
             history_fallback_config_error=fallback_config_error,
+            run_snapshot_legacy=self._run_snapshot_legacy,
+            snapshot_source={"primary": "backend_api"},
         )
         rows, invalid = _read_jsonl(log_path)
         if invalid or not rows:
@@ -586,8 +612,19 @@ class Full9HServices:
             self.paths.opportunity_projection_path,
             artifact,
         )
+        # A window where nothing was actionable is an honest empty-signal
+        # downgrade of the artifact, not a duty failure: the step stays
+        # available so the automation card does not cry wolf every day.
+        benign_downgrade = artifact["reason_codes"] == [
+            "no_actionable_opportunities"
+        ]
+        step_status = (
+            "available"
+            if artifact["status"] == "available" or benign_downgrade
+            else "degraded"
+        )
         return {
-            "status": artifact["status"],
+            "status": step_status,
             "opportunity_count": artifact["data"]["total_count"],
             "artifact": artifact,
         }

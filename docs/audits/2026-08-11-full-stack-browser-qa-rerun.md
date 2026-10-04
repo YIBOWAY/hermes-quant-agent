@@ -4,7 +4,7 @@
 **Base URL:** `http://127.0.0.1:3001` (BFF/frontend) · Backend `:8765` · Hermes `:8642`  
 **Overall verdict:** `PASS_WITH_WARNINGS`  
 **Public release:** **UNAUTHORIZED** (`release_authorized=false`; no `release_stamp_id` / `public_cutover_id`)  
-**Prior same-day report:** [`2026-08-11-full-stack-browser-qa-report.md`](./2026-08-11-full-stack-browser-qa-report.md)  
+**Prior same-day report:** [`2026-08-11-full-stack-browser-qa-report.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/audits/2026-08-11-full-stack-browser-qa-report.md)\
 **Artifacts:** `artifacts/browser-qa-2026-08-11-rerun/`  
 **Multi-agent workflow:** `wf_fca202d6-ecc` (14/16 agents done; research-surfaces + options-suite stream-errored — covered by primary live evidence)
 
@@ -23,7 +23,7 @@
 
 Local full-stack surfaces under the owner session are healthy and **materially improved** vs the earlier same-day pass:
 
-1. **Managed Web Chat write path proven end-to-end** (was explicitly untested before): 新建空白对话 → compose → 发送 → connector queue → durable Run → assistant reply. Workflow agent independently re-proved a second session (`web_c3a7e771…`) with flag-accurate safety wording.
+1. **Managed Web Chat write path proven end-to-end** (was explicitly untested before): 新建空白对话 → compose → 发送 → connector queue → durable Run → assistant reply. Workflow agent independently re-proved a second session (`private-identifier-008`) with flag-accurate safety wording.
 2. **Prior P2 position-map freeze affordance is FIXED** (买入/卖出/新建模拟订单/提交模拟订单 disabled + freeze banners). Residual cosmetic P3 only (drawer side toggles).
 3. **Unified results catalog no longer degraded** (`read_status=available`; automation 4/4 FRESH).
 4. **Daily-close automation recovered** (workbench shows 4/4 FRESH; earlier report had daily_close failure).
@@ -130,7 +130,7 @@ Previously listed under “Not tested”. This re-run **proved** local-dark chat
 | Step | Evidence |
 | --- | --- |
 | Open `/zh/hermes` | Safety banner + automation 4/4; composer locked until managed session |
-| Click **新建空白对话** | `POST /api/workspace/ws-local-main/act` **200**; URL gains `hermes_session_id=web_557ad7c4…` |
+| Click **新建空白对话** | `POST /api/workspace/ws-local-main/act` **200**; URL gains `hermes_session_id=private-identifier-009` |
 | Composer unlock | Textbox enabled; status “新的受管 Web 对话已就绪。” |
 | Send read-only safety question | User message appears; status “排队中 · 8c87f211…”; Run `run_87cf4565…` |
 | Assistant completes | Status **已完成** / **已成功**; final Hermes line: **「当前为长桥 Paper Trading（模拟盘）账户，不允许实盘交易。」** |
@@ -171,7 +171,7 @@ Severity after primary live evidence **plus** adversarial workflow verification 
 - **Workflow verdict:** confirmed real, severity P3.
 
 #### P3-2 · Historical safety chat wording mentions「长桥 Paper」· `HW-P3-03`
-- Session `web_557ad7c4…` assistant final says「当前为长桥 Paper Trading（模拟盘）账户，不允许实盘交易。」Platform paper account is `account_id=default` with `price_source=futu_snapshot` (no Longbridge fields). **Safety conclusion correct** (denies live). Later WF session `web_c3a7e771…` answered with flag-accurate wording without 长桥. LLM transcript hygiene only — not UI chrome, API mislabel, or safety bypass.  
+- 私人验收对话原文及身份未公开。首个回答曾把 Platform 模拟账户误称为另一券商账户；其拒绝实盘的安全结论正确，后续对照回答正确说明了来源与安全状态。该发现属于 LLM 转述准确性，不能改写为 UI 标签错误或安全边界被绕过。
 - **Workflow verdict:** confirmed real, severity P3.
 
 ### Ops backlog (not product defects; track operationally)
@@ -229,7 +229,7 @@ Severity after primary live evidence **plus** adversarial workflow verification 
 - Gateway features: session resources, run submission/events/status/stop.
 
 ### Research surfaces
-- **Brief:** morning paper layout, equity $994,759, positions DRAM/MU/SNDK, markets SPY/QQQ/SOXX/IGV (Futu), AI digest items, range links 7d/1m/3m, archive links. *(SAMPLE gap on run log — P2)*
+- **Brief:** morning paper layout; private account equity and holdings omitted from this public edition. Market indexes, data-source labels, AI digest and range/archive navigation were exercised. *(SAMPLE gap on run log — P1)*
 - **Backtest detail:** SAMPLE / 演示数据 badges correct for sample run.
 - **Backtest list** with `include_sample=1`: SAMPLE labeling present.
 - Data explorer / strategies / factor-lab / experiments: HTTP 200 in crawl (spot + SSR).

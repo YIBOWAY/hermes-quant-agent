@@ -1,0 +1,66 @@
+[1A[2K[2m[WebServer] [22m(node:11978) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:11981) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:12011) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m(node:12012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 1 test using 1 worker
+
+[1A[2K(node:12042) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:12042) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/1] [chromium] › tests/e2e/hermes-session-switch.spec.ts:5:5 › new chat never returns to the old session while route navigation is delayed
+[1A[2K  1) [chromium] › tests/e2e/hermes-session-switch.spec.ts:5:5 › new chat never returns to the old session while route navigation is delayed 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeDisabled[2m([22m[2m)[22m failed
+
+    Locator:  getByRole('button', { name: 'Send', exact: true })
+    Expected: disabled
+    Received: enabled
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeDisabled" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Send', exact: true })[22m
+    [2m    9 × locator resolved to <button type="submit" aria-label="Send" class="app-touch-target inline-flex shrink-0 items-center justify-center rounded-full bg-transparent text-text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info disabled:cursor-not-allowed">…</button>[22m
+    [2m      - unexpected value "enabled"[22m
+
+
+      35 |     await expect(page.getByText("Fixture answer 28:")).not.toBeVisible();
+      36 |     await composer.fill("Message belonging exclusively to the new conversation");
+    > 37 |     await expect(send).toBeDisabled();
+         |                        ^
+      38 |   } finally {
+      39 |     releaseNavigation();
+      40 |   }
+        at <platform-repository>/src/frontend/tests/e2e/hermes-session-switch.spec.ts:37:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/hermes-session-switch-new--e8591-route-navigation-is-delayed-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/hermes-session-switch-new--e8591-route-navigation-is-delayed-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hermes-session-switch-new--e8591-route-navigation-is-delayed-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hermes-session-switch-new--e8591-route-navigation-is-delayed-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K  1 failed
+    [chromium] › tests/e2e/hermes-session-switch.spec.ts:5:5 › new chat never returns to the old session while route navigation is delayed 

@@ -152,14 +152,18 @@ def main(argv: Optional[list[str]] = None) -> int:
             }
         )
         return 2
-    observed_at = args.as_of or runlog.utc_now_iso()
+    observed_at = runlog.utc_now_iso() if args.as_of is None else args.as_of
     as_of = (
         _automatic_as_of(args.job, observed_at)
         if args.as_of is None and args.request_id is None
         else observed_at
     )
     try:
-        request_id = args.request_id or request_id_for(args.job, as_of)
+        request_id = (
+            request_id_for(args.job, as_of)
+            if args.request_id is None
+            else args.request_id
+        )
         receipt = _runtime().run(
             job=args.job,
             request_id=request_id,

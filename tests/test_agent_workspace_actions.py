@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from collections.abc import Mapping
-from dataclasses import FrozenInstanceError, dataclass, fields, is_dataclass, replace
 import hashlib
 import json
+from collections.abc import Mapping
+from dataclasses import FrozenInstanceError, dataclass, fields, is_dataclass, replace
 
 import pytest
 
@@ -81,30 +81,6 @@ def _valid_action_documents() -> list[dict[str, object]]:
         ),
         dict(
             common,
-            kind="research.start",
-            managed_session_ref="session:managed.1",
-            payload_ref="payload:sha256:" + payload_digest,
-            payload_digest=payload_digest,
-            initial_mode="plan_only",
-        ),
-        dict(
-            common,
-            kind="research.continue",
-            managed_session_ref="session:managed.1",
-            task_ref="task:research.1",
-            payload_ref="payload:sha256:" + payload_digest,
-            payload_digest=payload_digest,
-        ),
-        dict(
-            common,
-            kind="research.plan.confirm",
-            task_ref="task:research.1",
-            plan_version=1,
-            plan_digest="d" * 64,
-            confirmation_note="Reviewed the exact plan.",
-        ),
-        dict(
-            common,
             kind="run.stop.request",
             run_ref="run:hermes.1",
             task_ref=None,
@@ -120,29 +96,6 @@ def _valid_action_documents() -> list[dict[str, object]]:
             expected_status="pending",
             expected_expires_at="2026-07-16T12:30:40.000000Z",
             decision="deny",
-        ),
-        dict(
-            common,
-            kind="gate1.formula_source.confirm",
-            task_ref="task:research.1",
-            reviewed_source_sha256="f" * 64,
-            confirmation_note="Reviewed exact source.",
-        ),
-        dict(
-            common,
-            kind="gate2.candidate.review",
-            candidate_ref="candidate:factor.1",
-            expected_digest="1" * 64,
-            expected_status="pending",
-            note="Review exact candidate.",
-        ),
-        dict(
-            common,
-            kind="gate3.promotion_review.prepare",
-            candidate_ref="candidate:factor.1",
-            expected_digest="2" * 64,
-            final_backtest_receipt_ref="receipt:backtest.1",
-            base_commit="3" * 40,
         ),
     ]
 
@@ -283,111 +236,6 @@ def test_conversation_turn_round_trips_payload_reference_without_plaintext() -> 
     assert not {"prompt", "body", "message"}.intersection(document)
 
 
-def test_start_research_round_trips_explicit_plan_only_mode() -> None:
-    from hqa.agent_workspace_actions import (
-        StartResearch,
-        action_to_document,
-        parse_user_action_v1,
-        route_for_action,
-    )
-    from hqa.agent_workspace_contract import WorkspaceRef
-
-    digest = "d" * 64
-    action = StartResearch(
-        client_action_id="action:research-start-1",
-        workspace=WorkspaceRef(workspace_id="workspace:alpha"),
-        managed_session_ref="session:managed.1",
-        payload_ref="payload:sha256:" + digest,
-        payload_digest=digest,
-        initial_mode="plan_only",
-    )
-    document = {
-        "schema_version": 1,
-        "kind": "research.start",
-        "client_action_id": "action:research-start-1",
-        "workspace": {"workspace_id": "workspace:alpha"},
-        "managed_session_ref": "session:managed.1",
-        "payload_ref": "payload:sha256:" + digest,
-        "payload_digest": digest,
-        "initial_mode": "plan_only",
-    }
-
-    assert action_to_document(action) == document
-    assert parse_user_action_v1(document) == action
-    assert route_for_action(action) == "/api/hermes/research-tasks"
-
-
-def test_continue_research_round_trips_to_exact_task_attempt_route() -> None:
-    from hqa.agent_workspace_actions import (
-        ContinueResearch,
-        action_to_document,
-        parse_user_action_v1,
-        route_for_action,
-    )
-    from hqa.agent_workspace_contract import WorkspaceRef
-
-    digest = "e" * 64
-    action = ContinueResearch(
-        client_action_id="action:research-continue-1",
-        workspace=WorkspaceRef(workspace_id="workspace:alpha"),
-        managed_session_ref="session:managed.1",
-        task_ref="task:research.1",
-        payload_ref="payload:sha256:" + digest,
-        payload_digest=digest,
-    )
-    document = {
-        "schema_version": 1,
-        "kind": "research.continue",
-        "client_action_id": "action:research-continue-1",
-        "workspace": {"workspace_id": "workspace:alpha"},
-        "managed_session_ref": "session:managed.1",
-        "task_ref": "task:research.1",
-        "payload_ref": "payload:sha256:" + digest,
-        "payload_digest": digest,
-    }
-
-    assert action_to_document(action) == document
-    assert parse_user_action_v1(document) == action
-    assert route_for_action(action) == (
-        "/api/hermes/research-tasks/task%3Aresearch.1/attempts"
-    )
-
-
-def test_confirm_research_plan_round_trips_only_plan_authority_fields() -> None:
-    from hqa.agent_workspace_actions import (
-        ConfirmResearchPlan,
-        action_to_document,
-        parse_user_action_v1,
-        route_for_action,
-    )
-    from hqa.agent_workspace_contract import WorkspaceRef
-
-    action = ConfirmResearchPlan(
-        client_action_id="action:plan-confirm-1",
-        workspace=WorkspaceRef(workspace_id="workspace:alpha"),
-        task_ref="task:research.1",
-        plan_version=2,
-        plan_digest="f" * 64,
-        confirmation_note="I confirm this exact plan.",
-    )
-    document = {
-        "schema_version": 1,
-        "kind": "research.plan.confirm",
-        "client_action_id": "action:plan-confirm-1",
-        "workspace": {"workspace_id": "workspace:alpha"},
-        "task_ref": "task:research.1",
-        "plan_version": 2,
-        "plan_digest": "f" * 64,
-        "confirmation_note": "I confirm this exact plan.",
-    }
-
-    assert action_to_document(action) == document
-    assert parse_user_action_v1(document) == action
-    assert route_for_action(action) == (
-        "/api/hermes/research-tasks/task%3Aresearch.1/plan-confirmations"
-    )
-
-
 def test_request_stop_round_trips_exact_cross_authority_refs() -> None:
     from hqa.agent_workspace_actions import (
         RequestStop,
@@ -418,9 +266,7 @@ def test_request_stop_round_trips_exact_cross_authority_refs() -> None:
 
     assert action_to_document(action) == document
     assert parse_user_action_v1(document) == action
-    assert route_for_action(action) == (
-        "/api/hermes/runs/run%3Ahermes.1/stop-requests"
-    )
+    assert route_for_action(action) == ("/api/hermes/runs/run%3Ahermes.1/stop-requests")
 
     minimal = RequestStop(
         client_action_id="action:stop-2",
@@ -473,111 +319,6 @@ def test_decide_hermes_command_approval_normalizes_expiry_and_routes_exactly() -
     )
 
 
-def test_confirm_formula_source_round_trips_only_gate1_evidence() -> None:
-    from hqa.agent_workspace_actions import (
-        ConfirmFormulaSource,
-        action_to_document,
-        parse_user_action_v1,
-        route_for_action,
-    )
-    from hqa.agent_workspace_contract import WorkspaceRef
-
-    action = ConfirmFormulaSource(
-        client_action_id="action:gate1-1",
-        workspace=WorkspaceRef(workspace_id="workspace:alpha"),
-        task_ref="task:research.1",
-        reviewed_source_sha256="2" * 64,
-        confirmation_note="Reviewed exact formula source bytes.",
-    )
-    document = {
-        "schema_version": 1,
-        "kind": "gate1.formula_source.confirm",
-        "client_action_id": "action:gate1-1",
-        "workspace": {"workspace_id": "workspace:alpha"},
-        "task_ref": "task:research.1",
-        "reviewed_source_sha256": "2" * 64,
-        "confirmation_note": "Reviewed exact formula source bytes.",
-    }
-
-    assert action_to_document(action) == document
-    assert parse_user_action_v1(document) == action
-    assert route_for_action(action) == (
-        "/api/hermes/gate1/formula-confirmations"
-    )
-
-
-def test_review_candidate_cas_preserves_human_supplied_gate2_binding() -> None:
-    from hqa.agent_workspace_actions import (
-        ReviewCandidateCAS,
-        action_to_document,
-        parse_user_action_v1,
-        route_for_action,
-    )
-    from hqa.agent_workspace_contract import WorkspaceRef
-
-    action = ReviewCandidateCAS(
-        client_action_id="action:gate2-1",
-        workspace=WorkspaceRef(workspace_id="workspace:alpha"),
-        candidate_ref="candidate:factor.1",
-        expected_digest="3" * 64,
-        expected_status="pending",
-        note="Approve only this exact pending candidate digest.",
-    )
-    document = {
-        "schema_version": 1,
-        "kind": "gate2.candidate.review",
-        "client_action_id": "action:gate2-1",
-        "workspace": {"workspace_id": "workspace:alpha"},
-        "candidate_ref": "candidate:factor.1",
-        "expected_digest": "3" * 64,
-        "expected_status": "pending",
-        "note": "Approve only this exact pending candidate digest.",
-    }
-
-    assert action_to_document(action) == document
-    assert parse_user_action_v1(document) == action
-    assert route_for_action(action) == (
-        "/api/hermes/gate2/candidates/candidate%3Afactor.1/reviews"
-    )
-
-
-def test_prepare_promotion_review_round_trips_exact_gate3_inputs_without_commit() -> None:
-    from hqa.agent_workspace_actions import (
-        PreparePromotionReview,
-        action_to_document,
-        parse_user_action_v1,
-        route_for_action,
-    )
-    from hqa.agent_workspace_contract import WorkspaceRef
-
-    action = PreparePromotionReview(
-        client_action_id="action:gate3-1",
-        workspace=WorkspaceRef(workspace_id="workspace:alpha"),
-        candidate_ref="candidate:factor.1",
-        expected_digest="4" * 64,
-        final_backtest_receipt_ref="receipt:backtest.1",
-        base_commit="5" * 40,
-    )
-    document = {
-        "schema_version": 1,
-        "kind": "gate3.promotion_review.prepare",
-        "client_action_id": "action:gate3-1",
-        "workspace": {"workspace_id": "workspace:alpha"},
-        "candidate_ref": "candidate:factor.1",
-        "expected_digest": "4" * 64,
-        "final_backtest_receipt_ref": "receipt:backtest.1",
-        "base_commit": "5" * 40,
-    }
-
-    assert action_to_document(action) == document
-    assert parse_user_action_v1(document) == action
-    assert route_for_action(action) == (
-        "/api/hermes/gate3/candidates/candidate%3Afactor.1/"
-        "promotion-preparations"
-    )
-    assert not {"commit", "commit_action", "auto_promote"}.intersection(document)
-
-
 @pytest.mark.parametrize(
     "override",
     [
@@ -588,7 +329,9 @@ def test_prepare_promotion_review_round_trips_exact_gate3_inputs_without_commit(
         {"kind": 1},
     ],
 )
-def test_parser_rejects_non_v1_or_unknown_action_discriminators(override: object) -> None:
+def test_parser_rejects_non_v1_or_unknown_action_discriminators(
+    override: object,
+) -> None:
     from hqa.agent_workspace_actions import parse_user_action_v1
 
     document = {
@@ -625,9 +368,7 @@ def test_parser_requires_the_exact_field_set_for_every_action_kind() -> None:
 def test_every_action_validates_the_common_identifier_and_workspace_ref() -> None:
     from hqa.agent_workspace_actions import parse_user_action_v1
 
-    actions = [
-        parse_user_action_v1(document) for document in _valid_action_documents()
-    ]
+    actions = [parse_user_action_v1(document) for document in _valid_action_documents()]
     invalid_identifiers = (None, "", " ", "bad/action", "x" * 201, 1, True)
 
     for action in actions:
@@ -664,9 +405,7 @@ def test_managed_session_policy_digest_and_payload_ttl_are_strict() -> None:
     for index in (0, 1):
         valid = _valid_action_documents()[index]
         digest_field = (
-            "provider_policy_digest"
-            if index == 0
-            else "new_provider_policy_digest"
+            "provider_policy_digest" if index == 0 else "new_provider_policy_digest"
         )
         for boundary in (1, 30):
             document = dict(valid, payload_ttl_days=boundary)
@@ -718,10 +457,12 @@ def test_fork_lineage_requires_session_channel_and_bounded_printable_cursor() ->
                 parse_user_action_v1(document)
 
 
-def test_payload_actions_require_an_exact_matching_content_addressed_reference() -> None:
+def test_payload_actions_require_an_exact_matching_content_addressed_reference() -> (
+    None
+):
     from hqa.agent_workspace_actions import parse_user_action_v1
 
-    for index in (2, 3, 4):
+    for index in (2,):
         valid = _valid_action_documents()[index]
         for invalid_session in (
             "session:",
@@ -730,9 +471,7 @@ def test_payload_actions_require_an_exact_matching_content_addressed_reference()
             True,
         ):
             with pytest.raises((TypeError, ValueError)):
-                parse_user_action_v1(
-                    dict(valid, managed_session_ref=invalid_session)
-                )
+                parse_user_action_v1(dict(valid, managed_session_ref=invalid_session))
 
         for invalid_ref in (
             "payload:sha256:" + "A" * 64,
@@ -746,54 +485,16 @@ def test_payload_actions_require_an_exact_matching_content_addressed_reference()
 
         for invalid_digest in ("C" * 64, "c" * 63, "g" * 64, True):
             with pytest.raises((TypeError, ValueError)):
-                parse_user_action_v1(
-                    dict(valid, payload_digest=invalid_digest)
-                )
+                parse_user_action_v1(dict(valid, payload_digest=invalid_digest))
 
         with pytest.raises(ValueError, match="match"):
             parse_user_action_v1(dict(valid, payload_digest="d" * 64))
 
 
-def test_research_start_and_continue_keep_their_distinct_constraints() -> None:
-    from hqa.agent_workspace_actions import parse_user_action_v1
-
-    start = _valid_action_documents()[3]
-    for invalid_mode in ("plan", "execute", "PLAN_ONLY", "", True, None):
-        with pytest.raises((TypeError, ValueError)):
-            parse_user_action_v1(dict(start, initial_mode=invalid_mode))
-
-    continuation = _valid_action_documents()[4]
-    for invalid_task in (
-        "task:",
-        "run:research.1",
-        "task:bad/path",
-        "task:" + "x" * 196,
-        True,
-        None,
-    ):
-        with pytest.raises((TypeError, ValueError)):
-            parse_user_action_v1(dict(continuation, task_ref=invalid_task))
-
-
-def test_plan_confirmation_requires_exact_task_version_and_digest() -> None:
-    from hqa.agent_workspace_actions import parse_user_action_v1
-
-    valid = _valid_action_documents()[5]
-    for invalid_task in ("task:", "run:research.1", "task:bad/path", True):
-        with pytest.raises((TypeError, ValueError)):
-            parse_user_action_v1(dict(valid, task_ref=invalid_task))
-    for invalid_version in (True, 0, -1, 1.0, "1", None):
-        with pytest.raises((TypeError, ValueError)):
-            parse_user_action_v1(dict(valid, plan_version=invalid_version))
-    for invalid_digest in ("D" * 64, "d" * 63, "g" * 64, True):
-        with pytest.raises((TypeError, ValueError)):
-            parse_user_action_v1(dict(valid, plan_digest=invalid_digest))
-
-
 def test_stop_request_requires_run_and_validates_every_optional_ref() -> None:
     from hqa.agent_workspace_actions import parse_user_action_v1
 
-    valid = _valid_action_documents()[6]
+    valid = _valid_action_documents()[3]
     for invalid_run in ("run:", "task:hermes.1", "run:bad/path", True, None):
         with pytest.raises((TypeError, ValueError)):
             parse_user_action_v1(dict(valid, run_ref=invalid_run))
@@ -804,9 +505,9 @@ def test_stop_request_requires_run_and_validates_every_optional_ref() -> None:
         "platform_job_ref": ("job:platform.1", "job:"),
     }
     for field, (accepted, empty_prefix) in optional_refs.items():
-        assert getattr(parse_user_action_v1(dict(valid, **{field: accepted})), field) == (
-            accepted
-        )
+        assert getattr(
+            parse_user_action_v1(dict(valid, **{field: accepted})), field
+        ) == (accepted)
         for invalid in (empty_prefix, "run:wrong.1", "bad/path", True, 1):
             with pytest.raises((TypeError, ValueError)):
                 parse_user_action_v1(dict(valid, **{field: invalid}))
@@ -815,7 +516,7 @@ def test_stop_request_requires_run_and_validates_every_optional_ref() -> None:
 def test_hermes_approval_is_exact_single_use_pending_and_timezone_aware() -> None:
     from hqa.agent_workspace_actions import parse_user_action_v1
 
-    valid = _valid_action_documents()[7]
+    valid = _valid_action_documents()[4]
     for decision in ("allow_once", "deny"):
         assert parse_user_action_v1(dict(valid, decision=decision)).decision == decision
 
@@ -845,83 +546,6 @@ def test_hermes_approval_is_exact_single_use_pending_and_timezone_aware() -> Non
     assert normalized.expected_expires_at == "2026-07-16T12:30:40.000000Z"
 
 
-def test_gate1_requires_exact_source_digest_and_bounded_human_note() -> None:
-    from hqa.agent_workspace_actions import parse_user_action_v1
-
-    valid = _valid_action_documents()[8]
-    invalid_fields = {
-        "task_ref": ("task:", "run:research.1", "task:bad/path", True),
-        "reviewed_source_sha256": ("F" * 64, "f" * 63, "g" * 64, True),
-        "confirmation_note": (
-            "",
-            "   ",
-            "line\nbreak",
-            "nul\x00byte",
-            "x" * 2001,
-            True,
-            None,
-        ),
-    }
-    for field, invalid_values in invalid_fields.items():
-        for invalid in invalid_values:
-            with pytest.raises((TypeError, ValueError)):
-                parse_user_action_v1(dict(valid, **{field: invalid}))
-
-
-def test_gate2_requires_exact_pending_cas_and_bounded_human_note() -> None:
-    from hqa.agent_workspace_actions import parse_user_action_v1
-
-    valid = _valid_action_documents()[9]
-    invalid_fields = {
-        "candidate_ref": (
-            "candidate:",
-            "task:factor.1",
-            "candidate:bad/path",
-            True,
-        ),
-        "expected_digest": ("A" * 64, "1" * 63, "g" * 64, True),
-        "expected_status": ("approved", "rejected", "Pending", "", True),
-        "note": ("", "   ", "line\nbreak", "x" * 2001, True, None),
-    }
-    for field, invalid_values in invalid_fields.items():
-        for invalid in invalid_values:
-            with pytest.raises((TypeError, ValueError)):
-                parse_user_action_v1(dict(valid, **{field: invalid}))
-
-
-def test_gate3_requires_exact_receipt_digest_and_lowercase_base_commit() -> None:
-    from hqa.agent_workspace_actions import parse_user_action_v1
-
-    valid = _valid_action_documents()[10]
-    invalid_fields = {
-        "candidate_ref": (
-            "candidate:",
-            "task:factor.1",
-            "candidate:bad/path",
-            True,
-        ),
-        "expected_digest": ("A" * 64, "2" * 63, "g" * 64, True),
-        "final_backtest_receipt_ref": (
-            "receipt:",
-            "result:backtest.1",
-            "receipt:bad/path",
-            True,
-        ),
-        "base_commit": (
-            "3" * 39,
-            "3" * 41,
-            "A" * 40,
-            "g" * 40,
-            "HEAD",
-            True,
-        ),
-    }
-    for field, invalid_values in invalid_fields.items():
-        for invalid in invalid_values:
-            with pytest.raises((TypeError, ValueError)):
-                parse_user_action_v1(dict(valid, **{field: invalid}))
-
-
 def test_canonical_action_digest_is_sorted_compact_strict_and_deterministic() -> None:
     from hqa.agent_workspace_actions import (
         action_to_document,
@@ -948,7 +572,7 @@ def test_canonical_action_digest_is_sorted_compact_strict_and_deterministic() ->
     assert len(expected) == 64
     assert expected == expected.lower()
 
-    timestamp = _valid_action_documents()[7]
+    timestamp = _valid_action_documents()[4]
     offset = parse_user_action_v1(
         dict(timestamp, expected_expires_at="2026-07-16T20:30:40+08:00")
     )
@@ -997,33 +621,11 @@ def test_all_physical_routes_are_unique_domain_routes_with_no_generic_approve() 
         "/api/hermes/managed-sessions",
         "/api/hermes/sessions/session%3Asource.1/forks-to-managed",
         "/api/hermes/managed-sessions/session%3Amanaged.1/turns",
-        "/api/hermes/research-tasks",
-        "/api/hermes/research-tasks/task%3Aresearch.1/attempts",
-        "/api/hermes/research-tasks/task%3Aresearch.1/plan-confirmations",
         "/api/hermes/runs/run%3Ahermes.1/stop-requests",
         "/api/hermes/command-approvals/approval%3Achallenge.1/decisions",
-        "/api/hermes/gate1/formula-confirmations",
-        "/api/hermes/gate2/candidates/candidate%3Afactor.1/reviews",
-        (
-            "/api/hermes/gate3/candidates/candidate%3Afactor.1/"
-            "promotion-preparations"
-        ),
     }
-    assert len(routes) == 11
+    assert len(routes) == 5
     assert all("/approve" not in route for route in routes)
-
-
-def test_plan_approval_and_three_domain_gates_are_pairwise_incompatible() -> None:
-    from hqa.agent_workspace_actions import parse_user_action_v1
-
-    decisions = [_valid_action_documents()[index] for index in (5, 7, 8, 9, 10)]
-    for source in decisions:
-        for target in decisions:
-            if source["kind"] == target["kind"]:
-                continue
-            substituted = dict(source, kind=target["kind"])
-            with pytest.raises(ValueError, match="exact fields"):
-                parse_user_action_v1(substituted)
 
 
 def test_action_documents_are_defensive_strict_json_without_plaintext_keys() -> None:
@@ -1048,24 +650,16 @@ def test_action_documents_are_defensive_strict_json_without_plaintext_keys() -> 
         document["workspace"]["workspace_id"] = "workspace:changed"  # type: ignore[index]
         fresh = action_to_document(action)
         assert fresh["client_action_id"] == action.client_action_id
-        assert fresh["workspace"] == {
-            "workspace_id": action.workspace.workspace_id
-        }
+        assert fresh["workspace"] == {"workspace_id": action.workspace.workspace_id}
 
 
-def test_closed_union_contains_exactly_eleven_distinct_frozen_dataclasses() -> None:
+def test_closed_union_contains_exactly_five_distinct_frozen_dataclasses() -> None:
     from hqa.agent_workspace_actions import (
-        ConfirmFormulaSource,
-        ConfirmResearchPlan,
-        ContinueResearch,
         ConversationTurn,
         CreateManagedSession,
         DecideHermesCommandApproval,
         ForkIntoManagedSession,
-        PreparePromotionReview,
         RequestStop,
-        ReviewCandidateCAS,
-        StartResearch,
         parse_user_action_v1,
     )
 
@@ -1073,16 +667,10 @@ def test_closed_union_contains_exactly_eleven_distinct_frozen_dataclasses() -> N
         CreateManagedSession,
         ForkIntoManagedSession,
         ConversationTurn,
-        StartResearch,
-        ContinueResearch,
-        ConfirmResearchPlan,
         RequestStop,
         DecideHermesCommandApproval,
-        ConfirmFormulaSource,
-        ReviewCandidateCAS,
-        PreparePromotionReview,
     )
-    assert len(action_types) == len(set(action_types)) == 11
+    assert len(action_types) == len(set(action_types)) == 5
     assert all(is_dataclass(action_type) for action_type in action_types)
 
     for document, expected_type in zip(_valid_action_documents(), action_types):
@@ -1092,33 +680,12 @@ def test_closed_union_contains_exactly_eleven_distinct_frozen_dataclasses() -> N
             action.client_action_id = "action:changed"  # type: ignore[misc]
 
 
-def test_non_finite_and_legacy_fork_policy_values_are_rejected() -> None:
-    from hqa.agent_workspace_actions import parse_user_action_v1
-
-    create = _valid_action_documents()[0]
-    plan = _valid_action_documents()[5]
-    for non_finite in (float("nan"), float("inf"), float("-inf")):
-        with pytest.raises((TypeError, ValueError)):
-            parse_user_action_v1(dict(create, payload_ttl_days=non_finite))
-        with pytest.raises((TypeError, ValueError)):
-            parse_user_action_v1(dict(plan, plan_version=non_finite))
-
-    legacy_fork = _valid_action_documents()[1]
-    legacy_fork["provider_policy_digest"] = legacy_fork.pop(
-        "new_provider_policy_digest"
-    )
-    with pytest.raises(ValueError, match="exact fields"):
-        parse_user_action_v1(legacy_fork)
-
-
 @pytest.mark.parametrize(
     ("document_index", "field"),
     [
         (1, "source_channel"),
-        (3, "initial_mode"),
-        (7, "expected_status"),
-        (7, "decision"),
-        (9, "expected_status"),
+        (4, "expected_status"),
+        (4, "decision"),
         (0, "kind"),
         (0, "schema_version"),
     ],
@@ -1139,10 +706,8 @@ def test_closed_enum_and_discriminator_fields_reject_equality_spoofs(
     ("document_index", "field"),
     [
         (1, "source_channel"),
-        (3, "initial_mode"),
-        (7, "expected_status"),
-        (7, "decision"),
-        (9, "expected_status"),
+        (4, "expected_status"),
+        (4, "decision"),
     ],
 )
 def test_serialization_and_digest_reject_forged_non_json_enum_values(
@@ -1166,19 +731,13 @@ def test_serialization_and_digest_reject_forged_non_json_enum_values(
 @pytest.mark.parametrize(
     ("document_index", "field", "forged_value"),
     [
-        (7, "decision", "allow_permanently"),
-        (7, "expected_status", "approved"),
-        (9, "expected_status", "approved"),
-        (3, "initial_mode", "other"),
+        (4, "decision", "allow_permanently"),
+        (4, "expected_status", "approved"),
         (1, "source_channel", "managed"),
         (0, "payload_ttl_days", True),
-        (5, "plan_version", True),
         (2, "payload_digest", "d" * 64),
-        (4, "task_ref", "task:bad/path"),
-        (9, "expected_digest", "A" * 64),
-        (8, "confirmation_note", "   "),
-        (8, "confirmation_note", "line\nbreak"),
-        (10, "base_commit", "HEAD"),
+        (3, "task_ref", "task:bad/path"),
+        (4, "command_digest", "A" * 64),
     ],
 )
 def test_every_public_action_boundary_revalidates_json_valid_forged_fields(
@@ -1250,7 +809,7 @@ def test_timestamp_utc_normalization_overflow_is_a_controlled_value_error(
 ) -> None:
     from hqa.agent_workspace_actions import parse_user_action_v1
 
-    approval = _valid_action_documents()[7]
+    approval = _valid_action_documents()[4]
     with pytest.raises(ValueError, match="canonical timezone-aware timestamp"):
         parse_user_action_v1(dict(approval, expected_expires_at=timestamp))
 
@@ -1269,18 +828,6 @@ def test_timestamp_utc_normalization_overflow_is_a_controlled_value_error(
                 "payload_digest": "c" * 64,
             },
             "cc0149daefe9354779611f064c285b2dd653f53e7a0273938176ab97752d7f8e",
-        ),
-        (
-            {
-                "schema_version": 1,
-                "kind": "gate1.formula_source.confirm",
-                "client_action_id": "action:test-1",
-                "workspace": {"workspace_id": "workspace:alpha"},
-                "task_ref": "task:research.1",
-                "reviewed_source_sha256": "f" * 64,
-                "confirmation_note": "人工确认精确公式来源。",
-            },
-            "9feb7fa3262cadafa88d56095c083df4354517c31dd6482b9ea02cffe0371601",
         ),
         (
             {
@@ -1331,45 +878,15 @@ def test_canonical_action_digest_matches_hard_coded_golden_vectors(
                 "payload_digest": "d" * 64,
             },
         ),
-        (3, {"managed_session_ref": "session:managed.2"}),
-        (
-            3,
-            {
-                "payload_ref": "payload:sha256:" + "d" * 64,
-                "payload_digest": "d" * 64,
-            },
-        ),
-        (4, {"managed_session_ref": "session:managed.2"}),
-        (4, {"task_ref": "task:research.2"}),
-        (
-            4,
-            {
-                "payload_ref": "payload:sha256:" + "d" * 64,
-                "payload_digest": "d" * 64,
-            },
-        ),
-        (5, {"task_ref": "task:research.2"}),
-        (5, {"plan_version": 2}),
-        (5, {"plan_digest": "e" * 64}),
-        (6, {"run_ref": "run:hermes.2"}),
-        (6, {"task_ref": "task:research.1"}),
-        (6, {"attempt_ref": "attempt:research.1"}),
-        (6, {"platform_job_ref": "job:platform.1"}),
-        (7, {"approval_ref": "approval:challenge.2"}),
-        (7, {"run_ref": "run:hermes.2"}),
-        (7, {"command_digest": "d" * 64}),
-        (7, {"expected_expires_at": "2026-07-16T12:30:41Z"}),
-        (7, {"decision": "allow_once"}),
-        (8, {"task_ref": "task:research.2"}),
-        (8, {"reviewed_source_sha256": "e" * 64}),
-        (8, {"confirmation_note": "Reviewed different exact source."}),
-        (9, {"candidate_ref": "candidate:factor.2"}),
-        (9, {"expected_digest": "2" * 64}),
-        (9, {"note": "Review different exact candidate."}),
-        (10, {"candidate_ref": "candidate:factor.2"}),
-        (10, {"expected_digest": "3" * 64}),
-        (10, {"final_backtest_receipt_ref": "receipt:backtest.2"}),
-        (10, {"base_commit": "4" * 40}),
+        (3, {"run_ref": "run:hermes.2"}),
+        (3, {"task_ref": "task:research.1"}),
+        (3, {"attempt_ref": "attempt:research.1"}),
+        (3, {"platform_job_ref": "job:platform.1"}),
+        (4, {"approval_ref": "approval:challenge.2"}),
+        (4, {"run_ref": "run:hermes.2"}),
+        (4, {"command_digest": "d" * 64}),
+        (4, {"expected_expires_at": "2026-07-16T12:30:41Z"}),
+        (4, {"decision": "allow_once"}),
     ],
 )
 def test_every_significant_valid_field_change_changes_the_action_digest(
@@ -1411,11 +928,8 @@ def test_parsed_action_is_independent_of_later_input_document_mutation() -> None
         (1, "source_session_ref", "session:source"),
         (2, "managed_session_ref", "session:managed"),
         (2, "payload_ref", "payload:sha256:" + "c" * 64),
-        (4, "task_ref", "task:research"),
-        (6, "run_ref", "run:hermes"),
-        (7, "approval_ref", "approval:challenge"),
-        (9, "candidate_ref", "candidate:factor"),
-        (10, "final_backtest_receipt_ref", "receipt:backtest"),
+        (3, "run_ref", "run:hermes"),
+        (4, "approval_ref", "approval:challenge"),
     ],
 )
 @pytest.mark.parametrize("reserved", ["%2F", "%", "?", "#", "中"])

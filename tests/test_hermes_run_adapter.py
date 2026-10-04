@@ -15,8 +15,10 @@ the same reviewed contract. No live Hermes, no external network.
 
 from __future__ import annotations
 
+import io
 import json
 import threading
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Mapping, Optional
 
@@ -410,6 +412,36 @@ class TestScriptedFaults:
 
 
 class TestHttpTransport:
+    def test_loopback_requests_use_one_proxyless_opener(self, monkeypatch) -> None:
+        calls = []
+
+        class Opener:
+            def open(self, request, timeout):
+                calls.append((request.full_url, request.get_header("Authorization")))
+                if request.full_url.endswith("/events"):
+                    return io.BytesIO(b": stream closed\n\n")
+                return io.BytesIO(b'{"ok":true}')
+
+        opener = Opener()
+
+        def build_opener(handler):
+            assert isinstance(handler, urllib.request.ProxyHandler)
+            assert handler.proxies == {}
+            return opener
+
+        monkeypatch.setattr(urllib.request, "build_opener", build_opener)
+        transport = UrllibLoopbackHttpTransport(
+            base_url="http://127.0.0.1:9000",
+            api_key="test-token",
+        )
+
+        assert transport.get_json("/sentinel") == {"ok": True}
+        assert transport.get_sse("/events") == []
+        assert calls == [
+            ("http://127.0.0.1:9000/sentinel", "Bearer test-token"),
+            ("http://127.0.0.1:9000/events", "Bearer test-token"),
+        ]
+
     def test_non_loopback_base_url_refused(self) -> None:
         with pytest.raises(HermesRunError) as exc:
             UrllibLoopbackHttpTransport(base_url="http://example.com:9000")

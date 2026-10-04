@@ -2,7 +2,7 @@
 
 > **历史审计快照**：本文记录 2026-07-09 当时的代码、运行与优先级。部分止血项
 > 随后进入工作树，当前工程主线也已切到平台前端/Hermes/PostgreSQL 集成。
-> 不要从本文的“下一步”继续开发；当前状态先看 [`../README.md`](../README.md)。
+> 不要从本文的“下一步”继续开发；当前状态先看 [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md)。
 >
 > **日期**：2026-07-09
 > **范围**：`Hermes-quant-agent`（编排/COO 层）+ 对照 `ai-quant-platform`（领域后端/前端/存储）
@@ -146,7 +146,7 @@ ai-quant-platform（CLI / API · 因子 · 回测 · paper · 期权）
 | signal thresholds | **全部 run 为 `min_score=null, min_iv_rank=null`**（永久 collect） |
 | 有候选时 iv_rank | `iv_rank_known: 0`（686 候选时仍为 0） |
 | review entries | 7 条，**0 confirmed**；多条 doctor 假警报草稿 |
-| paper account | ~$1M，1 股 AAPL；账户层 `kill_switch=false`（与配置层不同语义） |
+| paper account | 私人账户余额与持仓明细已省略；账户层 `kill_switch=false`（与配置层不同语义） |
 
 ---
 
@@ -555,13 +555,13 @@ feat(hqa): load Scene-A signal thresholds from config (exit permanent collect)
 
 ```bash
 # HQA
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 ./.venv/bin/pytest -q
 python3 -m hqa.doctor_watchdog --log /tmp/dw.jsonl
 python3 -c "from hqa import quant_cli, doctor_watchdog as d; c,o=quant_cli.run_doctor(); print(d.parse_safety(o), d.evaluate(d.parse_safety(o),c))"
 
 # Platform
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 ./ai-quant/bin/quant-system doctor --json
 ./ai-quant/bin/quant-system doctor | grep -E 'tiingo|safety|provider|database'
 ```

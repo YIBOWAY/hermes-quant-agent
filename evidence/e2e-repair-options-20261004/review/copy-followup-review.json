@@ -1,0 +1,47 @@
+{
+  "schema": "hqa.copy_followup_review/v1",
+  "reviewed_at": "2026-10-04T01:08:27.180832+00:00",
+  "status": "approved_for_local_frontend_release",
+  "source_base_sha": "e6245824d5e2c6882ee5d9a0f6b2d1ec6afac42e",
+  "source_root": "<platform-repository>",
+  "reviewed_files": [
+    "src/frontend/components/forms/OptionsScreenerForm.tsx",
+    "src/frontend/components/forms/OptionsScreenerResults.test.tsx",
+    "src/frontend/components/forms/OptionsScreenerResults.tsx"
+  ],
+  "source_sha256": {
+    "src/frontend/components/forms/OptionsScreenerForm.tsx": "7a7ea82adfff14f1cfcccf8f5d0304fe09bd12bf716a6293dd8d364f7378b0e1",
+    "src/frontend/components/forms/OptionsScreenerResults.test.tsx": "4ca38d650a0a022b98a32a277d73844821d9e1bed238aec3cf8979984220a8d0",
+    "src/frontend/components/forms/OptionsScreenerResults.tsx": "ac47da875a196ae590f7483f8b1c8568ea1a99c7593fb53f9d369d28790dd4e6"
+  },
+  "manifest_sha256": "1a5566ebf13559866192b7f25e0281294d7aee81c3d41298ea8a94fe48c430a5",
+  "blockers": [],
+  "findings": [],
+  "assessment": "The previous total-label described only hard-gate/Avoid failures while the total includes personal-filter and market-regime rejections. Updated Chinese/English localized copy now describes all not-selected rows and points to the disjoint breakdown. Test diff only updates literal string expectations. No calculation, filtering, request, API, backend, defaults, state handling or eligibility boundary changes.",
+  "structural_checks": [
+    {
+      "file": "src/frontend/components/forms/OptionsScreenerForm.tsx",
+      "localized_copy_blocks_removed_before": 1,
+      "localized_copy_blocks_removed_after": 1,
+      "noncopy_code_identical": true
+    },
+    {
+      "file": "src/frontend/components/forms/OptionsScreenerResults.tsx",
+      "localized_copy_blocks_removed_before": 1,
+      "localized_copy_blocks_removed_after": 1,
+      "noncopy_code_identical": true
+    }
+  ],
+  "git_diff_check_exit_code": 0,
+  "validation_boundary": "Main agent reports 13 related tests passed; reviewer did not rerun tests or builds. This approval is source review for the localized-copy-only frontend followup, not proof of deployment.",
+  "allowed_next_action": "Local source commit/mirror fast-forward and successful frontend build followed by local frontend reload under existing authorization.",
+  "excluded": [
+    "live trading",
+    "remote push",
+    "formal migration",
+    "manual paper cycle",
+    "research/policy/account changes"
+  ],
+  "reviewer_product_edits": false,
+  "review_method_note": "Initial structural probe only recognized the as-const copy terminator; form copy uses a plain terminator. Probe corrected after direct diff inspection; both forms are now recognized. This was a reviewer parser limitation, not a product failure."
+}

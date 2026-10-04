@@ -8,14 +8,16 @@ import os
 import re
 import time
 from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from hqa import config, historical_risk, quant_cli, runlog
+from hqa import config, historical_risk, paper_account_source, quant_cli, runlog
 
 
 SCHEMA_VERSION = "1.0"
 _ERROR_CODE = "portfolio_risk_snapshot_invalid"
+_LEDGER_SPLIT_CODE = "paper_account_ledger_split"
 _MARKET_PRICE_KINDS = {"futu_snapshot", "last_close"}
 _FALLBACK_PRICE_KIND = "avg_cost_fallback"
 _ACCOUNT_ID_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}\Z")
@@ -1139,6 +1141,17 @@ def build_report(artifact: dict[str, Any]) -> str:
             f"  Top position {top['symbol']}: {top['gross_share'] * 100:.2f}% of invested "
             f"exposure; {account_weight_text} of account equity."
         )
+    ledger_source = artifact.get("account_source") or {}
+    legacy_ledger = ledger_source.get("legacy_cli") or {}
+    if legacy_ledger.get("status") == "split" and isinstance(
+        legacy_ledger.get("equity"), (int, float)
+    ):
+        lines.append(
+            f"  Ledger split detected: primary equity {currency} "
+            f"{float(account['equity']):,.2f} vs legacy CLI {currency} "
+            f"{float(legacy_ledger['equity']):,.2f}; the file-backed CLI account "
+            "is not this ledger. Investigate before trusting either."
+        )
     if artifact["price_quality"]["valuation_basis"] in {
         "mixed",
         "cost_basis_only",
@@ -1302,6 +1315,74 @@ def history_fallback_from_env(
     )
 
 
+def _attach_ledger_probe(
+    artifact: dict[str, Any],
+    *,
+    run_snapshot_legacy: Callable[[str], tuple[int, str]],
+    generated_at: str,
+) -> dict[str, Any]:
+    """Compare the primary ledger against the legacy CLI file-backed account.
+
+    The legacy CLI account is not a fallback data source. It is only probed so
+    a split between the canonical backend ledger and the file mirror becomes a
+    loud degraded reason instead of silently reporting the wrong account.
+    """
+    del generated_at
+    account = artifact.get("account") or {}
+    if artifact.get("status") == "unavailable" or not account.get("account_exists"):
+        return artifact
+    source_block = artifact.setdefault("account_source", {})
+    limitations = artifact.setdefault("limitations", [])
+    try:
+        code, output = run_snapshot_legacy(str(account.get("account_id") or "default"))
+    except Exception as exc:  # noqa: BLE001 - the probe must never kill the duty run
+        source_block["legacy_cli"] = {"status": "unavailable", "error": str(exc)[:200]}
+        _append_unique(limitations, "legacy_snapshot_probe_unavailable")
+        return artifact
+    if code != 0:
+        source_block["legacy_cli"] = {"status": "unavailable", "exit_code": code}
+        _append_unique(limitations, "legacy_snapshot_probe_unavailable")
+        return artifact
+    try:
+        legacy_snapshot = parse_snapshot(output)
+        if legacy_snapshot["account_id"] != account.get("account_id"):
+            raise _invalid("legacy snapshot account_id does not match primary account_id")
+        legacy_account = legacy_snapshot.get("account") or {}
+    except PortfolioRiskSnapshotError as exc:
+        source_block["legacy_cli"] = {"status": "unavailable", "error": exc.code}
+        _append_unique(limitations, "legacy_snapshot_probe_unavailable")
+        return artifact
+    legacy_equity = legacy_account.get("equity")
+    legacy_cash = legacy_account.get("cash")
+    source_block["legacy_cli"] = {
+        "status": "in_sync",
+        "equity": legacy_equity,
+        "cash": legacy_cash,
+    }
+    if not isinstance(legacy_equity, (int, float)) or not isinstance(
+        legacy_cash, (int, float)
+    ):
+        source_block["legacy_cli"]["status"] = "unavailable"
+        _append_unique(limitations, "legacy_snapshot_probe_unavailable")
+        return artifact
+    primary_equity = float(account["equity"])
+    primary_cash = float(account["cash"])
+    equity_tolerance = max(0.01, abs(primary_equity) * 1e-3)
+    cash_difference = abs(
+        Decimal(str(primary_cash)) - Decimal(str(legacy_cash))
+    )
+    if abs(primary_equity - float(legacy_equity)) > equity_tolerance or (
+        cash_difference > Decimal("0.01")
+    ):
+        source_block["legacy_cli"]["status"] = "split"
+        _append_unique(
+            artifact.setdefault("reason_codes", []), _LEDGER_SPLIT_CODE
+        )
+        if artifact.get("status") == "available":
+            artifact["status"] = "degraded"
+    return artifact
+
+
 def run(
     run_snapshot: Callable[[str], tuple[int, str]],
     now_iso: Callable[[], str],
@@ -1318,6 +1399,8 @@ def run(
     history_fallback_provider: Optional[str] = None,
     history_retry_sleep: Optional[Callable[[float], None]] = None,
     history_fallback_config_error: Optional[str] = None,
+    run_snapshot_legacy: Optional[Callable[[str], tuple[int, str]]] = None,
+    snapshot_source: Optional[dict[str, Any]] = None,
 ) -> str:
     exit_code: Optional[int] = None
     artifact: Optional[dict[str, Any]] = None
@@ -1399,6 +1482,14 @@ def run(
             history_fallback_provider=history_fallback_provider,
             history_retry_sleep=history_retry_sleep,
         )
+    if snapshot_source:
+        artifact.setdefault("account_source", {}).update(snapshot_source)
+    if run_snapshot_legacy is not None:
+        artifact = _attach_ledger_probe(
+            artifact,
+            run_snapshot_legacy=run_snapshot_legacy,
+            generated_at=generated_at,
+        )
     artifact = _stamp_fallback_config_error(
         artifact, history_fallback_config_error
     )
@@ -1455,10 +1546,12 @@ def main(argv: Optional[list[str]] = None) -> int:
     except ValueError:
         parser.error("--history-fallback only supports 'tiingo', 'off', or empty")
     report = run(
-        quant_cli.run_paper_account_snapshot,
+        paper_account_source.fetch_backend_snapshot,
         runlog.utc_now_iso,
         Path(args.log),
         account_id=args.account,
+        run_snapshot_legacy=quant_cli.run_paper_account_snapshot,
+        snapshot_source={"primary": "backend_api"},
         run_history=(
             None if args.current_only else quant_cli.run_historical_prices
         ),

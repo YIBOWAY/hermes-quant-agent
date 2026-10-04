@@ -6,7 +6,11 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from hqa import config, quant_cli, runlog
-from hqa.premarket_digest import meta_as_summary, parse_scan_summary
+from hqa.premarket_digest import (
+    latest_scan_date,
+    meta_as_summary,
+    parse_scan_summary,
+)
 
 
 def build_radar_summary(
@@ -57,6 +61,11 @@ def run(
         },
         log_path,
     )
+    if scan_exit != 0:
+        return (
+            f"[HQA] Options radar {ts}: DEGRADED: scan exited {scan_exit} "
+            f"(provider={provider})"
+        )
     return build_radar_summary(
         scan,
         ts,
@@ -72,16 +81,22 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--log", default=str(config.LOG_DIR / "options_radar.jsonl"))
     parser.add_argument("--scan", action="store_true", help="run a fresh scan (default: read collect meta artifact)")
     parser.add_argument("--scan-dir", default=str(config.OPTIONS_SCAN_DIR))
-    parser.add_argument("--date", default=None, help="scan run_date; defaults to today UTC")
+    parser.add_argument(
+        "--date",
+        default=None,
+        help="scan run_date; defaults to today UTC, else yesterday UTC meta (--scan uses today)",
+    )
     args = parser.parse_args(argv)
 
     log_path = Path(args.log)
-    run_date = args.date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    scan_dir = Path(args.scan_dir)
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    run_date = args.date or (today if args.scan else latest_scan_date(scan_dir, today))
     artifact_missing = False
     if args.scan:
         run_scan = lambda: quant_cli.run_options_scan(args.provider)  # noqa: E731
     else:
-        meta_line = meta_as_summary(Path(args.scan_dir), run_date)
+        meta_line = meta_as_summary(scan_dir, run_date)
         artifact_missing = not meta_line
         run_scan = lambda: (0, meta_line)  # noqa: E731
 

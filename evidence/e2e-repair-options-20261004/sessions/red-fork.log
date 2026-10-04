@@ -1,0 +1,71 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__ test_official_native_contract_never_advertises_exact_message_fork[discord] __
+
+source = 'discord'
+
+    @pytest.mark.parametrize("source", ["discord", "cli"])
+    def test_official_native_contract_never_advertises_exact_message_fork(source: str) -> None:
+        class ExternalClient(_FakeHermesReadClient):
+            def session_detail(self, session_id: str) -> dict:
+                return {**super().session_detail(session_id), "source": source}
+    
+        settings = Settings(
+            local_mutation=LocalMutationSettings(enabled=False, composer_open=False),
+            hermes_gateway=HermesGatewaySettings(
+                enabled=True, api_key_file=None, api_contract="official-http-v1"
+            ),
+        )
+        app = create_app(settings=settings, bind_address="127.0.0.1")
+        app.dependency_overrides[get_hermes_api_read_client] = ExternalClient
+        with TestClient(app, base_url="http://127.0.0.1") as client:
+            response = client.get("/api/hermes/sessions/s-1")
+        assert response.status_code == 200
+        payload = response.json()
+        assert payload["read_status"] == "available"
+        assert payload["session"]["source"] == source
+>       assert payload["fork_context"]["eligible"] is False
+E       assert True is False
+
+tests/test_api_hermes_gateway.py:105: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:25:18.134139+00:00"}
+____ test_official_native_contract_never_advertises_exact_message_fork[cli] ____
+
+source = 'cli'
+
+    @pytest.mark.parametrize("source", ["discord", "cli"])
+    def test_official_native_contract_never_advertises_exact_message_fork(source: str) -> None:
+        class ExternalClient(_FakeHermesReadClient):
+            def session_detail(self, session_id: str) -> dict:
+                return {**super().session_detail(session_id), "source": source}
+    
+        settings = Settings(
+            local_mutation=LocalMutationSettings(enabled=False, composer_open=False),
+            hermes_gateway=HermesGatewaySettings(
+                enabled=True, api_key_file=None, api_contract="official-http-v1"
+            ),
+        )
+        app = create_app(settings=settings, bind_address="127.0.0.1")
+        app.dependency_overrides[get_hermes_api_read_client] = ExternalClient
+        with TestClient(app, base_url="http://127.0.0.1") as client:
+            response = client.get("/api/hermes/sessions/s-1")
+        assert response.status_code == 200
+        payload = response.json()
+        assert payload["read_status"] == "available"
+        assert payload["session"]["source"] == source
+>       assert payload["fork_context"]["eligible"] is False
+E       assert True is False
+
+tests/test_api_hermes_gateway.py:105: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"level": "INFO", "logger": "quant_system.api.server", "message": "api app configured", "timestamp": "2026-10-04T00:25:18.261911+00:00"}
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/fastapi/testclient.py:1
+  <platform-repository>/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_api_hermes_gateway.py::test_official_native_contract_never_advertises_exact_message_fork[discord]
+FAILED tests/test_api_hermes_gateway.py::test_official_native_contract_never_advertises_exact_message_fork[cli]

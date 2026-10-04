@@ -20,11 +20,22 @@ def parse_factor_lab(output: str) -> dict[str, str]:
 
 
 def load_scan_candidates(scan_dir: Path, run_date: str) -> list[dict[str, Any]]:
-    path = Path(scan_dir) / f"{run_date}.jsonl"
+    path, expected_digest, expected_line_count = _resolve_scan_data_path(
+        Path(scan_dir),
+        run_date,
+    )
     if not path.exists():
+        if expected_digest is not None:
+            raise ValueError("bound options scan artifact is missing")
         return []
     raw = path.read_bytes()
-    if not raw or not raw.endswith(b"\n"):
+    if expected_digest is not None and sha256(raw).hexdigest() != expected_digest:
+        raise ValueError("options scan artifact digest does not match snapshot metadata")
+    if not raw:
+        if expected_line_count == 0:
+            return []
+        raise ValueError("options scan artifact is empty or has a torn final line")
+    if not raw.endswith(b"\n"):
         raise ValueError("options scan artifact is empty or has a torn final line")
     text = raw.decode("utf-8", errors="strict")
     candidates: list[dict[str, Any]] = []
@@ -51,7 +62,48 @@ def load_scan_candidates(scan_dir: Path, run_date: str) -> list[dict[str, Any]]:
         if not isinstance(candidate, dict):
             raise ValueError(f"options scan artifact line {line_number} is not an object")
         candidates.append(candidate)
+    if expected_line_count is not None and len(candidates) != expected_line_count:
+        raise ValueError("options scan artifact line count does not match snapshot metadata")
     return candidates
+
+
+def _resolve_scan_data_path(
+    scan_dir: Path,
+    run_date: str,
+) -> tuple[Path, str | None, int | None]:
+    legacy_path = scan_dir / f"{run_date}.jsonl"
+    meta_path = scan_dir / f"{run_date}_meta.json"
+    if not meta_path.exists():
+        return legacy_path, None, None
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError("options scan snapshot metadata is unreadable") from exc
+    if not isinstance(meta, dict):
+        raise ValueError("options scan snapshot metadata must be an object")
+    if meta.get("contract_version") != "options_recommendations/v3":
+        return legacy_path, None, None
+    generation = meta.get("snapshot_generation")
+    data_file = meta.get("data_file")
+    digest = meta.get("data_sha256")
+    line_count = meta.get("data_line_count")
+    expected_name = (
+        f"{run_date}.{generation}.jsonl" if isinstance(generation, str) else None
+    )
+    if not (
+        isinstance(generation, str)
+        and re.fullmatch(r"[0-9a-f]{32}", generation)
+        and isinstance(data_file, str)
+        and data_file == expected_name
+        and Path(data_file).name == data_file
+        and isinstance(digest, str)
+        and re.fullmatch(r"[0-9a-f]{64}", digest)
+        and isinstance(line_count, int)
+        and not isinstance(line_count, bool)
+        and line_count >= 0
+    ):
+        raise ValueError("options scan snapshot metadata binding is invalid")
+    return scan_dir / data_file, digest, line_count
 
 
 def _percentile(sorted_values: list[float], pct: float) -> Optional[float]:
@@ -70,6 +122,37 @@ def summarize_scores(candidates: list[dict[str, Any]]) -> dict[str, Any]:
         "score_p90": _percentile(scores, 90),
         "iv_rank_known": len(iv_known),
     }
+
+
+def admit_scan_candidates(
+    candidates: list[dict[str, Any]],
+    *,
+    score_scale: Optional[tuple[float, float]],
+) -> Optional[str]:
+    """Refuse a whole scan file that cannot live on the declared policy scale.
+
+    ``None`` means admitted. A missing policy scale leaves legacy fixtures
+    ungated. Empty files are not a scale violation.
+    """
+    if score_scale is None or not candidates:
+        return None
+    _low, high = score_scale
+    saw_scale_metadata = False
+    for candidate in candidates:
+        score = candidate.get("global_score")
+        if score is not None:
+            try:
+                numeric = float(score)
+            except (TypeError, ValueError):
+                numeric = None
+            if numeric is not None and math.isfinite(numeric) and numeric > high:
+                return "scan_score_above_scale"
+        nested = candidate.get("candidate")
+        if isinstance(nested, dict) and isinstance(nested.get("seller_score"), dict):
+            saw_scale_metadata = True
+    if not saw_scale_metadata:
+        return "scan_missing_scale_metadata"
+    return None
 
 
 def evaluate_signals(

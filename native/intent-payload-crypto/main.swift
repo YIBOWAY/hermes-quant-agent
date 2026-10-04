@@ -86,6 +86,12 @@ private func strictObject(_ data: Data) throws -> [String: Any] {
     guard let text = String(data: data, encoding: .utf8) else {
         throw HelperFailure.invalidRequest
     }
+    // Every protocol value is an ASCII identifier or base64. Escapes are
+    // unnecessary and would let an escaped key alias a literal key before
+    // Foundation applies its last-value-wins object parsing.
+    guard !text.contains("\\") else {
+        throw HelperFailure.invalidRequest
+    }
     let value: Any
     do {
         value = try JSONSerialization.jsonObject(with: data, options: [])

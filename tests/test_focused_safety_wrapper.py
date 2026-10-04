@@ -5,7 +5,6 @@ import shutil
 import subprocess
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "verify_agent_v02_focused_safety.sh"
 SELECTORS = (
@@ -15,12 +14,7 @@ SELECTORS = (
     "tests/test_hermes_run_acceptance_live.py",
     "tests/test_hermes_run_adapter.py",
     "tests/test_hermes_run_cli.py",
-    "tests/test_intent_workflow.py",
-    "tests/test_paper_gate_cli.py",
-    "tests/test_release_evidence.py",
-    "tests/test_release_manifest.py",
     "tests/test_release_process_boundaries.py",
-    "tests/test_research_workflow_saga.py",
     "tests/test_workflow_authority.py",
     "tests/test_workflow_contract.py",
 )
@@ -37,9 +31,7 @@ def _run_git(repository: Path, *arguments: str) -> str:
 
 def _hermes_fixture(tmp_path: Path) -> tuple[Path, Path, Path]:
     hermes_live = tmp_path / "owned-hermes"
-    integration = (
-        hermes_live / ".claude" / "worktrees" / "v2-integration"
-    )
+    integration = hermes_live / ".claude" / "worktrees" / "v2-integration"
     gateway = integration / "gateway" / "run.py"
     gateway.parent.mkdir(parents=True)
     gateway.write_text("# isolated gateway fixture\n", encoding="utf-8")
@@ -165,9 +157,7 @@ def _arguments(
 ) -> tuple[str, ...]:
     fixture_root = wrapper.parents[2]
     hermes_live = fixture_root / "owned-hermes"
-    integration = (
-        hermes_live / ".claude" / "worktrees" / "v2-integration"
-    )
+    integration = hermes_live / ".claude" / "worktrees" / "v2-integration"
     hermes_python = hermes_live / "venv" / "bin" / "python"
     return (
         str(wrapper),
@@ -227,7 +217,7 @@ def test_focused_safety_wrapper_rejects_selector_and_pytest_passthrough(
     substitutions = (
         ("tests/test_gate.py::test_substituted_selector",),
         ("-k", "gate"),
-        ("--ignore=tests/test_release_manifest.py",),
+        ("--ignore=tests/test_release_process_boundaries.py",),
         ("--maxfail=1",),
         ("--deselect=tests/test_gate.py",),
     )
@@ -310,11 +300,7 @@ def test_focused_safety_wrapper_replaces_the_host_environment_with_safe_rails(
         "FUTU_HOST": "unset",
         "HOME": f"{basetemp}.home",
         "HQA_HERMES_INTEGRATION_WT": str(
-            tmp_path
-            / "owned-hermes"
-            / ".claude"
-            / "worktrees"
-            / "v2-integration"
+            tmp_path / "owned-hermes" / ".claude" / "worktrees" / "v2-integration"
         ),
         "HQA_HERMES_LIVE": str(tmp_path / "owned-hermes"),
         "HQA_HERMES_VENV_PYTHON": str(
@@ -436,9 +422,7 @@ def test_focused_safety_wrapper_rejects_noncanonical_and_boundary_paths(
         outside_python_root / "focused-safety-basetemp",
     )
     assert completed.returncode == 78
-    assert "hqa_focused_safety_error=python_must_be_release_local" in (
-        completed.stderr
-    )
+    assert "hqa_focused_safety_error=python_must_be_release_local" in (completed.stderr)
     assert not capture.exists()
 
     basetemp_root = tmp_path / "basetemp"
@@ -449,9 +433,7 @@ def test_focused_safety_wrapper_rejects_noncanonical_and_boundary_paths(
         wrapper.parents[1] / "inside-release-basetemp",
     )
     assert completed.returncode == 78
-    assert "hqa_focused_safety_error=basetemp_must_be_external" in (
-        completed.stderr
-    )
+    assert "hqa_focused_safety_error=basetemp_must_be_external" in (completed.stderr)
     assert not capture.exists()
 
     relative_root = tmp_path / "relative"
@@ -470,30 +452,22 @@ def test_focused_safety_wrapper_rejects_group_or_world_writable_authority(
     wrapper_root = tmp_path / "wrapper"
     wrapper, python, capture = _release_fixture(wrapper_root)
     wrapper.chmod(0o775)
-    unsafe_cases.append(
-        (wrapper, python, capture, wrapper_root / "focused-basetemp")
-    )
+    unsafe_cases.append((wrapper, python, capture, wrapper_root / "focused-basetemp"))
 
     python_root = tmp_path / "python"
     wrapper, python, capture = _release_fixture(python_root)
     python.chmod(0o775)
-    unsafe_cases.append(
-        (wrapper, python, capture, python_root / "focused-basetemp")
-    )
+    unsafe_cases.append((wrapper, python, capture, python_root / "focused-basetemp"))
 
     selector_root = tmp_path / "selector"
     wrapper, python, capture = _release_fixture(selector_root)
     (wrapper.parents[1] / SELECTORS[0]).chmod(0o666)
-    unsafe_cases.append(
-        (wrapper, python, capture, selector_root / "focused-basetemp")
-    )
+    unsafe_cases.append((wrapper, python, capture, selector_root / "focused-basetemp"))
 
     release_root = tmp_path / "release-root"
     wrapper, python, capture = _release_fixture(release_root)
     wrapper.parents[1].chmod(0o777)
-    unsafe_cases.append(
-        (wrapper, python, capture, release_root / "focused-basetemp")
-    )
+    unsafe_cases.append((wrapper, python, capture, release_root / "focused-basetemp"))
 
     python_directory_root = tmp_path / "python-directory"
     wrapper, python, capture = _release_fixture(python_directory_root)
@@ -537,9 +511,7 @@ def test_focused_safety_wrapper_rejects_reused_temp_authority(
     completed = _invoke(wrapper, python, basetemp)
 
     assert completed.returncode == 78
-    assert "hqa_focused_safety_error=basetemp_must_be_empty" in (
-        completed.stderr
-    )
+    assert "hqa_focused_safety_error=basetemp_must_be_empty" in (completed.stderr)
     assert not capture.exists()
 
     pycache_root = tmp_path / "pycache"
@@ -552,9 +524,7 @@ def test_focused_safety_wrapper_rejects_reused_temp_authority(
     completed = _invoke(wrapper, python, basetemp)
 
     assert completed.returncode == 78
-    assert "hqa_focused_safety_error=pycache_must_be_empty" in (
-        completed.stderr
-    )
+    assert "hqa_focused_safety_error=pycache_must_be_empty" in (completed.stderr)
     assert not capture.exists()
 
 
@@ -605,11 +575,7 @@ def test_focused_safety_wrapper_requires_exact_owned_hermes_authority(
     dirty_root = tmp_path / "dirty"
     wrapper, python, capture = _release_fixture(dirty_root)
     integration = (
-        dirty_root
-        / "owned-hermes"
-        / ".claude"
-        / "worktrees"
-        / "v2-integration"
+        dirty_root / "owned-hermes" / ".claude" / "worktrees" / "v2-integration"
     )
     (integration / "untracked.txt").write_text("dirty\n", encoding="utf-8")
     completed = _invoke(
@@ -624,11 +590,7 @@ def test_focused_safety_wrapper_requires_exact_owned_hermes_authority(
     branch_root = tmp_path / "branch"
     wrapper, python, capture = _release_fixture(branch_root)
     integration = (
-        branch_root
-        / "owned-hermes"
-        / ".claude"
-        / "worktrees"
-        / "v2-integration"
+        branch_root / "owned-hermes" / ".claude" / "worktrees" / "v2-integration"
     )
     _run_git(integration, "branch", "-m", "wrong-branch")
     completed = _invoke(
@@ -637,9 +599,7 @@ def test_focused_safety_wrapper_requires_exact_owned_hermes_authority(
         branch_root / "focused-basetemp",
     )
     assert completed.returncode == 78
-    assert "hqa_focused_safety_error=integration_branch_mismatch" in (
-        completed.stderr
-    )
+    assert "hqa_focused_safety_error=integration_branch_mismatch" in (completed.stderr)
     assert not capture.exists()
 
 

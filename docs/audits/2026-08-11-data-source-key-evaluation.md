@@ -12,12 +12,12 @@
 
 | Provider | Key 有效 | 档位（实测） | 最强用途 | 致命短板 | 接入建议 |
 |---|---|---|---|---|---|
-| **Twelve Data** `321a…50fb` | ✅ | Basic 免费（8 credits/min、800/日，`/api_usage` 实测） | **ETF 日 bars 灾备**（11.6 年复权 OHLCV，1 credit/symbol，当日补齐前一 session）；免费 `/statistics` 基本面快照 | 非美市场数据全部 plan-gated（HSI/N225/000300 均 404 伪装成"无效 symbol"）；无新闻端点 | **P1 接入**：ETF bars 备份 + 估值快照 lane |
-| **Tiingo** `5a4a…8e46` | ✅ | 非标准/legacy 档（含 fundamentals add-on；**News 403**） | **ETF 日 bars 主备份**（EWH 自 1996 年 inception 全史，raw+CRSP 复权+divCash/splitFactor 同行返回） | 零国际覆盖（HK 404、A 股 .SS 404、无任何指数）；本 key 无新闻权限 | **P1 接入**：ETF bars 深历史灾备 + 基本面日频时序（市场 cap/PE/PB/EV） |
-| **Polygon** `U9MS…mhye` | ✅ | Stocks Basic 免费（5 req/min） | **美股全市场 grouped daily 一把抓**（一次调用 12,408 ticker，12 ETF 全覆盖）；实时新闻流（当日文章）；原始财报三表 | 仅 2 年历史（2015 请求 403 NOT_AUTHORIZED）；EOD T+1；零亚洲指数/港股；financials 免费可用但与付费矩阵不符（随时可能收紧） | **P2 接入**：basket 批量刷新 lane（1 次/日 grouped 调用即可刷全部 12 ETF） |
-| **Finnhub** `d1hm…11a0` | ✅ | 免费档（60 req/min） | **免费基本面最丰富**（AAPL 实测 133 个 metric：cap/PE(TTM)/PB/EV/forward PE/beta…）；美股实时 quote；通用新闻（100 条） | **无任何历史 K 线**（`/stock/candle` 403）；亚洲指数按"CFD indices"要付费订阅；ETF holdings、全部指数成分股 403 | **P2 接入**：估值字段首选免费源（PE/PB/cap）；bars 不可用 |
-| **Alpha Vantage** `BZET…3C1W` | ✅ | 免费档（25 req/日硬顶） | **意外亮点：A 股个股**（600104.SHH 实测当日刷新，.SHH/.SHZ 后缀）；OVERVIEW 基本面 55 字段免费；NEWS_SENTIMENT 带情感分 | 25 请求/日烧不起多 symbol 日刷；免费版只给 100 根原始 bar（复权与全史均 premium）；港股/日韩台新澳全无；错误一律 HTTP 200+`Information` 字段 | **P3 限定接入**：低频估值/情感字段；A 股个股观察仓（每日 ≤20 只预算内） |
-| **NewsAPI** `2eca…4a38` | ✅ | Developer 免费档（100 req/日） | 晨报新闻 lane 可原型化（`hang seng` 检索 201 条、business headlines 68 条） | **ToS 仅限 localhost 开发用途**（技术不拦，部署即违约；生产档 $449/月）；24h 延迟、1 个月历史硬顶（HTTP 426）、正文截断 214 字符；business 源仅 13 家、无 HK 本地英文源 | **只用于本地晨报原型**；不进任何常驻服务路径 |
+| **Twelve Data** `[credential fingerprint omitted]` | ✅ | Basic 免费（8 credits/min、800/日，`/api_usage` 实测） | **ETF 日 bars 灾备**（11.6 年复权 OHLCV，1 credit/symbol，当日补齐前一 session）；免费 `/statistics` 基本面快照 | 非美市场数据全部 plan-gated（HSI/N225/000300 均 404 伪装成"无效 symbol"）；无新闻端点 | **P1 接入**：ETF bars 备份 + 估值快照 lane |
+| **Tiingo** `[credential fingerprint omitted]` | ✅ | 非标准/legacy 档（含 fundamentals add-on；**News 403**） | **ETF 日 bars 主备份**（EWH 自 1996 年 inception 全史，raw+CRSP 复权+divCash/splitFactor 同行返回） | 零国际覆盖（HK 404、A 股 .SS 404、无任何指数）；本 key 无新闻权限 | **P1 接入**：ETF bars 深历史灾备 + 基本面日频时序（市场 cap/PE/PB/EV） |
+| **Polygon** `[credential fingerprint omitted]` | ✅ | Stocks Basic 免费（5 req/min） | **美股全市场 grouped daily 一把抓**（一次调用 12,408 ticker，12 ETF 全覆盖）；实时新闻流（当日文章）；原始财报三表 | 仅 2 年历史（2015 请求 403 NOT_AUTHORIZED）；EOD T+1；零亚洲指数/港股；financials 免费可用但与付费矩阵不符（随时可能收紧） | **P2 接入**：basket 批量刷新 lane（1 次/日 grouped 调用即可刷全部 12 ETF） |
+| **Finnhub** `[credential fingerprint omitted]` | ✅ | 免费档（60 req/min） | **免费基本面最丰富**（AAPL 实测 133 个 metric：cap/PE(TTM)/PB/EV/forward PE/beta…）；美股实时 quote；通用新闻（100 条） | **无任何历史 K 线**（`/stock/candle` 403）；亚洲指数按"CFD indices"要付费订阅；ETF holdings、全部指数成分股 403 | **P2 接入**：估值字段首选免费源（PE/PB/cap）；bars 不可用 |
+| **Alpha Vantage** `[credential fingerprint omitted]` | ✅ | 免费档（25 req/日硬顶） | **意外亮点：A 股个股**（600104.SHH 实测当日刷新，.SHH/.SHZ 后缀）；OVERVIEW 基本面 55 字段免费；NEWS_SENTIMENT 带情感分 | 25 请求/日烧不起多 symbol 日刷；免费版只给 100 根原始 bar（复权与全史均 premium）；港股/日韩台新澳全无；错误一律 HTTP 200+`Information` 字段 | **P3 限定接入**：低频估值/情感字段；A 股个股观察仓（每日 ≤20 只预算内） |
+| **NewsAPI** `[credential fingerprint omitted]` | ✅ | Developer 免费档（100 req/日） | 晨报新闻 lane 可原型化（`hang seng` 检索 201 条、business headlines 68 条） | **ToS 仅限 localhost 开发用途**（技术不拦，部署即违约；生产档 $449/月）；24h 延迟、1 个月历史硬顶（HTTP 426）、正文截断 214 字符；business 源仅 13 家、无 HK 本地英文源 | **只用于本地晨报原型**；不进任何常驻服务路径 |
 
 ### 一句话接入定位
 

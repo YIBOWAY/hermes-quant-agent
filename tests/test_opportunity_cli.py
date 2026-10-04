@@ -194,6 +194,61 @@ def test_sync_signals_consumes_existing_artifact_without_running_a_scan(
     )
 
 
+def _v2_thresholds() -> dict:
+    return {
+        "min_score": 71,
+        "min_iv_rank": None,
+        "scoring_model": "radar.global_score.seller_composite_v1",
+        "score_scale": [0, 100],
+    }
+
+
+def test_sync_signals_refuses_old_scale_739_rows_under_v2_policy(
+    capsys,
+    tmp_path,
+) -> None:
+    scan_dir = tmp_path / "scans"
+    scan_dir.mkdir()
+    lines = []
+    for index in range(739):
+        lines.append(
+            json.dumps(
+                {
+                    "ticker": f"OLD{index % 100:02d}",
+                    "strategy": "covered_call",
+                    "global_score": 200.0 if index % 3 == 0 else 150.0,
+                    "run_date": "2026-08-13",
+                    "candidate": {"symbol": f"US.OLD{index:03d}260918C100000"},
+                }
+            )
+        )
+    (scan_dir / "2026-08-13.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    thresholds = tmp_path / "thresholds.json"
+    thresholds.write_text(json.dumps(_v2_thresholds()), encoding="utf-8")
+    opportunity_dir = tmp_path / "opportunities"
+
+    rc = cli.main(
+        [
+            "sync-signals",
+            "--date",
+            "2026-08-13",
+            "--scan-dir",
+            str(scan_dir),
+            "--thresholds",
+            str(thresholds),
+            "--opportunity-dir",
+            str(opportunity_dir),
+        ]
+    )
+    document = json.loads(capsys.readouterr().out)
+    assert rc == 0
+    assert document["status"] == "refused"
+    assert document["refuse_reason"] == "scan_score_above_scale"
+    assert document["candidate_count"] == 739
+    assert document["signal_count"] == 0
+    assert not (opportunity_dir / "entries.jsonl").exists()
+
+
 def test_decide_records_an_auditable_human_decision(
     monkeypatch,
     capsys,

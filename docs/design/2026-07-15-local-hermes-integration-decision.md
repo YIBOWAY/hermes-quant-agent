@@ -1,8 +1,11 @@
 # 本机平台连接本机 Hermes：集成方案调研与架构决定
 
+> **历史 ADR。** 长期 transport 取舍仍可作背景，但交付状态、写面与施工顺序只看
+> [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md) 和唯一现行计划，不按本文旧 Wave 叙述续做。
+
 > 状态：**ACCEPTED（2026-07-15）**。本文记录外部调研后的长期集成决定；具体交付状态仍以
-> [`../README.md`](../README.md) 为入口，当前施工顺序以
-> [`../superpowers/plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md`](../superpowers/plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md)
+> [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md) 为入口，当前施工顺序以
+> [`../superpowers/plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/superpowers/plans/2026-07-16-agent-v0-2-full-hermes-web-chat.md)
 > 为准。Wave 3 plan 只保留为前序交付记录。
 
 ## 结论

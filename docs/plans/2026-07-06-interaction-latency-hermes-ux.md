@@ -1,5 +1,9 @@
 # D-25 — 交互延迟三件套 + artifact-first（实现计划）
 
+> **历史实施计划，不是现行施工队列。** 唯一现行计划见
+> [`2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)。
+> 保留本文当时事实；不要按 checkbox 续写。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans. Steps use checkbox (`- [ ]`) syntax.
 
 **Goal:** 把 Discord↔Hermes↔平台的交互延迟从「多回合 agentic 任务 216-742s」压到可接受范围。
@@ -79,7 +83,7 @@ hqa-notify.sh "#回测结果" "backtest run-xxx done: sharpe=1.18 report=..."
 **人工核验步骤**（改的是用户活配置，谨慎）：
 
 - [ ] Step 1: 备份 `~/.hermes/config.yaml`。
-- [ ] Step 2: `command_allowlist` 追加一条：`/Users/sunyibo/.hermes/scripts/hqa-quant-readonly.sh *`（单 wrapper 单条目；不放行裸 quant-system）。
+- [ ] Step 2: `command_allowlist` 追加一条：`${HOME}/.hermes/scripts/hqa-quant-readonly.sh *`（单 wrapper 单条目；不放行裸 quant-system）。
 - [ ] Step 3: 验证：Discord 里问一个行情问题，确认不再弹审批按钮；再确认写命令（如 factor-repro approve）仍弹审批。
 
 ### Task L5: 验收

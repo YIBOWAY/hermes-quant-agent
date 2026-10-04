@@ -132,6 +132,58 @@ def test_signal_catchup_uses_latest_existing_scan_and_is_idempotent(tmp_path) ->
     assert observations == []
 
 
+def test_signal_catchup_refuses_old_scale_newest_scan_without_falling_through(
+    tmp_path,
+) -> None:
+    paths = _paths(tmp_path)
+    paths.scan_dir.mkdir()
+    (paths.scan_dir / "2026-08-13.jsonl").write_text(
+        json.dumps(
+            {
+                "ticker": "ADSK",
+                "strategy": "covered_call",
+                "global_score": 200.0,
+                "run_date": "2026-08-13",
+                "candidate": {"symbol": "US.ADSK260918C100000"},
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    (paths.scan_dir / "2026-07-10.jsonl").write_text(
+        json.dumps(_candidate()) + "\n",
+        encoding="utf-8",
+    )
+    paths.thresholds_path.write_text(
+        json.dumps(
+            {
+                "min_score": 71,
+                "min_iv_rank": None,
+                "scoring_model": "radar.global_score.seller_composite_v1",
+                "score_scale": [0, 100],
+            }
+        ),
+        encoding="utf-8",
+    )
+    services = research_automation_runtime.Full9HServices(
+        paths,
+        now=lambda: "2026-08-19T01:05:00Z",
+        run_snapshot=lambda account: (1, "unavailable"),
+        run_history=lambda symbols, start, end: (1, "unavailable"),
+        run_observations=lambda **kwargs: (1, ""),
+        notification_target="local",
+    )
+
+    result = services.signal_catchup("2026-08-19T01:05:00Z")
+
+    assert result["status"] == "refused"
+    assert result["refuse_reason"] == "scan_score_above_scale"
+    assert result["source_date"] == "2026-08-13"
+    assert result["candidate_count"] == 1
+    assert result["signal_count"] == 0
+    assert services.opportunity_tracker.list() == []
+
+
 def test_signal_catchup_skips_unreadable_newest_scan(tmp_path) -> None:
     paths = _paths(tmp_path)
     paths.scan_dir.mkdir()
@@ -540,3 +592,110 @@ def test_weekly_projection_rejects_partial_new_signal_schema(tmp_path) -> None:
 
     assert result["status"] == "degraded"
     assert result["artifact"]["reason_codes"] == ["weekly_signal_source_invalid"]
+
+
+def _risk_snapshot(positions, *, cash, equity) -> dict:
+    return {
+        "account_id": "default",
+        "account_exists": True,
+        "account": {
+            "account_id": "default",
+            "base_currency": "USD",
+            "initial_cash": equity,
+            "cash": cash,
+            "reserved_cash": 0.0,
+            "available_cash": cash,
+            "equity": equity,
+            "realized_pnl": 0.0,
+            "unrealized_pnl": 0.0,
+            "pnl_abs": 0.0,
+            "pnl_pct": 0.0,
+            "invested_pct": (equity - cash) / equity,
+            "kill_switch": True,
+            "price_source": {"kind": "futu_snapshot", "as_of": None},
+            "positions": positions,
+            "pending_orders": [],
+            "created_at": "2026-08-14T00:00:00+00:00",
+            "updated_at": "2026-08-14T22:06:52+00:00",
+            "storage_mode": "canonical",
+            "stale": False,
+            "warnings": [],
+            "reconciliation": None,
+        },
+    }
+
+
+def _risk_position(symbol: str, market_value: float, *, equity: float) -> dict:
+    return {
+        "symbol": symbol,
+        "quantity": 1.0,
+        "avg_cost": market_value,
+        "last_price": market_value,
+        "market_value": market_value,
+        "weight": market_value / equity,
+        "unrealized_pnl": 0.0,
+        "source_breakdown": {"manual": 1.0},
+        "price_kind": "futu_snapshot",
+        "price_as_of": "2026-08-14T20:00:00+00:00",
+    }
+
+
+def test_service_portfolio_risk_uses_backend_primary_and_flags_ledger_split(
+    tmp_path,
+) -> None:
+    import json as _json
+
+    backend = _risk_snapshot(
+        [
+            _risk_position("SNDK", 40_000.0, equity=100_000.0),
+            _risk_position("MU", 20_000.0, equity=100_000.0),
+        ],
+        cash=40_000.0,
+        equity=100_000.0,
+    )
+    legacy = _risk_snapshot(
+        [_risk_position("AAPL", 305.93, equity=999_997.30)],
+        cash=999_691.37,
+        equity=999_997.30,
+    )
+    services = research_automation_runtime.Full9HServices(
+        _paths(tmp_path),
+        run_snapshot=lambda account: (0, _json.dumps(backend)),
+        run_snapshot_legacy=lambda account: (0, _json.dumps(legacy)),
+    )
+
+    result = services.portfolio_risk(AS_OF)
+
+    assert result["status"] == "degraded"
+    log_path = tmp_path / "logs" / "portfolio_risk.jsonl"
+    artifact = _json.loads(log_path.read_text(encoding="utf-8").splitlines()[-1])
+    assert artifact["account_source"]["primary"] == "backend_api"
+    assert "paper_account_ledger_split" in artifact["reason_codes"]
+    assert artifact["concentration"]["largest_symbol"] == "SNDK"
+
+
+def test_service_opportunity_noise_downgrades_artifact_not_duty_step(
+    tmp_path, monkeypatch
+) -> None:
+    from hqa import weekly_review as wr
+
+    rows = [
+        {
+            "signal_id": f"sig-{i}",
+            "signal": {"observed_at": "2026-07-07T00:00:00Z"},
+            "resolution": "not_actionable",
+            "missed_assessment": None,
+        }
+        for i in range(3)
+    ]
+    services = research_automation_runtime.Full9HServices(
+        _paths(tmp_path),
+        run_snapshot=lambda account: (1, "unused"),
+    )
+    monkeypatch.setattr(services, "_opportunities", lambda: rows)
+
+    result = services.opportunity_projection(AS_OF)
+
+    assert result["status"] == "available"
+    assert result["artifact"]["status"] == "degraded"
+    assert result["artifact"]["reason_codes"] == ["no_actionable_opportunities"]

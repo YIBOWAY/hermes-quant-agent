@@ -1,5 +1,9 @@
 # Phase 1a-1 — Core Digital Employees Implementation Plan
 
+> **历史实施计划，不是现行施工队列。** 唯一现行计划见
+> [`2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)。
+> 保留本文当时事实；不要按 checkbox 续写。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship the core read-only research employees — an AI-HOT news client, an upgraded pre-market digest, a Scene-A market-signal watchdog, and a weekly review report — all proposal-only, never touching the trading chain.
@@ -887,7 +891,7 @@ Expected: FAIL — the glob finds only 3 wrappers (1a-0 shipped `hqa-options-col
 #!/bin/bash
 # HQA Scene-A market-signal watchdog wrapper.
 set -euo pipefail
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 exec /usr/bin/env python3 -m hqa.signal_watchdog "$@"
 ```
 
@@ -897,7 +901,7 @@ exec /usr/bin/env python3 -m hqa.signal_watchdog "$@"
 #!/bin/bash
 # HQA weekly review wrapper.
 set -euo pipefail
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 exec /usr/bin/env python3 -m hqa.weekly_review "$@"
 ```
 
@@ -921,25 +925,25 @@ git commit -q -m "feat: signal-watchdog + weekly-review wrappers"
 Deploy wrappers, then schedule. Discord channels are optional — replace `<CH_...>` with real channel IDs, or use `--deliver local` if Discord is not yet configured (D-7 fallback). **Prerequisite: Futu OpenD running during the market window** (see 1a-0 Task 5); if OpenD is down the watchdog logs a failed scan and stays silent.
 
 ```bash
-bash /Users/sunyibo/programs/Hermes-quant-agent/scripts/install.sh
+bash ${HOME}/programs/Hermes-quant-agent/scripts/install.sh
 
 # Scene-A signal watchdog — COLLECT MODE first (no thresholds → never alerts, logs distributions).
 # Wide cron window covers DST shifts; off-hours runs are cheap and silent.
 hermes cron create '*/30 21-23,0-4 * * *' --name hqa-signal-watchdog \
   --script hqa-signal-watchdog.sh --no-agent \
-  --deliver discord:<CH_INTRADAY>  --workdir /Users/sunyibo/programs/Hermes-quant-agent
+  --deliver discord:<CH_INTRADAY>  --workdir ${HOME}/programs/Hermes-quant-agent
 
 # After the D-15 threshold review (1a-0 Task 5 Step 4) — recreate with thresholds to enter ALERT MODE:
 #   hermes cron delete hqa-signal-watchdog
 #   hermes cron create '*/30 21-23,0-4 * * *' --name hqa-signal-watchdog \
 #     --script hqa-signal-watchdog.sh --no-agent \
-#     --deliver discord:<CH_INTRADAY> --workdir /Users/sunyibo/programs/Hermes-quant-agent \
+#     --deliver discord:<CH_INTRADAY> --workdir ${HOME}/programs/Hermes-quant-agent \
 #     -- --min-score <X> --min-iv-rank <Y>
 
 # Weekly review: Sunday 09:00 Beijing
 hermes cron create '0 9 * * 0' --name hqa-weekly-review \
   --script hqa-weekly-review.sh --no-agent \
-  --deliver discord:<CH_REVIEW>  --workdir /Users/sunyibo/programs/Hermes-quant-agent
+  --deliver discord:<CH_REVIEW>  --workdir ${HOME}/programs/Hermes-quant-agent
 
 hermes cron list
 ```

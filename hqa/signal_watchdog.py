@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 from hqa import config, opportunities, quant_cli, runlog, signals
+from hqa.premarket_digest import latest_scan_date
 
 
 def run(
@@ -16,20 +17,46 @@ def run(
     log_path: Path,
     min_score: Optional[float] = None,
     min_iv_rank: Optional[float] = None,
+    score_scale: Optional[tuple[float, float]] = None,
+    scale_gate: Optional[dict[str, Any]] = None,
     run_date: Optional[str] = None,
     refresh_lab: bool = False,
     record_signal: Optional[Callable[[dict[str, Any]], Any]] = None,
 ) -> tuple[bool, str]:
     scan_exit, _scan_out = run_scan()
+    if scan_exit != 0:
+        raise RuntimeError(f"options scan exited {scan_exit}")
     if refresh_lab:
         factor_exit, factor_out = run_factor_lab()
     else:
         factor_exit, factor_out = 0, ""  # skipped by default (audit F15 / PR-6)
     candidates = load_candidates() if scan_exit == 0 else []
     artifact_missing = scan_exit == 0 and len(candidates) == 0
-    has_signal, sigs = signals.evaluate_signals(
-        candidates, min_score=min_score, min_iv_rank=min_iv_rank
-    )
+    gate = dict(scale_gate or {})
+    refuse_reason = gate.get("reason") if gate.get("refused") else None
+    if refuse_reason is None:
+        refuse_reason = signals.admit_scan_candidates(
+            candidates, score_scale=score_scale
+        )
+    if refuse_reason is not None:
+        has_signal, sigs = False, []
+        signal_records: list[dict[str, Any]] = []
+        gate = {
+            "refused": True,
+            "reason": refuse_reason,
+            "scoring_model": gate.get("scoring_model"),
+            "score_scale": list(score_scale) if score_scale is not None else gate.get("score_scale"),
+        }
+    else:
+        has_signal, sigs = signals.evaluate_signals(
+            candidates, min_score=min_score, min_iv_rank=min_iv_rank
+        )
+        gate = {
+            "refused": False,
+            "reason": None,
+            "scoring_model": gate.get("scoring_model"),
+            "score_scale": list(score_scale) if score_scale is not None else gate.get("score_scale"),
+        }
     mode = (
         "collect"
         if min_score is None and min_iv_rank is None
@@ -39,13 +66,14 @@ def run(
     source_date = run_date or (
         str(candidates[0].get("run_date", "")) if candidates else ""
     )
-    signal_records = signals.build_signal_records(
-        candidates,
-        min_score=min_score,
-        min_iv_rank=min_iv_rank,
-        source_date=source_date,
-        observed_at=ts,
-    )
+    if refuse_reason is None:
+        signal_records = signals.build_signal_records(
+            candidates,
+            min_score=min_score,
+            min_iv_rank=min_iv_rank,
+            source_date=source_date,
+            observed_at=ts,
+        )
     recorded_count = 0
     record_errors: list[str] = []
     if record_signal is not None:
@@ -68,6 +96,7 @@ def run(
             "score_summary": signals.summarize_scores(candidates),
             "factor_lab": signals.parse_factor_lab(factor_out),
             "thresholds": {"min_score": min_score, "min_iv_rank": min_iv_rank},
+            "scale_gate": gate,
             "mode": mode,
             "run_date": run_date,
             "artifact_missing": artifact_missing,
@@ -90,7 +119,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--provider", default="futu")
     parser.add_argument("--scan", action="store_true", help="run a fresh scan first (default: consume collect artifacts, D-15)")
     parser.add_argument("--scan-dir", default=str(config.OPTIONS_SCAN_DIR))
-    parser.add_argument("--date", default=None, help="scan run_date; defaults to today UTC")
+    parser.add_argument(
+        "--date",
+        default=None,
+        help="scan run_date; defaults to today UTC, else yesterday UTC meta (--scan uses today)",
+    )
     parser.add_argument(
         "--min-score",
         type=float,
@@ -121,11 +154,17 @@ def main(argv: Optional[list[str]] = None) -> int:
     )
     args = parser.parse_args(argv)
     log_path = Path(args.log)
-    run_date = args.date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    scan_dir = Path(args.scan_dir)
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    run_date = args.date or (today if args.scan else latest_scan_date(scan_dir, today))
 
-    loaded = config.load_signal_thresholds(Path(args.thresholds))
-    min_score = args.min_score if args.min_score is not None else loaded["min_score"]
-    min_iv_rank = args.min_iv_rank if args.min_iv_rank is not None else loaded["min_iv_rank"]
+    loaded = config.resolve_signal_thresholds(
+        Path(args.thresholds),
+        min_score=args.min_score,
+        min_iv_rank=args.min_iv_rank,
+    )
+    min_score = loaded["min_score"]
+    min_iv_rank = loaded["min_iv_rank"]
 
     if args.scan:
         run_scan = lambda: quant_cli.run_options_scan(args.provider)  # noqa: E731
@@ -138,12 +177,23 @@ def main(argv: Optional[list[str]] = None) -> int:
         )
         has_signal, message = run(
             run_scan=run_scan,
-            load_candidates=lambda: signals.load_scan_candidates(Path(args.scan_dir), run_date),
+            load_candidates=lambda: signals.load_scan_candidates(scan_dir, run_date),
             run_factor_lab=lambda: quant_cli.run_factor_lab(args.provider),
             now_iso=runlog.utc_now_iso,
             log_path=log_path,
             min_score=min_score,
             min_iv_rank=min_iv_rank,
+            score_scale=loaded["score_scale"],
+            scale_gate={
+                "refused": loaded["refused"],
+                "reason": loaded["refuse_reason"],
+                "scoring_model": loaded["scoring_model"],
+                "score_scale": (
+                    list(loaded["score_scale"])
+                    if loaded["score_scale"] is not None
+                    else None
+                ),
+            },
             run_date=run_date,
             refresh_lab=args.refresh_lab,
             record_signal=lambda record: tracker.record(

@@ -1,7 +1,7 @@
 # Hermes-quant-agent 后续路线设计 spec（Phase 0b → 4）
 
-> **历史决策台账，不是现行计划。** 2026-08-13 起只按
-> [`../plans/2026-08-13-personal-quant-assistant.md`](../plans/2026-08-13-personal-quant-assistant.md)
+> **历史决策台账，不是现行计划。** 现只按
+> [`../plans/2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)
 > 施工。D-31…D-34 是当时的切片名，不再当产品线。
 
 > 状态：定稿（2026-07-01），经 brainstorming + grilling 逐项对齐。
@@ -10,7 +10,7 @@
 > 安全红线（贯穿全程，继承总设计）：实盘执行层完成前，保持 `paper_trading` / `live_trading_enabled=false` / `kill_switch` / 人工审批门。任何策略、agent、cron、MCP 都不得绕过。
 > **产品路线事实源**：本文决策台账（D-1…D-33）管理 Hermes-quant-agent 与
 > `ai-quant-platform` 的跨仓产品方向；平台 Phase 15 只保留素材价值。当前交付状态、
-> 是否已选定下一 slice 和 git 分层口径先看 [`../README.md`](../README.md)。
+> 是否已选定下一 slice 和 git 分层口径先看 [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md)。
 
 ---
 
@@ -30,7 +30,7 @@
 
 | 编号 | 决策 |
 |---|---|
-| D-33 | （2026-08-10，**已批准并按五个串行切片实施**）**自动 paper、人工 live**：D-16/D-20 的三道人类门继续适用于手工 Scene-B 与任何 live 资格，但在独立双-Flag paper 模式中由 digest-bound 机器政策取代。自动链必须验证真实正文收据、精确源码、静态前视检查和真实 final-backtest 数据证据；以 `reviewer=auto`、`registration=auto_promote`、不可变 `promotion_scope=paper_only` 经两阶段 commit 和本地 ff-only land，不 auto-push。Platform live registry 物理拒绝 `paper_only`。029 是 append-only promote/demote/日配额权威；首发限额为单 sleeve `min(10k,1% NAV)`、合计 10%、日 promote 1、日亏 2%/回撤 10% 自动 pause。常驻 LaunchAgent 每 5 分钟幂等恢复，生成 paper 信号/执行计划/模拟成交；live、公共发布与浏览器 saga 均不由此授权。权威计划与运行边界见 `docs/plans/2026-08-10-full-automation-paper-path.md`、`docs/runbooks/full-automation-paper.md`。 |
+| D-33 | （2026-08-10 历史实现）**自动 paper、人工 live** 的旧设计证据；旧 policy/runbook/LaunchAgent 产品已删除。当前权威只看 `docs/plans/2026-08-19-op-series-iteration.md`。 |
 | D-META-1 | 分层规划：0b+1a 完整计划、1b+2 spec、3+4 大纲 |
 | D-1 | Phase 0b 重定位为「可观测与治理底座」；API/MCP 鉴权从 0b **移到 1b 开头** |
 | D-2 | 复盘日志放 **Hermes 层专用 append-only 库**，与 0a run-log、平台评审池分开；喷给 Hermes memory |
@@ -136,7 +136,7 @@
 
 ### 2.2 数据自主性（D-6，D-14 修订）
 
-- 行情 / 因子 / 期权 / 回测：全走平台本地 CLI（`/Users/sunyibo/programs/ai-quant-platform/ai-quant/bin/quant-system`，`cwd=平台目录`），不依赖外部行情 API。**真实运行一律 `--provider futu`（盘中链）/ `tiingo`（EOD 回测）；`sample` 仅限单元测试（D-14）。LLM 生成全部在 Hermes 会话内完成，平台只收确定性产物（D-19）。**
+- 行情 / 因子 / 期权 / 回测：全走平台本地 CLI（`${HOME}/programs/ai-quant-platform/ai-quant/bin/quant-system`，`cwd=平台目录`），不依赖外部行情 API。**真实运行一律 `--provider futu`（盘中链）/ `tiingo`（EOD 回测）；`sample` 仅限单元测试（D-14）。LLM 生成全部在 Hermes 会话内完成，平台只收确定性产物（D-19）。**
 - AI HOT / 新闻：走独立公开 REST API（aihot skill / 直接 curl），**不为它起平台 HTTP**（鉴权在 1b 才引入）。
 - KOL / 社交监控：**推迟**（需单独定源，1a 不做）。
 

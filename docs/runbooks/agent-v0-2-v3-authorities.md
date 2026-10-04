@@ -1,8 +1,9 @@
 # Agent v0.2 V3 本地权威运维手册
 
-> 适用范围：V3 `IntentPayloadStore` 与 `WorkflowAuthority` 的本地、暗态运维。
-> 本手册不授权 Web Chat 写入、Hermes Run、worker claim/dispatch、provider、Gate、
-> migration、paper/live 或任何交易动作。`chat_write_ready` 与 public composer 继续 OFF。
+> 适用范围：V3 `IntentPayloadStore` 与 `WorkflowAuthority` 的本地存储、审计与恢复。
+> local-trust Web Chat、受监督的 same-chat coordinator/worker 现在可以处于现役；本手册
+> 本身不授权发聊天、派研究、claim/dispatch、provider、Gate、migration、paper/live 或
+> 任何交易动作。public/release/live 仍关闭；local readiness 属于运行态，须现场重查。
 > `probe` / `initialize-key` 与 recovery environment 合同属于 2026-07-31 hardening
 > change set；不能由本手册推导其 exact commit、安装、验收、live runtime 或授权状态。
 
@@ -39,7 +40,7 @@ worktree 直接当作可安装 candidate。`git status --short` 必须为空，�
 release helper 的来源。安装过程会：
 
 1. 把物理 wrapper 复制到 `~/.hermes/scripts/`；
-2. 安装 `hqa-research-task` skill；
+2. 安装 `hqa-quant` 与 `hqa-research-task` 两份 skill；
 3. 用当前 macOS SDK 编译 CryptoKit helper，并将 helper 与其目录设为 owner-only `0700`。
 
 验证 helper 不接受普通 stdin/stdout 协议：
@@ -85,15 +86,16 @@ device-local key 的入口。不得用 `/usr/bin/security add-*` 或其他手工
 
 Hermes wrapper/skill **不暴露 `apply`、stdin command document 或任何 workflow mutation**。wrapper
 在进入 Python 之前只放行 `show|events|audit|rebuild`；其他子命令稳定返回
-`workflow_invalid_request`，且不得创建 authority root。typed workflow 写入只允许未来受信任的 HQA
-进程内协调器调用；V3 暗态没有 Web、Hermes 或 cron 写入口。
+`workflow_invalid_request`，且不得创建 authority root。typed workflow 写入只允许现役的受信任
+HQA 进程内协调器调用；local-trust Web/worker 通过该协调器写，不等于本 CLI/skill 获得写权，
+cron 也没有原始 workflow mutation 入口。
 
 内部调用以 exact `operation_id` + canonical command digest 实现精确重放；相同 ID 不同 digest
 冲突。发生 outcome unknown 时，受信任调用方必须先按 exact Task/event 查证，再重放同一 typed
 command，禁止另造 operation 掩盖未知结果。
 
 普通 conversation 只通过受信任的进程内 `IntentWorkflowCoordinator.accept_conversation()` 建立
-加密 payload，不创建 Task/Attempt。`resolve()` 只允许未来受信任的进程内 consumer 调用；没有
+加密 payload，不创建 Task/Attempt。`resolve()` 只允许受信任的进程内 consumer 调用；没有
 CLI、skill 或 cron 暴露该方法，也不得打印其返回值。
 
 ## 4. TTL retention
@@ -119,7 +121,8 @@ deliver:  local
 
 ## 5. Backup / restore drill
 
-必须先暂停未来 V4 的 submission/dispatch；当前 V3 暗态没有这些 writer。backup 目的地应在
+执行一致性 backup 前必须按独立维护流程暂停现役 local submission/dispatch；本手册不授权该
+服务动作。backup 目的地应在
 owner-only、非 symlink 的新目录中，且不能位于 authority root 内。release/closure recovery
 使用一个新建的 owner-controlled `0700` evidence root；backup、restore、verification temp 与
 `uv-cache` 都放在该 root 或 recovery package 的 sibling 路径下，不使用共享 `/tmp`。
@@ -158,8 +161,8 @@ root。recovery 的独立 verification temp 和 `uv-cache` 均必须保持 `0700
 隔离。
 
 恢复中断时保留原 backup，不手工拼 journal。Intent restore 使用 sibling staging + atomic rename；
-workflow restore 只能对空目标或 exact identical authority 幂等恢复。任一侧失败时保持 Web/worker
-写 gate OFF，按 audit 结果重新从干净目标执行。
+workflow restore 只能对空目标或 exact identical authority 幂等恢复。任一侧失败时，Web/worker
+local submission/dispatch 保持关闭，public/release/live 继续关闭，按 audit 结果重新从干净目标执行。
 
 ## 6. Audit / rebuild
 

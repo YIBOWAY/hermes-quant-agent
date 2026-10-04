@@ -1,13 +1,28 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 from pathlib import Path
 from typing import Callable, Optional
 
-from hqa import config, factor_repro, quant_cli, reviewlog, runlog
+from hqa import config, quant_cli, reviewlog, runlog
 
 _SAFETY_RE = re.compile(r"^safety\.([a-z_]+)=(\S+)", re.MULTILINE)
+
+
+def _parse_json_payload(output: str) -> dict[str, object] | None:
+    for line in reversed(output.splitlines()):
+        stripped = line.strip()
+        if not stripped:
+            continue
+        try:
+            payload = json.loads(stripped)
+        except (json.JSONDecodeError, RecursionError, ValueError):
+            continue
+        if isinstance(payload, dict) and isinstance(payload.get("safety"), dict):
+            return payload
+    return None
 
 
 def _normalize_safety_value(value: object) -> str:
@@ -24,7 +39,7 @@ def parse_safety(doctor_output: str) -> dict[str, str]:
     object so a pure-JSON doctor path does not false-alarm. Fall back to the
     historical ``safety.key=value`` text lines for older/mixed outputs.
     """
-    payload = factor_repro.parse_json_payload(doctor_output)
+    payload = _parse_json_payload(doctor_output)
     if payload is not None:
         safety_obj = payload.get("safety")
         if isinstance(safety_obj, dict):
@@ -70,7 +85,9 @@ def evaluate(
             safety_devs.append(f"{key}={got} (expected {want})")
 
     if infra and safety_devs:
-        deviations = [f"[INFRA] {d}" for d in infra] + [f"[SAFETY] {d}" for d in safety_devs]
+        deviations = [f"[INFRA] {d}" for d in infra] + [
+            f"[SAFETY] {d}" for d in safety_devs
+        ]
         return True, deviations, "mixed"
     if infra:
         deviations = [f"[INFRA] {d}" for d in infra]
@@ -144,14 +161,20 @@ def run(
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="HQA safety-invariant watchdog ([SILENT] unless deviation)")
+    parser = argparse.ArgumentParser(
+        description="HQA safety-invariant watchdog ([SILENT] unless deviation)"
+    )
     parser.add_argument("--log", default=str(config.LOG_DIR / "doctor_watchdog.jsonl"))
     parser.add_argument("--review-dir", default=str(config.REVIEW_DIR))
     args = parser.parse_args(argv)
     log_path = Path(args.log)
     try:
-        alert, message = run(quant_cli.run_doctor, runlog.utc_now_iso, log_path, Path(args.review_dir))
-    except Exception as exc:  # unattended job: surface as alert, never crash the scheduler
+        alert, message = run(
+            quant_cli.run_doctor, runlog.utc_now_iso, log_path, Path(args.review_dir)
+        )
+    except (
+        Exception
+    ) as exc:  # unattended job: surface as alert, never crash the scheduler
         ts = runlog.utc_now_iso()
         runlog.append_jsonl(
             {

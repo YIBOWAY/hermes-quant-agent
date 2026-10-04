@@ -1,5 +1,9 @@
 # V8-M6 Public Flag Cutover — ACCEPT@2026-07-23@a2953cb
 
+> **历史审计快照。** 标题中的 public cutover ACCEPT 只属于 2026-07-23 的 hermetic
+> 验证，不表示当前 public flag、release 或 write 已开启，也不授权重放。现役入口见
+> [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md)。
+
 **Platform tip:** `codex/agent-v0-2-platform-v1@a2953cb` (honesty fix; feat parent `389efcb`; M5 parent `bb67fa3`; freeze ancestor `b570f94`)  
 **HQA tip:** docs seal this session  
 **Depends:** V8-M5 hermetic canary G5/G6 ACCEPT@bb67fa3; V8-M1–M4 CLEAR_WITH_NITS

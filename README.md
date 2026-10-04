@@ -1,22 +1,34 @@
 # Hermes-quant-agent
 
+> **公开快照（2026-10-04）**：本仓库同步产品源码、测试和公开派生文档；私人会话、账户明细及原始运行证据保留在本地，历史失败与 PARTIAL 结论不变。见[发布范围说明](docs/publication-20261004.md)。
+
 Hermes orchestration layer for the local `ai-quant-platform`. Together they are
 one personal quant assistant: watch the book, reproduce a factor, backtest,
 run registered strategies on paper every day, and show honest results.
 
 The only current plan is
-[`docs/plans/2026-08-13-personal-quant-assistant.md`](docs/plans/2026-08-13-personal-quant-assistant.md).
+[`docs/plans/2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)
+(v3.2, Phase 2 implementation authorized on 2026-09-20).
 `D-32` / `D-33` / `D-34` are leftover code names, not product lines.
 Automated paper stops at paper; live qualification stays human.
+
+Current implementation, real-data validation, and deployed adoption are tracked
+separately in the [Phase 2 receipt](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/receipts/2026-09-20-phase2-implementation.md).
+The earlier OP plan and its SEALED/PASS terminology remain historical evidence,
+not the current work queue. Re-read Git for mutable source and deployment-mirror
+HEADs. Migration 034 was applied exactly once.
+Runtime readiness is mutable: re-run the local status commands below instead of
+treating a dated health observation as a standing fact. Public/release/live
+authorization remains outside this local paper-only product contract.
 
 ## Normal local operation
 
 The Mac runtime is persistent and project-owned: Docker PostgreSQL plus Hermes,
-Platform backend/frontend, the HQA connector, and the factor-automation driver
-run under user LaunchAgents. Start or inspect it from the Platform runtime checkout:
+Platform backend/frontend and the HQA connector run under user LaunchAgents.
+Start or inspect the existing runtime from the Platform runtime checkout:
 
 ```bash
-cd /Users/sunyibo/programs/Hermes-quant-agent/data/_runtime/agent-v02-work/ai-quant-platform
+cd ${HOME}/programs/Hermes-quant-agent/data/_runtime/agent-v02-work/ai-quant-platform
 bash scripts/local_mac_stack.sh start
 bash scripts/local_mac_stack.sh status
 ```
@@ -26,7 +38,7 @@ Hermes updates. Local trust simplifies the single-user identity ceremony; it
 does not relax paper limits, migrations, live gates, the kill switch, or public
 release controls.
 
-Start with [`docs/README.md`](docs/README.md). Historical Phase, Wave, D-xx and
+Start with [`docs/README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md). Historical Phase, Wave, D-xx and
 V0–V8 documents remain delivery evidence, not the current operations queue.
 
 - **Safety watchdog** (`hqa.doctor_watchdog`) — `[SILENT]`; JSON-first safety
@@ -54,35 +66,18 @@ V0–V8 documents remain delivery evidence, not the current operations queue.
 - **Weekly review** (`hqa.weekly_review`) — emits a strict seven-day aggregate
   across safety, signals, reviews, prediction calibration and opportunity state;
   malformed sources degrade locally instead of breaking the whole projection.
-- **Scene-B factor reproduction** (`hqa.factor_repro_cli`) — human-gated
-  `propose|detail|approve|backtest|promote` flow covering the three human gates: factor
-  formula confirm (exact reviewed source SHA-256 + non-empty note, persisted and
-  bound to the resulting candidate manifest) → Gate 2 digest CAS approve
-  (`--candidate-id` + `--expected-digest` + `--expected-status pending` +
-  `--note`; never refetch and require the exact machine receipt) → successful
-  content-addressed `--final` one-shot backtest receipt → Gate 3 HQA
-  `promote --candidate-id --expected-digest --final-backtest-receipt --base-commit`
-  Gate-1/backtest-revalidated isolated review worktree (human `git diff` + commit; never
-  auto-commits). Raw platform review/promotion commands are generic primitives,
-  not proof of the supported Scene-B provenance chain.
-  The receipt accepts only Futu/Tiingo evidence and re-verifies the platform's
-  persisted config, summary, exact generated report, unique experiment
-  namespace rooted at the explicitly passed HQA artifact authority directory,
-  and fixed one-run identity. Gate 3 additionally checks the actual
-  three-file worktree, Git patch, and the platform's same-provenance status;
-  timeouts remain an explicit unknown outcome with recovery evidence.
-  Factor code is generated in the Hermes session, ingested via platform
-  `agent propose-factor --source-file`, then backtested through the exact
-  candidate ID + expected manifest digest path of
-  `experiment run-config --provider futu` (futu
-  is the only configured provider; tiingo is not set up). Candidates share the
-  platform repo-anchored `data/agent_run/agent/candidates` root. Anti-overfit
-  guardrails: per-factor trial counter (warns at 3rd run), 183-day holdout by
-  default (`--final` runs the full window), and `hqa-gate` requiring
-  `paper_days_completed >= 30` before broker-sim promotion.
-- **Options radar summary** (`hqa.options_radar`) — daily structured summary
-  for the latest collected Futu scan artifact; fresh Futu scans require
-  explicit `--scan`.
+- **Same-chat research + registered-factor verification** — managed structured
+  output extracts note/formula/ordered universe. `chat-research` handles the
+  sole natural-language product path and stops at verified. An explicit
+  `verify-from-registered` command binds an exact registered-factor source
+  adapter, generates canonical current-session Qlib and Platform receipts, then
+  revalidates comparison, DSR, hung correlation and cost before the same
+  candidate-book write; it never hangs or touches an account.
+- **Options recommendations** — HQA owns the installed Hermes cron job
+  `hqa-options-collect` (`0 22 * * 1-6`, Asia/Shanghai). The Platform page can
+  start the same fixed Futu/34-ticker background task immediately; HQA's
+  summary and opportunity consumers remain read-only. See the
+  [operations runbook](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/runbooks/options-recommendations.md).
 - **Portfolio risk v2** (`hqa.portfolio_risk`) — consumes the unified paper
   snapshot once, writes one finite `logs/portfolio_risk.jsonl` artifact, and
   reports current long/short/gross/net exposure, gross-book concentration,
@@ -134,7 +129,8 @@ POST route, platform scheduler, execution path or trading permission.
 
 Hermes-facing affordances (D-25): read-only platform queries run through
 `scripts/hermes/hqa-quant-readonly.sh` (allowlist-gated; **no** full options
-scan — those write snapshots and stay human-approved); `hqa-notify.sh` pushes
+scan — the user starts that write from the Platform page, or the installed
+22:00 schedule starts it); `hqa-notify.sh` pushes
 async completions to Discord with a local JSONL fallback; the `hqa-quant`
 skill card gives Hermes artifact-first command templates and a >30s triage
 convention. Machine-readable paper-account queries use the existing
@@ -142,6 +138,15 @@ convention. Machine-readable paper-account queries use the existing
 envelope; there is no second account command or JSON shape. After changing
 wrappers/skill: `bash scripts/install.sh`. Historical price reads are allowed
 only through the exact `data prices` leaf; `data ingest-*` remains refused.
+
+Same-chat research uses `hqa-paper-research.sh chat-research` with one strict
+stdin JSON document. Runtime command/session/run selectors cannot be supplied
+by the model; missing note, executable formula, or ordered universe returns one
+follow-up question without a Platform write. Complete material dispatches one
+digest-stable operation and observes only its read-only result projection.
+Successful research stops at a verified candidate. Entering paper trading is a
+separate owner/CSRF and source-digest-bound action owned by Platform `/library`;
+the coordinator has no hang or trading command.
 
 Ops note (2026-07-09 audit): missing same-day scan meta surfaces as
 `DEGRADED: no scan artifact for <date>` in premarket/options-radar digests

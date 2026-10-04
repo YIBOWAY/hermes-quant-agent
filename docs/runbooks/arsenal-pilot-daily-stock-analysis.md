@@ -1,5 +1,8 @@
 # 兵器库试点：daily_stock_analysis（个股分析 → 值班账来源）
 
+> **历史未实施提案，不是现役 runbook、NEXT 或已安装能力。** 不要按下文 clone、起容器、
+> 写 skill/registry；当前产品与施工边界从 [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md) 进入。
+
 状态：**runbook 已备，部署等你执行**（需要你选 LLM key 与端口，见第 2 步）。
 纪律来自现行计划 §4 兵器库条款：MCP/skill 包装 + 收据 + 只喂值班/研究账。
 

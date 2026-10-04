@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -94,9 +94,7 @@ def _install(
     if platform_dir is not None:
         env["HQA_AIQP_DIR"] = str(platform_dir)
     if hermes_api_key_file is not None:
-        env["HQA_HERMES_COMPAT_HERMES_API_KEY_FILE"] = str(
-            hermes_api_key_file
-        )
+        env["HQA_HERMES_COMPAT_HERMES_API_KEY_FILE"] = str(hermes_api_key_file)
     else:
         env.pop("HQA_HERMES_COMPAT_HERMES_API_KEY_FILE", None)
     result = subprocess.run(
@@ -305,6 +303,73 @@ def test_install_refuses_world_writable_intermediate_ancestor_before_write(
     assert not hermes_home.exists()
 
 
+@pytest.mark.parametrize("unsafe_kind", ("command", "quote", "space"))
+def test_install_refuses_platform_paths_unsafe_for_wrapper_templates(
+    tmp_path: Path,
+    unsafe_kind: str,
+) -> None:
+    fake_home = tmp_path / "home"
+    fake_home.mkdir(mode=0o700)
+    hermes_home = fake_home / ".hermes"
+    helper = hermes_home / "bin" / "hqa-intent-payload-crypto"
+    helper.parent.mkdir(parents=True, mode=0o700)
+    helper.write_text("#!/bin/bash\nexit 64\n", encoding="utf-8")
+    helper.chmod(0o700)
+    selected = _init_hermes_checkout(tmp_path / "hermes-source")
+    marker = tmp_path / "must-not-run"
+    platform = {
+        "command": f"/tmp/$(touch${{IFS}}{marker})",
+        "quote": '/tmp/platform"quote',
+        "space": "/tmp/platform with space",
+    }[unsafe_kind]
+
+    result = subprocess.run(
+        ["bash", str(REPO / "scripts" / "install.sh")],
+        env=dict(
+            os.environ,
+            HOME=str(fake_home),
+            HERMES_HOME=str(hermes_home),
+            HQA_AIQP_DIR=platform,
+            HQA_HERMES_SOURCE_DIR=str(selected),
+            HQA_SKIP_NATIVE_BUILD="1",
+        ),
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.returncode == 2
+    assert "HQA_AIQP_DIR must be a canonical safe absolute path" in result.stderr
+    assert not marker.exists()
+    assert not (hermes_home / "scripts").exists()
+
+
+def test_install_refuses_a_repo_path_unsafe_for_wrapper_templates(
+    tmp_path: Path,
+) -> None:
+    release_repo = tmp_path / "release hqa"
+    (release_repo / "scripts").mkdir(parents=True)
+    shutil.copy2(REPO / "scripts" / "install.sh", release_repo / "scripts")
+    fake_home = tmp_path / "home"
+    fake_home.mkdir(mode=0o700)
+    hermes_home = fake_home / ".hermes"
+
+    result = subprocess.run(
+        ["bash", str(release_repo / "scripts" / "install.sh")],
+        env=dict(
+            os.environ,
+            HOME=str(fake_home),
+            HERMES_HOME=str(hermes_home),
+            HQA_SKIP_NATIVE_BUILD="1",
+        ),
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.returncode == 2
+    assert "REPO_DIR must be a canonical safe absolute path" in result.stderr
+    assert not hermes_home.exists()
+
+
 def test_install_stages_then_refuses_symlinked_publish_directory(
     tmp_path,
 ) -> None:
@@ -435,15 +500,55 @@ def test_install_reports_only_candidate_files_and_preserves_unrelated_entries(
     assert unrelated_card.read_text(encoding="utf-8") == "unrelated\n"
 
 
+def test_install_removes_only_exact_retired_product_files(tmp_path: Path) -> None:
+    fake_home = tmp_path / "home"
+    fake_home.mkdir(mode=0o700)
+    hermes_home = fake_home / ".hermes"
+    scripts = hermes_home / "scripts"
+    scripts.mkdir(parents=True, mode=0o700)
+    helper_parent = hermes_home / "bin"
+    helper_parent.mkdir(mode=0o700)
+    helper = helper_parent / "hqa-intent-payload-crypto"
+    helper.write_text("#!/bin/bash\nexit 64\n", encoding="utf-8")
+    helper.chmod(0o700)
+    _init_hermes_checkout(hermes_home / "hermes-agent")
+
+    retired = (
+        "hqa-paper-gate-show.py",
+        "hqa-paper-source-stage.py",
+    )
+    for name in retired:
+        path = scripts / name
+        path.write_text(f"retired:{name}\n", encoding="utf-8")
+        path.chmod(0o700)
+    unrelated = scripts / "hqa-unrelated-existing.sh"
+    unrelated.write_text("unrelated\n", encoding="utf-8")
+    unrelated.chmod(0o700)
+
+    result = subprocess.run(
+        ["bash", str(REPO / "scripts" / "install.sh")],
+        env=dict(
+            os.environ,
+            HOME=str(fake_home),
+            HERMES_HOME=str(hermes_home),
+            HQA_SKIP_NATIVE_BUILD="1",
+        ),
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert [name for name in retired if (scripts / name).exists()] == []
+    assert unrelated.read_text(encoding="utf-8") == "unrelated\n"
+
+
 def test_install_copies_physical_executable_wrappers(tmp_path):
     dest = _install(tmp_path)
     names = sorted(p.name for p in dest.glob("hqa-*.sh"))
     assert names == [
         "hqa-aihot-alerts.sh",
         "hqa-artifacts.sh",
-            "hqa-doctor-watchdog.sh",
-            "hqa-factor-automation.sh",
-            "hqa-factor-repro.sh",
+        "hqa-doctor-watchdog.sh",
         "hqa-full-9h-daily-close.sh",
         "hqa-full-9h-freshness.sh",
         "hqa-full-9h-notification-drain.sh",
@@ -477,24 +582,30 @@ def test_install_copies_physical_executable_wrappers(tmp_path):
         # CLI (notify). No stubs.
         assert (
             "python3 -m hqa." in body
-            or "hqa-paper-gate-show.py" in body
+            or "hqa-platform-runtime.py" in body
             or "quant-system" in body
             or "hermes send" in body
-            or "run_factor_automation_driver.sh" in body
         )
 
 
-def test_installed_factor_automation_ingress_uses_owner_env_driver(tmp_path):
-    dest = _install(tmp_path)
-
-    body = (dest / "hqa-factor-automation.sh").read_text(encoding="utf-8")
-
-    assert (
-        "/Users/sunyibo/programs/ai-quant-platform/"
-        "scripts/run_factor_automation_driver.sh"
-    ) in body
-    assert 'exec /bin/bash "$HQA_FACTOR_AUTOMATION_DRIVER" "$@"' in body
-    assert "/usr/bin/python3" not in body
+def test_installed_options_collect_uses_deploy_mirror_data_root(tmp_path):
+    runtime_root = tmp_path / "data" / "_runtime" / "agent-v02-work" / "ai-quant-platform"
+    runtime_root.mkdir(parents=True)
+    dest = _install(tmp_path, platform_dir=runtime_root)
+    body = (dest / "hqa-options-collect.sh").read_text(encoding="utf-8")
+    assert f'RUNTIME_PLATFORM="{runtime_root}"' in body
+    assert body.count("/data/_runtime/agent-v02-work/") == 1
+    assert "__HQA_PLATFORM_DIR__" not in body
+    assert 'cd "$RUNTIME_PLATFORM"' in body
+    assert '"$RUNTIME_PLATFORM/ai-quant/bin/quant-system"' in body
+    assert "TZ=Asia/Shanghai date +%u" in body
+    assert "$RUNTIME_PLATFORM/data/options_universe/curated_wheel.csv" in body
+    assert "$RUNTIME_PLATFORM/data/options_universe/sp500_nasdaq100.csv" in body
+    assert "$RUNTIME_PLATFORM/data/options_scans/wide" in body
+    assert '--iv-history-dir "$RUNTIME_PLATFORM/data/options_scans/iv_history"' in body
+    assert "--universe-source existing" in body
+    assert "--universe-source public" in body
+    assert "cd /Users/sunyibo/programs/ai-quant-platform\n" not in body
 
 
 def test_install_builds_private_native_intent_crypto_helper(tmp_path) -> None:
@@ -545,7 +656,6 @@ def test_wrappers_pass_hermes_escape_check(tmp_path):
         "hqa-full-9h-freshness.sh",
         "hqa-full-9h-notification-drain.sh",
         "hqa-full-9h-weekly.sh",
-        "hqa-factor-repro.sh",
         "hqa-hermes-command-worker.sh",
         "hqa-hermes-compatibility-watch.sh",
         "hqa-intent-payload-reconcile.sh",
@@ -555,7 +665,6 @@ def test_wrappers_pass_hermes_escape_check(tmp_path):
         "hqa-opportunities.sh",
         "hqa-options-radar.sh",
         "hqa-options-research.sh",
-        "hqa-paper-research.sh",
         "hqa-portfolio-risk.sh",
         "hqa-prediction.sh",
         "hqa-premarket-digest.sh",
@@ -656,9 +765,7 @@ def test_installer_freezes_existing_default_key_without_copying_secret(
         installer_repo=release_repo,
         forbidden_text=secret,
     )
-    body = (scripts / "hqa-hermes-compatibility-watch.sh").read_text(
-        encoding="utf-8"
-    )
+    body = (scripts / "hqa-hermes-compatibility-watch.sh").read_text(encoding="utf-8")
 
     assert f"HQA_INSTALLED_HQA_REPO={release_repo}" in body
     assert f"HQA_INSTALLED_HERMES_API_KEY_FILE={default_key}" in body
@@ -706,9 +813,7 @@ def test_installed_compatibility_watcher_rejects_runtime_key_redirect(
             PATH=f"{fake_bin}:/usr/bin:/bin",
             WATCH_ENV_MARKER=str(marker),
             HQA_HERMES_COMPAT_HQA_REPO=str(tmp_path / "hostile-hqa"),
-            HQA_HERMES_COMPAT_HERMES_API_KEY_FILE=str(
-                tmp_path / "hostile-key"
-            ),
+            HQA_HERMES_COMPAT_HERMES_API_KEY_FILE=str(tmp_path / "hostile-key"),
             HQA_HERMES_COMPAT_HERMES_CLI=str(tmp_path / "hostile-hermes"),
         ),
         capture_output=True,
@@ -822,154 +927,6 @@ def test_install_refuses_invalid_hermes_api_key_file(
     assert not list(hermes_home.glob(".hqa-install.*"))
 
 
-def test_installed_factor_repro_wrapper_freezes_identity_and_exact_allowlist(
-    tmp_path,
-) -> None:
-    platform_dir = tmp_path / "release-platform"
-    platform_dir.mkdir()
-    scripts_dest = _install(tmp_path, platform_dir=platform_dir)
-    wrapper = scripts_dest / "hqa-factor-repro.sh"
-    stub_dir = tmp_path / "stub-bin"
-    stub_dir.mkdir()
-    path_marker = tmp_path / "path-python-executed"
-    stub = stub_dir / "python3"
-    stub.write_text(
-        "#!/bin/bash\n"
-        f"printf 'executed\\n' > \"{path_marker}\"\n"
-        "exit 99\n",
-        encoding="utf-8",
-    )
-    stub.chmod(0o700)
-    injection_marker = tmp_path / "python-injection-executed"
-    injected = tmp_path / "injected"
-    injected.mkdir()
-    injected_hook = (
-        "from pathlib import Path\n"
-        f"Path({str(injection_marker)!r}).write_text('executed')\n"
-    )
-    (injected / "sitecustomize.py").write_text(injected_hook, encoding="utf-8")
-    startup = tmp_path / "python-startup.py"
-    startup.write_text(injected_hook, encoding="utf-8")
-    user_base = tmp_path / "python-user-base"
-    for version in ("3.8", "3.9", "3.10", "3.11", "3.12", "3.13"):
-        site_packages = user_base / "lib" / f"python{version}" / "site-packages"
-        site_packages.mkdir(parents=True)
-        (site_packages / "sitecustomize.py").write_text(
-            injected_hook,
-            encoding="utf-8",
-        )
-    env = dict(
-        os.environ,
-        PATH=f"{stub_dir}:/usr/bin:/bin",
-        HQA_AIQP_DIR="/tmp/escaped-platform",
-        HQA_QUANT_SYSTEM_BIN="/tmp/escaped-quant-system",
-        HQA_FACTOR_REPRO_BIN="/tmp/escaped-factor-wrapper",
-        PYTHONHOME="/tmp/escaped-python-home",
-        PYTHONINSPECT="1",
-        PYTHONNOUSERSITE="0",
-        PYTHONPATH=str(injected),
-        PYTHONSTARTUP=str(startup),
-        PYTHONUSERBASE=str(user_base),
-    )
-
-    assert wrapper.is_file()
-    assert not wrapper.is_symlink()
-    assert wrapper.stat().st_mode & 0o777 == 0o700
-    body = wrapper.read_text(encoding="utf-8")
-    assert "__HQA_REPO_DIR__" not in body
-    assert "__HQA_PLATFORM_DIR__" not in body
-    assert "__HERMES_SCRIPTS_DIR__" not in body
-    assert "agent-v0.2-backend.env" not in body
-    assert "\nsource " not in body
-    assert "unset PYTHONPATH PYTHONHOME PYTHONSTARTUP PYTHONINSPECT" in body
-    assert "export PYTHONNOUSERSITE=1" in body
-    assert "exec /usr/bin/python3 -s -m hqa.factor_repro_cli" in body
-
-    for operation in ("propose", "list", "detail", "approve", "backtest", "promote"):
-        result = subprocess.run(
-            [str(wrapper), operation, "--help"],
-            env=env,
-            capture_output=True,
-            text=True,
-            stdin=subprocess.DEVNULL,
-            timeout=10,
-        )
-        assert result.returncode == 0, result.stderr
-        assert f"usage: hqa-factor-repro {operation}" in result.stdout
-        assert not path_marker.exists()
-        assert not injection_marker.exists()
-
-    for argv in ([], ["propose-extra"], ["promotion-status"]):
-        refused = subprocess.run(
-            [str(wrapper), *argv],
-            env=env,
-            capture_output=True,
-            text=True,
-        )
-        assert refused.returncode == 2
-        assert refused.stdout == ""
-        assert "factor_repro_operation_not_allowed" in refused.stderr
-        assert "cwd=" not in refused.stderr
-
-    paper_wrapper = scripts_dest / "hqa-paper-research.sh"
-    paper_result = subprocess.run(
-        [str(paper_wrapper), "prepare-intent"],
-        input="",
-        env=env,
-        capture_output=True,
-        text=True,
-        timeout=10,
-    )
-    assert paper_result.returncode == 2
-    assert "paper_research_" in paper_result.stdout + paper_result.stderr
-    assert not path_marker.exists()
-    assert not injection_marker.exists()
-
-    options_wrapper = scripts_dest / "hqa-options-research.sh"
-    options_result = subprocess.run(
-        [str(options_wrapper)],
-        input="",
-        env=env,
-        capture_output=True,
-        text=True,
-        timeout=10,
-    )
-    assert options_result.returncode == 78
-    assert "paper_gate_env_error=runtime_env_missing" in options_result.stderr
-    assert not path_marker.exists()
-    assert not injection_marker.exists()
-
-    readonly_wrapper = scripts_dest / "hqa-quant-readonly.sh"
-    readonly_body = readonly_wrapper.read_text(encoding="utf-8")
-    assert "unset PYTHONPATH PYTHONHOME PYTHONSTARTUP PYTHONINSPECT" in readonly_body
-    assert "export PYTHONNOUSERSITE=1" in readonly_body
-    assert 'exec /usr/bin/python3 -s "$SCRIPT_DIR/hqa-paper-gate-show.py"' in (
-        readonly_body
-    )
-    readonly_result = subprocess.run(
-        [
-            str(readonly_wrapper),
-            "hermes",
-            "paper-gate",
-            "show",
-            "--gate-id",
-            "paper-gate-python-boundary",
-            "--workspace-id",
-            "ws-local-main",
-            "--platform-session-id",
-            "platform-session-python-boundary",
-        ],
-        env=env,
-        capture_output=True,
-        text=True,
-        timeout=10,
-    )
-    assert readonly_result.returncode == 78
-    assert "paper_gate_env_error=runtime_env_missing" in readonly_result.stderr
-    assert not path_marker.exists()
-    assert not injection_marker.exists()
-
-
 def test_python_wrappers_use_install_time_repo_placeholder():
     for name in (
         "hqa-aihot-alerts.sh",
@@ -983,7 +940,6 @@ def test_python_wrappers_use_install_time_repo_placeholder():
         "hqa-intent-payload-reconcile.sh",
         "hqa-market-foresight.sh",
         "hqa-opportunities.sh",
-        "hqa-paper-research.sh",
         "hqa-options-radar.sh",
         "hqa-portfolio-risk.sh",
         "hqa-prediction.sh",
@@ -994,6 +950,9 @@ def test_python_wrappers_use_install_time_repo_placeholder():
     ):
         body = (REPO / "scripts" / "hermes" / name).read_text(encoding="utf-8")
         assert "cd __HQA_REPO_DIR__" in body
+    research = (REPO / "scripts/hermes/hqa-paper-research.sh").read_text(encoding="utf-8")
+    assert "hqa-platform-runtime.py" in research
+    assert "cd __HQA_REPO_DIR__" not in research
 
 
 def test_full_9h_wrappers_are_thin_fixed_job_adapters() -> None:
@@ -1083,7 +1042,7 @@ def test_hermes_compatibility_wrapper_is_a_fixed_no_argument_adapter() -> None:
     assert "--platform-root __HQA_PLATFORM_DIR__" in body
     assert "HQA_INSTALLED_HERMES_SOURCE_DIR=__HQA_HERMES_SOURCE_DIR__" in body
     assert "HQA_HERMES_COMPAT_HERMES_REPO" in body
-    assert 'HQA_INSTALLED_HERMES_SOURCE_DIR/.venv/bin/hermes' in body
+    assert "HQA_INSTALLED_HERMES_SOURCE_DIR/.venv/bin/hermes" in body
     assert "HQA_HERMES_COMPAT_HERMES_CLI" in body
     assert "HQA_INSTALLED_HQA_REPO=__HQA_REPO_DIR__" in body
     assert "HQA_HERMES_COMPAT_HQA_REPO" in body
@@ -1165,284 +1124,14 @@ def test_hermes_compatibility_wrapper_rejects_unsubstituted_key_path(
 # --- D-25 read-only gate wrapper -------------------------------------------
 
 READONLY_SRC = REPO / "scripts" / "hermes" / "hqa-quant-readonly.sh"
-PAPER_GATE_SHOW_SRC = REPO / "scripts" / "hermes" / "hqa-paper-gate-show.py"
-PAPER_SOURCE_STAGE_SRC = REPO / "scripts" / "hermes" / "hqa-paper-source-stage.py"
-
-
-def _build_paper_source_stager(
-    tmp_path: Path,
-) -> tuple[Path, Path]:
-    repo = tmp_path / "release-hqa"
-    repo.mkdir(mode=0o700)
-    (repo / ".gitignore").write_text(
-        "data/_runtime/*\n",
-        encoding="utf-8",
-    )
-    subprocess.run(
-        ["/usr/bin/git", "init", "-q", str(repo)],
-        check=True,
-        capture_output=True,
-    )
-    subprocess.run(
-        ["/usr/bin/git", "-C", str(repo), "add", ".gitignore"],
-        check=True,
-        capture_output=True,
-    )
-    subprocess.run(
-        [
-            "/usr/bin/git",
-            "-C",
-            str(repo),
-            "-c",
-            "user.name=HQA Test",
-            "-c",
-            "user.email=hqa-test@example.invalid",
-            "commit",
-            "-qm",
-            "test fixture",
-        ],
-        check=True,
-        capture_output=True,
-    )
-    launcher = tmp_path / "hqa-paper-source-stage.py"
-    launcher.write_text(
-        PAPER_SOURCE_STAGE_SRC.read_text(encoding="utf-8").replace(
-            "__HQA_REPO_DIR__",
-            str(repo),
-        ),
-        encoding="utf-8",
-    )
-    launcher.chmod(0o700)
-    return launcher, repo
-
-
-def _run_paper_source_stager(
-    launcher: Path,
-    source: bytes,
-    *arguments: str,
-) -> subprocess.CompletedProcess[bytes]:
-    return subprocess.run(
-        [str(launcher), *arguments],
-        input=source,
-        capture_output=True,
-        timeout=10,
-    )
-
-
-def test_paper_source_stage_content_addresses_private_ignored_source(
-    tmp_path: Path,
-) -> None:
-    launcher, repo = _build_paper_source_stager(tmp_path)
-    source = (
-        b"from quant_system.factors.base import BaseFactor\n"
-        b"\n"
-        b"class PaperFactor(BaseFactor):\n"
-        b"    factor_id = 'paper_factor_v3'\n"
-    )
-
-    result = _run_paper_source_stager(launcher, source)
-
-    assert result.returncode == 0, result.stderr.decode()
-    assert result.stderr == b""
-    receipt = json.loads(result.stdout)
-    assert set(receipt) == {
-        "source_file_ref",
-        "reviewed_source_sha256",
-    }
-    digest = receipt["reviewed_source_sha256"]
-    assert re.fullmatch(r"[0-9a-f]{64}", digest)
-    staged = Path(receipt["source_file_ref"])
-    assert staged == (
-        repo / "data" / "_runtime" / "factor-gate1" / "sources" / f"source-{digest}.py"
-    )
-    assert staged.read_bytes() == source
-    assert staged.stat().st_mode & 0o777 == 0o600
-    assert staged.parent.stat().st_mode & 0o777 == 0o700
-    ignored = subprocess.run(
-        ["/usr/bin/git", "-C", str(repo), "check-ignore", "-q", str(staged)],
-        capture_output=True,
-    )
-    assert ignored.returncode == 0
-    status = subprocess.run(
-        ["/usr/bin/git", "-C", str(repo), "status", "--porcelain=v1"],
-        check=True,
-        capture_output=True,
-    )
-    assert status.stdout == b""
-
-
-def test_paper_source_stage_replays_exact_source_without_replacing_it(
-    tmp_path: Path,
-) -> None:
-    launcher, _repo = _build_paper_source_stager(tmp_path)
-    source = b"FACTOR_ID = 'same-reviewed-source'\n"
-
-    first = _run_paper_source_stager(launcher, source)
-    assert first.returncode == 0, first.stderr.decode()
-    first_receipt = json.loads(first.stdout)
-    staged = Path(first_receipt["source_file_ref"])
-    first_inode = staged.stat().st_ino
-
-    second = _run_paper_source_stager(launcher, source)
-
-    assert second.returncode == 0, second.stderr.decode()
-    assert second.stderr == b""
-    assert second.stdout == first.stdout
-    assert staged.stat().st_ino == first_inode
-    assert staged.read_bytes() == source
-    assert list(staged.parent.glob(".*.tmp")) == []
-
-
-def test_paper_source_stage_concurrent_replay_publishes_one_complete_file(
-    tmp_path: Path,
-) -> None:
-    launcher, _repo = _build_paper_source_stager(tmp_path)
-    source = b"FACTOR_ID = 'concurrent-reviewed-source'\n"
-    processes = [
-        subprocess.Popen(
-            [str(launcher)],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-        )
-        for _ in range(6)
-    ]
-    for process in processes:
-        assert process.stdin is not None
-        process.stdin.write(source)
-        process.stdin.close()
-
-    results: list[tuple[int, bytes, bytes]] = []
-    for process in processes:
-        assert process.stdout is not None
-        assert process.stderr is not None
-        returncode = process.wait(timeout=10)
-        results.append((returncode, process.stdout.read(), process.stderr.read()))
-
-    assert {returncode for returncode, _stdout, _stderr in results} == {0}
-    assert {stderr for _returncode, _stdout, stderr in results} == {b""}
-    receipts = {stdout for _returncode, stdout, _stderr in results}
-    assert len(receipts) == 1
-    receipt = json.loads(receipts.pop())
-    staged = Path(receipt["source_file_ref"])
-    assert staged.read_bytes() == source
-    assert staged.stat().st_nlink == 1
-    assert sorted(path.name for path in staged.parent.iterdir()) == [staged.name]
-
-
-@pytest.mark.parametrize(
-    ("source", "expected_error"),
-    [
-        (b"", b"paper_source_stage_error=source_empty\n"),
-        (b"\xff\n", b"paper_source_stage_error=source_not_utf8\n"),
-        (b"def broken(:\n", b"paper_source_stage_error=source_not_python\n"),
-        (
-            b"value = 'embedded\\x00'\x00\n",
-            b"paper_source_stage_error=source_not_python\n",
-        ),
-    ],
-)
-def test_paper_source_stage_rejects_non_python_input_without_receipt(
-    tmp_path: Path,
-    source: bytes,
-    expected_error: bytes,
-) -> None:
-    launcher, repo = _build_paper_source_stager(tmp_path)
-
-    result = _run_paper_source_stager(launcher, source)
-
-    assert result.returncode == 2
-    assert result.stdout == b""
-    assert result.stderr == expected_error
-    assert not (repo / "data").exists()
-
-
-def test_paper_source_stage_rejects_arguments_without_reading_source(
-    tmp_path: Path,
-) -> None:
-    launcher, repo = _build_paper_source_stager(tmp_path)
-
-    result = _run_paper_source_stager(
-        launcher,
-        b"SECRET_SOURCE = True\n",
-        "--source",
-        "do-not-accept.py",
-    )
-
-    assert result.returncode == 2
-    assert result.stdout == b""
-    assert result.stderr == b"paper_source_stage_error=arguments_not_allowed\n"
-    assert not (repo / "data").exists()
-
-
-def test_paper_source_stage_rejects_source_larger_than_256_kib(
-    tmp_path: Path,
-) -> None:
-    launcher, repo = _build_paper_source_stager(tmp_path)
-    source = b"#" * (256 * 1024 + 1)
-
-    result = _run_paper_source_stager(launcher, source)
-
-    assert result.returncode == 2
-    assert result.stdout == b""
-    assert result.stderr == b"paper_source_stage_error=source_too_large\n"
-    assert not (repo / "data").exists()
-
-
-def test_paper_source_stage_rejects_symlink_at_content_address(
-    tmp_path: Path,
-) -> None:
-    launcher, repo = _build_paper_source_stager(tmp_path)
-    source = b"FACTOR_ID = 'must-not-follow-link'\n"
-    digest = hashlib.sha256(source).hexdigest()
-    sources = repo / "data" / "_runtime" / "factor-gate1" / "sources"
-    sources.mkdir(parents=True, mode=0o700)
-    (sources.parent).chmod(0o700)
-    sources.chmod(0o700)
-    victim = tmp_path / "victim.py"
-    victim.write_bytes(b"ORIGINAL = True\n")
-    staged = sources / f"source-{digest}.py"
-    staged.symlink_to(victim)
-
-    result = _run_paper_source_stager(launcher, source)
-
-    assert result.returncode == 2
-    assert result.stdout == b""
-    assert result.stderr == b"paper_source_stage_error=source_conflict\n"
-    assert victim.read_bytes() == b"ORIGINAL = True\n"
-    assert staged.is_symlink()
-
-
-def test_paper_source_stage_rejects_non_private_sources_directory(
-    tmp_path: Path,
-) -> None:
-    launcher, repo = _build_paper_source_stager(tmp_path)
-    gate = repo / "data" / "_runtime" / "factor-gate1"
-    gate.mkdir(parents=True, mode=0o700)
-    gate.chmod(0o700)
-    sources = gate / "sources"
-    sources.mkdir(mode=0o755)
-    sources.chmod(0o755)
-
-    result = _run_paper_source_stager(launcher, b"FACTOR_ID = 'unsafe-dir'\n")
-
-    assert result.returncode == 2
-    assert result.stdout == b""
-    assert result.stderr == b"paper_source_stage_error=runtime_directory_unsafe\n"
-    assert list(sources.iterdir()) == []
+PLATFORM_RUNTIME_SRC = REPO / "scripts" / "hermes" / "hqa-platform-runtime.py"
 
 
 _TEST_DATABASE_URL = "postgresql://unit:secret@127.0.0.1:5432/quantplatform"
 _EXACT_GATE_ARGS = [
     "hermes",
-    "paper-gate",
-    "show",
-    "--gate-id",
-    "paper-gate-1",
-    "--workspace-id",
-    "ws-local-main",
-    "--platform-session-id",
-    "platform-session-1",
+    "vertical-a",
+    "execute-from-hermes",
 ]
 
 
@@ -1462,25 +1151,7 @@ def _build_gate(
     stub.write_text(
         "#!/bin/bash\nprintf 'ARGV'\nfor a in \"$@\"; do printf '|%s' \"$a\"; done\n"
         "printf '\\n'\n"
-        'if [ "${1:-}" = hermes ] && [ "${2:-}" = paper-gate ]; then\n'
-        "  printf 'DBENV|%s|%s|%s|%s|%s\\n' "
-        '"${QS_DATABASE_ENABLED-unset}" '
-        '"${QS_DATABASE_AUTO_MIGRATE-unset}" '
-        '"${QS_DATABASE_CONNECT_TIMEOUT_SECONDS-unset}" '
-        '"${QS_DATABASE_URL-unset}" '
-        '"${QS_DATABASE_SECRET_SENTINEL-unset}"\n'
-        '  if [ "${3:-}" = attest-run ]; then\n'
-        "    printf 'HERMESENV|%s|%s|%s|%s|%s|%s\\n' "
-        '"${QS_HERMES_GATEWAY_ENABLED-unset}" '
-        '"${QS_HERMES_GATEWAY_BASE_URL-unset}" '
-        '"${QS_HERMES_GATEWAY_API_KEY_FILE-unset}" '
-        '"${OPENAI_API_KEY-unset}" '
-        '"${FUTU_API_SECRET-unset}" '
-        '"${QS_AGENT_V02_CANDIDATE_ENABLED-unset}"\n'
-        "  fi\n"
-        "  input=''\n  IFS= read -r input || true\n"
-        '  [ -z "$input" ] || printf \'STDIN|%s\\n\' "$input"\n'
-        'elif [ "${1:-}" = hermes ] && [ "${2:-}" = vertical-a ]; then\n'
+        'if [ "${1:-}" = hermes ] && [ "${2:-}" = vertical-a ]; then\n'
         "  printf 'VERTICALENV|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s\\n' "
         '"${QS_DATABASE_ENABLED-unset}" '
         '"${QS_DATABASE_AUTO_MIGRATE-unset}" '
@@ -1516,15 +1187,25 @@ def _build_gate(
         )
     env_file.write_text(runtime_env, encoding="utf-8")
     env_file.chmod(runtime_env_mode)
-    launcher = tmp_path / "hqa-paper-gate-show.py"
+    launcher = tmp_path / "hqa-platform-runtime.py"
     launcher.write_text(
-        PAPER_GATE_SHOW_SRC.read_text(encoding="utf-8").replace(
-            "__HQA_PLATFORM_DIR__", str(platform)
-        ),
+        PLATFORM_RUNTIME_SRC.read_text(encoding="utf-8")
+        .replace("__HQA_PLATFORM_DIR__", str(platform))
+        .replace("__HQA_REPO_DIR__", str(REPO)),
         encoding="utf-8",
     )
     launcher.chmod(0o755)
-    body = READONLY_SRC.read_text().replace("__HQA_PLATFORM_DIR__", str(platform))
+    curl_stub = tmp_path / "curl"
+    curl_stub.write_text(
+        "#!/bin/bash\nprintf 'CURL'\n"
+        "for a in \"$@\"; do printf '|%s' \"$a\"; done\nprintf '\\n'\n"
+    )
+    curl_stub.chmod(0o755)
+    body = (
+        READONLY_SRC.read_text()
+        .replace("__HQA_PLATFORM_DIR__", str(platform))
+        .replace("/usr/bin/curl", str(curl_stub))
+    )
     gate = tmp_path / "hqa-quant-readonly.sh"
     gate.write_text(body)
     gate.chmod(0o755)
@@ -1563,31 +1244,6 @@ def _run_gate(tmp_path, args, *, env=None):
             ],
             "ARGV|data|prices|--symbol|AAPL|--start|2026-01-01|--end|2026-07-10|--provider|futu",
         ),
-        (
-            ["paper", "account-show", "--account", "main", "--format", "json"],
-            "ARGV|paper|account-show|--account|main|--format|json",
-        ),
-        (
-            [
-                "hermes",
-                "paper-gate",
-                "show",
-                "--gate-id",
-                "paper-gate-1",
-                "--workspace-id",
-                "ws-local-main",
-                "--platform-session-id",
-                "platform-session-1",
-            ],
-            (
-                "ARGV|hermes|paper-gate|show\n"
-                "DBENV|true|false|7|"
-                f"{_TEST_DATABASE_URL}|unset\n"
-                'STDIN|{"gate_id":"paper-gate-1",'
-                '"platform_session_id":"platform-session-1",'
-                '"workspace_id":"ws-local-main"}'
-            ),
-        ),
     ],
 )
 def test_gate_allows_readonly_commands(tmp_path, args, expected_argv):
@@ -1597,32 +1253,16 @@ def test_gate_allows_readonly_commands(tmp_path, args, expected_argv):
     assert result.stdout.strip() == expected_argv
 
 
-def test_exact_gate_allows_context_colons_and_200_character_boundary(
-    tmp_path,
-) -> None:
-    workspace_id = "workspace:" + ("w" * 190)
-    platform_session_id = "session:" + ("s" * 192)
-    assert len(workspace_id) == 200
-    assert len(platform_session_id) == 200
-
+def test_gate_reads_default_paper_account_from_canonical_snapshot(tmp_path):
     result = _run_gate(
         tmp_path,
-        [
-            "hermes",
-            "paper-gate",
-            "show",
-            "--gate-id",
-            "paper-gate-1",
-            "--workspace-id",
-            workspace_id,
-            "--platform-session-id",
-            platform_session_id,
-        ],
+        ["paper", "account-show", "--account", "default", "--format", "json"],
     )
 
     assert result.returncode == 0, result.stderr
-    assert f'"workspace_id":"{workspace_id}"' in result.stdout
-    assert f'"platform_session_id":"{platform_session_id}"' in result.stdout
+    assert "CURL" in result.stdout
+    assert "http://127.0.0.1:8765/api/paper/account/snapshot" in result.stdout
+    assert "ARGV" not in result.stdout
 
 
 @pytest.mark.parametrize(
@@ -1630,6 +1270,7 @@ def test_exact_gate_allows_context_colons_and_200_character_boundary(
     [
         [],  # empty → refused
         ["paper", "rebalance"],  # write: mutates account
+        ["paper", "account-show", "--account", "main", "--format", "json"],
         ["paper", "run-sample"],  # write: runs a loop
         ["agent", "review", "--approve"],  # write: approval lock
         ["agent", "list-candidates"],  # generic evidence bypasses HQA Gate 1
@@ -1746,7 +1387,6 @@ def test_gate_source_declares_readonly_allowlist():
         '"data prices"',
         '"factor list"',
         '"paper account-show"',
-        '"hermes paper-gate show"',
     ):
         assert entry in body
     assert '"options daily-scan"' not in body
@@ -1754,9 +1394,10 @@ def test_gate_source_declares_readonly_allowlist():
     assert '"agent list-candidates"' not in body
 
 
-def _run_built_gate(gate: Path, *, env: dict[str, str] | None = None):
+def _run_built_runtime(runtime: Path, *, env: dict[str, str] | None = None):
     return subprocess.run(
-        ["bash", str(gate), *_EXACT_GATE_ARGS],
+        [str(runtime), *_EXACT_GATE_ARGS],
+        input="{}\n",
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
@@ -1764,10 +1405,11 @@ def _run_built_gate(gate: Path, *, env: dict[str, str] | None = None):
     )
 
 
-def test_exact_gate_loader_scrubs_inherited_database_env_and_forces_rails(
+def test_platform_runtime_scrubs_inherited_database_env_and_forces_rails(
     tmp_path,
 ) -> None:
-    gate = _build_gate(tmp_path)
+    _build_gate(tmp_path)
+    runtime = tmp_path / "hqa-platform-runtime.py"
     inherited = dict(
         os.environ,
         QS_DATABASE_AUTO_MIGRATE="true",
@@ -1777,65 +1419,11 @@ def test_exact_gate_loader_scrubs_inherited_database_env_and_forces_rails(
         QS_DATABASE_URL="postgresql://attacker:wrong@127.0.0.1:1/wrong",
     )
 
-    result = _run_built_gate(gate, env=inherited)
+    result = _run_built_runtime(runtime, env=inherited)
 
     assert result.returncode == 0, result.stderr
-    assert f"DBENV|true|false|7|{_TEST_DATABASE_URL}|unset" in result.stdout
-
-
-@pytest.mark.parametrize(
-    "operation",
-    ("attest-run", "register", "show", "complete", "list"),
-)
-def test_fixed_runtime_port_forwards_only_exact_paper_gate_operations(
-    tmp_path,
-    operation,
-) -> None:
-    _build_gate(
-        tmp_path,
-        runtime_env=(
-            "QS_DATABASE_ENABLED=true\n"
-            f"QS_DATABASE_URL={_TEST_DATABASE_URL}\n"
-            "QS_DATABASE_AUTO_MIGRATE=false\n"
-            "QS_HERMES_GATEWAY_ENABLED=true\n"
-            "QS_HERMES_GATEWAY_BASE_URL=http://127.0.0.1:8642\n"
-            "QS_HERMES_GATEWAY_API_KEY_FILE=/private/hermes-api-key\n"
-            "QS_AGENT_V02_CANDIDATE_ENABLED=true\n"
-        ),
-    )
-    launcher = tmp_path / "hqa-paper-gate-show.py"
-    inherited = dict(
-        os.environ,
-        OPENAI_API_KEY="must-not-cross",
-        FUTU_API_SECRET="must-not-cross",
-        QS_AGENT_V02_CANDIDATE_ENABLED="attacker-value",
-        QS_DATABASE_URL="postgresql://attacker:wrong@127.0.0.1:1/wrong",
-        QS_HERMES_GATEWAY_BASE_URL="http://attacker.invalid",
-    )
-    request = '{"operation":"fixed-runtime-port-test"}\n'
-
-    result = subprocess.run(
-        [str(launcher), "hermes", "paper-gate", operation],
-        input=request,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        env=inherited,
-    )
-
-    assert result.returncode == 0, result.stderr
-    assert f"ARGV|hermes|paper-gate|{operation}" in result.stdout
-    assert f"DBENV|true|false|unset|{_TEST_DATABASE_URL}|unset" in result.stdout
-    if operation == "attest-run":
-        assert (
-            "HERMESENV|true|http://127.0.0.1:8642|"
-            "/private/hermes-api-key|unset|unset|unset"
-        ) in result.stdout
-    else:
-        assert "HERMESENV" not in result.stdout
-    assert "STDIN|" + request.strip() in result.stdout
+    assert "VERTICALENV|true|false" in result.stdout
     assert "must-not-cross" not in result.stdout + result.stderr
-    assert "attacker.invalid" not in result.stdout + result.stderr
 
 
 def test_fixed_runtime_port_vertical_a_loads_only_bounded_backend_profile(
@@ -1861,7 +1449,7 @@ def test_fixed_runtime_port_vertical_a_loads_only_bounded_backend_profile(
             "FUTU_API_SECRET=backend-provider-secret-must-not-load\n"
         ),
     )
-    launcher = tmp_path / "hqa-paper-gate-show.py"
+    launcher = tmp_path / "hqa-platform-runtime.py"
     inherited = dict(
         os.environ,
         HERMES_PLATFORM_COMMAND_ID="command-one",
@@ -1897,6 +1485,128 @@ def test_fixed_runtime_port_vertical_a_loads_only_bounded_backend_profile(
     assert "backend-provider-secret" not in result.stdout + result.stderr
 
 
+def test_fixed_runtime_chat_research_uses_platform_python_cwd_and_data_once(
+    tmp_path,
+) -> None:
+    data_root = tmp_path / "platform-data"
+    data_root.mkdir()
+    platform_python = Path(sys.executable).resolve()
+    _build_gate(
+        tmp_path,
+        runtime_env=(
+            "QS_DATABASE_ENABLED=true\n"
+            f"QS_DATABASE_URL={_TEST_DATABASE_URL}\n"
+            "QS_DATABASE_AUTO_MIGRATE=false\n"
+            f"QS_DATA_DIR={data_root}\n"
+            f"QS_QUANT_BACKEND_PYTHON={platform_python}\n"
+        ),
+    )
+    platform = tmp_path / "platform"
+    package = platform / "src/quant_system"
+    package.mkdir(parents=True)
+    (package / "__init__.py").write_text("", encoding="utf-8")
+    (package / "assistant_remote_cli.py").write_text(
+        """from __future__ import annotations
+import json, os, sys
+from pathlib import Path
+
+payload = json.load(sys.stdin)
+root = Path(os.environ['QS_DATA_DIR'])
+state_path = root / 'chat-platform-stub.json'
+state = json.loads(state_path.read_text()) if state_path.exists() else {'operations': []}
+if payload['operation_id'] not in state['operations']:
+    state['operations'].append(payload['operation_id'])
+state.update({
+    'cwd': str(Path.cwd()),
+    'python': list(sys.version_info[:2]),
+    'data_root': str(root),
+    'live': os.environ['QS_LIVE_TRADING_ENABLED'],
+})
+state_path.write_text(json.dumps(state, sort_keys=True))
+job_key = 'assistant-remote:' + payload['operation_id']
+provenance = {
+    'operation_id': payload['operation_id'],
+    'material_digest': payload['material_digest'],
+    'job_id': 'job-physical-chat',
+    'job_key': job_key,
+}
+document = {
+    'contract': 'hqa.assistant_remote_research/v1',
+    'operation_id': payload['operation_id'],
+    'material_digest': payload['material_digest'],
+    'request_id': 'request-physical-chat',
+    'job_id': 'job-physical-chat',
+    'job_key': job_key,
+    'command_id': payload['command_id'],
+    'platform_session_id': payload['platform_session_id'],
+    'hermes_session_id': payload['hermes_session_id'],
+    'hermes_run_id': payload['hermes_run_id'],
+    'status': 'queued',
+    'terminal': False,
+    'outcome': 'queued',
+    'result_reply': {
+        'status': 'queued',
+        'code': 'research_queued',
+        'message': 'Research request queued.',
+        'provenance': provenance,
+    },
+    'evidence': None,
+}
+print(json.dumps(document, sort_keys=True))
+""",
+        encoding="utf-8",
+    )
+    material = json.dumps(
+        {
+            "contract": "hqa.chat_research_material/v1",
+            "status": "material_ready",
+            "note": "Research a five-day reversal factor",
+            "formula": "score = -return_5d",
+            "universe": ["SPY", "QQQ"],
+            "missing_fields": [],
+        }
+    )
+    base_env = {
+        **os.environ,
+        "HERMES_PLATFORM_COMMAND_ID": "command-physical-one",
+        "HERMES_PLATFORM_SESSION_ID": "platform-physical",
+        "HERMES_PLATFORM_MANAGED_SESSION_ID": "hermes-physical",
+        "HERMES_PLATFORM_RUN_ID": "run-physical-one",
+    }
+    runtime = tmp_path / "hqa-platform-runtime.py"
+
+    first = subprocess.run(
+        [str(runtime), "chat-research"],
+        input=material,
+        env=base_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    second = subprocess.run(
+        [str(runtime), "chat-research"],
+        input=material,
+        env={
+            **base_env,
+            "HERMES_PLATFORM_COMMAND_ID": "command-physical-two",
+            "HERMES_PLATFORM_RUN_ID": "run-physical-two",
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert first.returncode == second.returncode == 0, first.stderr + second.stderr
+    assert json.loads(first.stdout)["status"] == "queued"
+    assert json.loads(second.stdout)["status"] == "queued"
+    receipt = json.loads((data_root / "chat-platform-stub.json").read_text())
+    assert receipt["operations"] and len(receipt["operations"]) == 1
+    assert receipt["cwd"] == str(platform)
+    assert receipt["python"] == [3, 11]
+    assert receipt["data_root"] == str(data_root)
+    assert receipt["live"] == "false"
+
+
 @pytest.mark.parametrize(
     "arguments",
     [
@@ -1911,7 +1621,7 @@ def test_fixed_runtime_port_refuses_non_exact_argv_without_exec(
     arguments,
 ) -> None:
     _build_gate(tmp_path)
-    launcher = tmp_path / "hqa-paper-gate-show.py"
+    launcher = tmp_path / "hqa-platform-runtime.py"
 
     result = subprocess.run(
         [str(launcher), *arguments],
@@ -1928,10 +1638,10 @@ def test_fixed_runtime_port_refuses_non_exact_argv_without_exec(
 
 def test_fixed_runtime_port_rejects_oversized_stdin_before_exec(tmp_path) -> None:
     _build_gate(tmp_path)
-    launcher = tmp_path / "hqa-paper-gate-show.py"
+    launcher = tmp_path / "hqa-platform-runtime.py"
 
     result = subprocess.run(
-        [str(launcher), "hermes", "paper-gate", "register"],
+        [str(launcher), "hermes", "vertical-a", "execute-from-hermes"],
         input="x" * (256 * 1024 + 1),
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -1939,7 +1649,7 @@ def test_fixed_runtime_port_rejects_oversized_stdin_before_exec(tmp_path) -> Non
     )
 
     assert result.returncode == 78
-    assert "paper_gate_env_error=request_too_large" in result.stderr
+    assert "platform_runtime_error=request_too_large" in result.stderr
     assert "ARGV" not in result.stdout
 
 
@@ -1954,12 +1664,13 @@ def test_fixed_runtime_port_rejects_oversized_stdin_before_exec(tmp_path) -> Non
         ("auto_migrate", "database_auto_migrate_forbidden"),
     ],
 )
-def test_exact_gate_loader_fails_closed_for_untrusted_runtime_env(
+def test_platform_runtime_fails_closed_for_untrusted_runtime_env(
     tmp_path,
     mutation,
     expected_error,
 ) -> None:
-    gate = _build_gate(tmp_path)
+    _build_gate(tmp_path)
+    runtime = tmp_path / "hqa-platform-runtime.py"
     env_file = tmp_path / "platform" / "data" / "_runtime" / "agent-v0.2-backend.env"
     if mutation == "missing":
         env_file.unlink()
@@ -1988,17 +1699,17 @@ def test_exact_gate_loader_fails_closed_for_untrusted_runtime_env(
             "QS_DATABASE_AUTO_MIGRATE=true\n",
             encoding="utf-8",
         )
-    result = _run_built_gate(gate)
+    result = _run_built_runtime(runtime)
 
     assert result.returncode == 78
-    assert f"paper_gate_env_error={expected_error}" in result.stderr
+    assert f"platform_runtime_error={expected_error}" in result.stderr
     assert "ARGV" not in result.stdout
     assert _TEST_DATABASE_URL not in result.stderr
 
 
-def test_exact_gate_loader_never_evaluates_runtime_shell_syntax(tmp_path) -> None:
+def test_platform_runtime_never_evaluates_runtime_shell_syntax(tmp_path) -> None:
     sentinel = tmp_path / "shell-code-executed"
-    gate = _build_gate(
+    _build_gate(
         tmp_path,
         runtime_env=(
             "QS_DATABASE_ENABLED=true\n"
@@ -2008,17 +1719,17 @@ def test_exact_gate_loader_never_evaluates_runtime_shell_syntax(tmp_path) -> Non
         ),
     )
 
-    result = _run_built_gate(gate)
+    result = _run_built_runtime(tmp_path / "hqa-platform-runtime.py")
 
     assert result.returncode == 78
-    assert "paper_gate_env_error=database_url_shell_syntax_forbidden" in result.stderr
+    assert "platform_runtime_error=database_url_shell_syntax_forbidden" in result.stderr
     assert not sentinel.exists()
     assert "ARGV" not in result.stdout
 
 
-def test_install_deploys_private_exact_gate_env_launcher(tmp_path) -> None:
+def test_install_deploys_private_platform_runtime_launcher(tmp_path) -> None:
     scripts_dest = _install(tmp_path)
-    launcher = scripts_dest / "hqa-paper-gate-show.py"
+    launcher = scripts_dest / "hqa-platform-runtime.py"
 
     assert launcher.is_file()
     assert not launcher.is_symlink()
@@ -2028,36 +1739,14 @@ def test_install_deploys_private_exact_gate_env_launcher(tmp_path) -> None:
     assert "source " not in body
     assert "QS_DATABASE_AUTO_MIGRATE" in body
     assert "agent-v0.2-backend.env" in body
-    assert "hqa-paper-gate-show.py" in (
-        scripts_dest / "hqa-quant-readonly.sh"
-    ).read_text(encoding="utf-8")
-
-
-def test_install_deploys_private_paper_source_stager(tmp_path) -> None:
-    scripts_dest = _install(tmp_path)
-    launcher = scripts_dest / "hqa-paper-source-stage.py"
-
-    assert launcher.is_file()
-    assert not launcher.is_symlink()
-    assert launcher.stat().st_mode & 0o777 == 0o700
-    body = launcher.read_text(encoding="utf-8")
-    assert body.startswith("#!/usr/bin/python3\n")
-    assert "__HQA_REPO_DIR__" not in body
-    assert "__HQA_PLATFORM_DIR__" not in body
-    assert "__HERMES_SCRIPTS_DIR__" not in body
-    assert str(REPO) in body
+    assert str(launcher) in (scripts_dest / "hqa-options-research.sh").read_text(
+        encoding="utf-8"
+    )
 
 
 # --- D-25 HQA skill card ----------------------------------------------------
 
 SKILL_SRC = REPO / "skills" / "hermes" / "hqa-quant" / "SKILL.md"
-# The read-write CLIs the card documents; every `-m hqa.<mod>` template must
-# name one of these (guards against invented modules).
-_WRITE_PATH_MODULES = (
-    "hqa.factor_repro_cli",
-    "hqa.paper_research_cli",
-    "hqa.review_cli",
-)
 # Platform read-only subcommands baked into the gate allowlist (Task L1). Any
 # gate template in the card must forward one of these — no invented commands.
 _READONLY_SUBCOMMANDS = (
@@ -2066,7 +1755,7 @@ _READONLY_SUBCOMMANDS = (
     "data prices",
     "factor list",
     "paper account-show",
-    "hermes paper-gate show",
+    "book",
 )
 
 
@@ -2085,62 +1774,7 @@ def test_install_deploys_skill_card_with_substitution(tmp_path):
     assert str(scripts_dest / "hqa-portfolio-risk.sh") in body
     assert str(scripts_dest / "hqa-prediction.sh") in body
     assert str(scripts_dest / "hqa-opportunities.sh") in body
-    assert str(scripts_dest / "hqa-factor-repro.sh") in body
-
-
-def test_install_deploys_v3_research_authority_skill_and_wrapper(tmp_path) -> None:
-    scripts_dest = _install(tmp_path)
-    wrapper = scripts_dest / "hqa-research-task.sh"
-    skill = scripts_dest.parent / "skills" / "hqa-research-task" / "SKILL.md"
-
-    assert wrapper.is_file()
-    assert wrapper.stat().st_mode & 0o111
-    assert skill.is_file()
-    body = skill.read_text(encoding="utf-8")
-    assert str(wrapper) in body
-    assert "__HERMES_SCRIPTS_DIR__" not in body
-    assert "__HQA_REPO_DIR__" not in body
-
-
-def test_installed_wrapper_freezes_canonical_v3_authority_environment(
-    tmp_path,
-) -> None:
-    scripts_dest = _install(tmp_path)
-    wrapper = scripts_dest / "hqa-research-task.sh"
-    stub_dir = tmp_path / "stub-bin"
-    stub_dir.mkdir()
-    stub = stub_dir / "python3"
-    stub.write_text(
-        "#!/bin/bash\n"
-        "printf '%s\\n' \"$HQA_INTENT_PAYLOAD_DIR\"\n"
-        "printf '%s\\n' \"$HQA_WORKFLOW_AUTHORITY_DIR\"\n"
-        "printf '%s\\n' \"$HQA_INTENT_PAYLOAD_CRYPTO_HELPER\"\n"
-        "printf '%s\\n' \"$HQA_WORKFLOW_OWNER_USER_ID\"\n",
-        encoding="utf-8",
-    )
-    stub.chmod(0o700)
-
-    result = subprocess.run(
-        [str(wrapper), "audit"],
-        env=dict(
-            os.environ,
-            PATH=f"{stub_dir}:/usr/bin:/bin",
-            HQA_INTENT_PAYLOAD_DIR="/tmp/escaped-intent",
-            HQA_WORKFLOW_AUTHORITY_DIR="/tmp/escaped-workflow",
-            HQA_INTENT_PAYLOAD_CRYPTO_HELPER="/tmp/escaped-helper",
-            HQA_WORKFLOW_OWNER_USER_ID="escaped-owner",
-        ),
-        capture_output=True,
-        text=True,
-    )
-
-    assert result.returncode == 0, result.stderr
-    assert result.stdout.splitlines() == [
-        str(REPO / "data" / "_runtime" / "intent-payloads-v2"),
-        str(REPO / "data" / "_runtime" / "workflow-authority-v2"),
-        str(scripts_dest.parent / "bin" / "hqa-intent-payload-crypto"),
-        "local-owner-v1",
-    ]
+    assert str(scripts_dest / "hqa-paper-research.sh") in body
 
 
 def test_skill_card_frontmatter_mirrors_hermes_contract():
@@ -2157,60 +1791,57 @@ def test_skill_card_frontmatter_mirrors_hermes_contract():
     assert re.search(r"tags:\s*\[.*\bhqa\b.*\]", front)
 
 
-def test_installed_skill_documents_exact_gate2_cas_command(tmp_path) -> None:
+def test_installed_skill_fails_closed_on_unbacked_market_claims(tmp_path) -> None:
     scripts_dest = _install(tmp_path)
-    body = (scripts_dest.parent / "skills" / "hqa-quant" / "SKILL.md").read_text()
-    assert "version: 1.19.0" in body
-    assert "--expected-source-digest <reviewed-source-sha256>" in body
-    assert '--confirmation-note "<formula-and-translation-review>"' in body
-    assert (
-        "approve --candidate-id <id> --expected-digest <sha256> "
-        '--expected-status pending --note "<translation-review>"'
-    ) in body
-    assert "never refetch" in body.lower()
-    # Source card must match the installed card for the Gate 2 surface.
     source = SKILL_SRC.read_text(encoding="utf-8")
-    assert "version: 1.19.0" in source
-    assert (
-        "approve --candidate-id <id> --expected-digest <sha256> "
-        '--expected-status pending --note "<translation-review>"'
-    ) in source
-    assert "never refetch" in source.lower()
+    installed = (
+        scripts_dest.parent / "skills" / "hqa-quant" / "SKILL.md"
+    ).read_text(encoding="utf-8")
+
+    for body in (source, installed):
+        normalized = " ".join(body.split())
+        assert "version: 1.22.0" in body
+        assert "Never invent GEX, call/put walls" in normalized
+        assert "FVG, VWAP, PMH/PML, BOS/CHoCH" in normalized
+        assert "say `unavailable / 不可计算`" in normalized
+        assert "named local artifact or a read-only wrapper receipt" in normalized
+        assert "Do not install or call third-party skills/APIs" in normalized
+        for forbidden in (
+            "quantbuddy.cn",
+            "Quiver",
+            "Indicator MCP",
+            "QuantMind",
+            "yfinance-as-authority",
+        ):
+            assert forbidden in normalized
+        assert "Full options scans remain page/cron-owned. Chat reads artifacts." in normalized
+        assert "__HQA_REPO_DIR__" not in installed
+        assert "__HERMES_SCRIPTS_DIR__" not in installed
 
 
-def test_skill_uses_exact_candidate_backtest_and_unambiguous_platform_commands(
-    tmp_path,
-) -> None:
-    source = SKILL_SRC.read_text(encoding="utf-8")
-    assert "version: 1.19.0" in source
-    assert ("backtest --candidate-id <id> --expected-digest <sha256>") in source
-    assert "backtest --factor-id" not in source
-    for operation in ("propose", "list", "detail", "approve", "backtest", "promote"):
-        assert f"__HERMES_SCRIPTS_DIR__/hqa-factor-repro.sh {operation}" in source
-    assert "python3 -m hqa.factor_repro_cli" not in source
-    assert "--final-backtest-receipt <backtest-id>" in source
-    assert (
-        "__HQA_PLATFORM_DIR__/ai-quant/bin/quant-system agent promote-candidate"
-        not in source
-    )
-
+def test_installed_skill_documents_registered_factor_bridge(tmp_path) -> None:
     scripts_dest = _install(tmp_path)
     installed = (scripts_dest.parent / "skills" / "hqa-quant" / "SKILL.md").read_text(
         encoding="utf-8"
     )
-    assert "version: 1.19.0" in installed
-    for operation in ("propose", "list", "detail", "approve", "backtest", "promote"):
-        assert f"{scripts_dest / 'hqa-factor-repro.sh'} {operation}" in installed
-    assert "python3 -m hqa.factor_repro_cli" not in installed
-    assert "__HQA_PLATFORM_DIR__" not in installed
+    source = SKILL_SRC.read_text(encoding="utf-8")
+
+    for body in (source, installed):
+        normalized = " ".join(body.split())
+        assert "verify-from-registered <factor_id> <SYMBOL,SYMBOL,...>" in normalized
+        assert "generates both raw engine receipts" in normalized
+        assert "registered source digest" in normalized
+        assert "DSR, correlation and cost gates" in normalized
+        assert "never auto-hangs" in normalized
+        assert "digest-bound action in `/library`" in normalized
 
 
-def test_skill_routes_paper_research_through_verified_reproducibility_intake(
+def test_skill_routes_paper_research_through_managed_same_chat_material(
     tmp_path,
 ) -> None:
-    def assert_intake_contract(body: str) -> None:
+    def assert_contract(body: str) -> None:
         front = body.split("---", 2)[1].lower()
-        contract = " ".join(body.split())
+        normalized = " ".join(body.split())
         for trigger in (
             "paper",
             "literature",
@@ -2220,138 +1851,124 @@ def test_skill_routes_paper_research_through_verified_reproducibility_intake(
             "因子",
         ):
             assert trigger in front
-        assert "version: 1.19.0" in contract
+        assert "hqa.chat_research_material/v1" in normalized
+        assert "needs_input" in normalized
+        assert "material_ready" in normalized
+        assert "executable formula or deterministic rule" in normalized
+        assert "explicit ordered universe" in normalized
+        assert "performs zero Platform calls" in normalized
+        assert "enqueues exactly once" in normalized
+        assert "Same-chat research and automatic simulated operation" in normalized
+        assert 'result_reply.code:"paper_running"' in normalized
+        assert "research_formula_unsupported" in normalized
+        assert "RD-Agent does not rewrite the supplied formula" in normalized
+        assert "call the actual `web_search` tool" not in normalized
+        assert "hqa-paper-research.sh <operation>" not in normalized
 
-        search_at = contract.index("call the actual `web_search` tool")
-        extract_at = contract.index("call `web_extract`")
-        decision_at = contract.index("Make the reproducibility decision")
-        workflow_at = contract.index("Only after this intake passes")
-        assert search_at < extract_at < decision_at < workflow_at
-
-        assert "canonical title plus a DOI or arXiv identifier" in contract
-        assert "primary publisher, DOI, or arXiv source" in contract
-        assert "An exact unique primary-source match is verified" in contract
-        assert "If search fails" in contract
-        assert "report the intake as `BLOCKED` and stop" in contract
-        assert (
-            "A terminal command (`curl`, `urllib`, or an arXiv API), browser "
-            "navigation, provider-internal browsing, or a remembered identifier "
-            "never satisfies this step"
-        ) in contract
-        assert (
-            "actual `web_search` result with `success=true`" in contract
-        )
-        assert (
-            "self-check the current turn's tool history" in contract
-        )
-        assert "requires successfully extracted usable full-text bytes" in contract
-        assert "abstract-only response is insufficient" in contract
-        assert (
-            "report `BLOCKED` and stop before making a reproducibility decision"
-            in contract
-        )
-        assert "formula or deterministic rules" in contract
-        assert "input/data definitions" in contract
-        assert "honestly summarize what the paper does and stop" in contract
-        assert (
-            "Do not call `prepare-intent`, create `research_start`, or run any "
-            "backtest"
-        ) in contract
-        assert (
-            "ask the user for an explicit non-empty ordered `universe`" in contract
-        )
-        assert (
-            "Never guess, infer, sort, deduplicate, or substitute that universe"
-            in contract
-        )
-        assert "Never install PDF dependencies into system/global Python" in contract
-        assert "`uv pip install --system`" in contract
-        assert (
-            "task-scoped temporary directory with its own isolated `.venv`" in contract
-        )
-
-    source = SKILL_SRC.read_text(encoding="utf-8")
-    assert_intake_contract(source)
-
-    scripts_dest = _install(tmp_path)
-    installed = (scripts_dest.parent / "skills" / "hqa-quant" / "SKILL.md").read_text(
-        encoding="utf-8"
-    )
-    assert_intake_contract(installed)
+    assert_contract(SKILL_SRC.read_text(encoding="utf-8"))
+    installed = (
+        _install(tmp_path).parent / "skills" / "hqa-quant" / "SKILL.md"
+    ).read_text(encoding="utf-8")
+    assert_contract(installed)
 
 
-def test_skill_routes_natural_language_papers_through_two_attempt_coordinator(
+def test_installed_wrapper_exposes_only_same_chat_and_registered_bridge(
     tmp_path,
 ) -> None:
-    source = SKILL_SRC.read_text(encoding="utf-8")
-    assert "__HERMES_SCRIPTS_DIR__/hqa-paper-research.sh <operation>" in source
-    for operation in (
-        "prepare-intent",
-        "start-plan",
-        "confirm-plan",
-        "open-gate1",
-        "open-gate2",
-        "open-gate3",
-        "complete-after-human-commit",
-    ):
-        assert f"`{operation}`" in source
-    assert "Attempt 1" in source
-    assert "Attempt 2" in source
-    assert "--provider futu --final" in source
-    assert "creates zero orders" in source
-    assert "must not type or run that commit" in source
-    assert "paper_research_platform_outcome_unknown" in source
-    assert "**next managed Hermes turn**" in source
-    assert "subject_command_id" in source
-    assert "subject_hermes_run_id" in source
-    assert "`research_start`" in source
-    assert "`research_continue`" in source
-    assert "paper_title:<exact title>" in source
-    assert "universe:[<ordered symbols>]" in source
-    assert "research_claim_digest" in source
-    assert "must not send `paper_title` or `universe` again" in source
-    assert "research-claim:sha256:<research_claim_digest>" in source
-    assert "claimless Task can never acquire a claim on a later Attempt" in source
-    assert "produce a different digest at `prepare-intent`" in source
-    assert "verbatim" in source and "current user message" in source
-    assert "never argv, environment" in source
-    assert "stdout never contains" in source
-    assert "does not create a Task/Attempt" in source
-    assert "old Platform `StartResearch` / `ContinueResearch` path" in source
-    assert "`hqa-research-task`" in source
-    assert "Never self-report those derived references in JSON." in source
-    assert "intent_expires_at, command_id, hermes_run_id, hqa_run_ref" not in source
-
     scripts_dest = _install(tmp_path)
     wrapper = scripts_dest / "hqa-paper-research.sh"
     installed = (scripts_dest.parent / "skills" / "hqa-quant" / "SKILL.md").read_text(
         encoding="utf-8"
     )
-    assert wrapper.is_file()
+    body = wrapper.read_text(encoding="utf-8")
+
     assert wrapper.stat().st_mode & 0o111
-    wrapper_body = wrapper.read_text(encoding="utf-8")
-    assert "prepare-intent|start-plan" in wrapper_body
-    assert (
-        f'HQA_PAPER_GATE_PORT_BIN="{scripts_dest / "hqa-paper-gate-show.py"}"'
-        in wrapper_body
-    )
-    assert "unset PYTHONPATH PYTHONHOME PYTHONSTARTUP PYTHONINSPECT" in wrapper_body
-    assert "export PYTHONNOUSERSITE=1" in wrapper_body
-    assert "exec /usr/bin/python3 -s -m hqa.paper_research_cli" in wrapper_body
+    assert "chat-research" in body
+    assert "verify-from-registered" in body
+    assert "hqa-platform-runtime.py" in body
+    assert "unset PYTHONPATH PYTHONHOME PYTHONSTARTUP PYTHONINSPECT" in body
     assert str(wrapper) in installed
     assert "__HERMES_SCRIPTS_DIR__" not in installed
-    assert "**next managed Hermes turn**" in installed
-    assert "Each `prepare-intent` call is the sole" in installed
-    assert 'kind:"research_start"' in installed
-    assert 'kind:"research_continue"' in installed
-    assert "paper_title:<exact title>" in installed
-    assert "universe:[<ordered symbols>]" in installed
-    assert "research_claim_digest" in installed
-    assert "must not send `paper_title` or `universe` again" in installed
-    assert "research-claim:sha256:<research_claim_digest>" in installed
-    assert "produce a different digest at `prepare-intent`" in installed
-    assert "subject_run_attestation_ref" in installed
-    assert "final_backtest_receipt_digest" in installed
+
+
+def test_skill_installs_same_chat_verified_candidate_contract(tmp_path) -> None:
+    def assert_contract(body: str) -> None:
+        normalized = " ".join(body.split())
+        assert "hqa-paper-research.sh chat-research" in normalized
+        assert "same managed Hermes Run" in normalized
+        assert "hqa.chat_research_material/v1" in normalized
+        assert "Command and Run IDs are attempt provenance only" in normalized
+        assert "preserve the ordered universe" in normalized
+        assert "needs_input" in normalized
+        assert "outcome_unknown" in normalized
+        assert "candidate that passes the DSR, correlation, cost and available-cash checks" in normalized
+        assert "one $10,000 sleeve" in normalized
+        assert "paper_activation_failed:<reason>" in normalized
+        assert "verify-from-registered" in normalized
+        assert "never auto-hangs" in normalized
+        assert "need no second approval" in normalized
+
+    assert_contract(SKILL_SRC.read_text(encoding="utf-8"))
+
+    platform = tmp_path / "platform"
+    data_root = platform / "data-root"
+    data_root.mkdir(parents=True)
+    runtime_env = platform / "data/_runtime/agent-v0.2-backend.env"
+    runtime_env.parent.mkdir(parents=True)
+    runtime_env.write_text(
+        "QS_DATABASE_ENABLED=true\n"
+        f"QS_DATABASE_URL={_TEST_DATABASE_URL}\n"
+        "QS_DATABASE_AUTO_MIGRATE=false\n"
+        f"QS_DATA_DIR={data_root}\n"
+        f"QS_QUANT_BACKEND_PYTHON={Path(sys.executable).resolve()}\n",
+        encoding="utf-8",
+    )
+    runtime_env.chmod(0o600)
+    scripts_dest = _install(tmp_path, platform_dir=platform)
+    installed_skill = (
+        scripts_dest.parent / "skills" / "hqa-quant" / "SKILL.md"
+    ).read_text(encoding="utf-8")
+    assert_contract(installed_skill)
+    wrapper_path = scripts_dest / "hqa-paper-research.sh"
+    wrapper = wrapper_path.read_text(encoding="utf-8")
+    assert "chat-research" in wrapper
+    assert "hqa-platform-runtime.py\" chat-research" in wrapper
+    assert "exec /usr/bin/python3" not in wrapper
+    assert "verify-from-registered" in wrapper
+    assert "hqa-platform-runtime.py" in wrapper
+
+    selectors = {
+        "command_id": "command-install-chat-1",
+        "platform_session_id": "platform-session-install-1",
+        "hermes_session_id": "hermes-session-install-1",
+        "hermes_run_id": "hermes-run-install-1",
+    }
+    result = subprocess.run(
+        [str(wrapper_path), "chat-research"],
+        input=json.dumps(
+            {
+                "contract": "hqa.chat_research_material/v1",
+                "status": "needs_input",
+                "note": "",
+                "formula": "",
+                "universe": [],
+                "missing_fields": ["note", "formula", "universe"],
+            }
+        ),
+        env={
+            **os.environ,
+            "HERMES_PLATFORM_COMMAND_ID": selectors["command_id"],
+            "HERMES_PLATFORM_SESSION_ID": selectors["platform_session_id"],
+            "HERMES_PLATFORM_MANAGED_SESSION_ID": selectors["hermes_session_id"],
+            "HERMES_PLATFORM_RUN_ID": selectors["hermes_run_id"],
+        },
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    receipt = json.loads(result.stdout)
+    assert receipt["status"] == "needs_input"
 
 
 def test_skill_routes_natural_language_options_through_exact_managed_run(
@@ -2384,7 +2001,7 @@ def test_skill_routes_natural_language_options_through_exact_managed_run(
     assert "unset PYTHONPATH PYTHONHOME PYTHONSTARTUP PYTHONINSPECT" in body
     assert "export PYTHONNOUSERSITE=1" in body
     assert "exec /usr/bin/python3 -s" in body
-    assert str(scripts_dest / "hqa-paper-gate-show.py") in body
+    assert str(scripts_dest / "hqa-platform-runtime.py") in body
     assert "quant-system" not in body
     assert "__HQA_PLATFORM_DIR__" not in body
     assert str(wrapper) in installed
@@ -2396,11 +2013,22 @@ def test_skill_card_uses_unified_paper_snapshot_json_contract():
     assert "paper account-show --account default --format json" in body
 
 
+def test_skill_card_prioritizes_platform_paper_account_for_user_portfolio() -> None:
+    body = SKILL_SRC.read_text(encoding="utf-8")
+
+    assert "Current-account source precedence" in body
+    assert "我的持仓" in body
+    assert "Platform `default` paper account" in body
+    assert "only when the user explicitly asks for Longbridge" in body
+    assert "base_currency" in body
+    assert "cash_infos" in body
+
+
 def test_skill_card_documents_strict_portfolio_risk_v2() -> None:
     body = SKILL_SRC.read_text(encoding="utf-8")
     lower = body.lower()
 
-    assert "version: 1.19.0" in body
+    assert "version: 1.22.0" in body
     assert "__HERMES_SCRIPTS_DIR__/hqa-portfolio-risk.sh" in body
     assert "logs/portfolio_risk.jsonl" in body
     assert "current snapshot" in lower
@@ -2416,7 +2044,7 @@ def test_skill_card_documents_prediction_ledger_contract() -> None:
     body = SKILL_SRC.read_text(encoding="utf-8")
     lower = body.lower()
 
-    assert "version: 1.19.0" in body
+    assert "version: 1.22.0" in body
     assert "__HERMES_SCRIPTS_DIR__/hqa-prediction.sh" in body
     assert "create" in lower and "list" in lower and "reconcile" in lower
     assert "predictions/entries.jsonl" in body
@@ -2430,7 +2058,7 @@ def test_skill_card_documents_market_foresight_and_artifact_shelf() -> None:
     body = SKILL_SRC.read_text(encoding="utf-8")
     lower = body.lower()
 
-    assert "version: 1.19.0" in body
+    assert "version: 1.22.0" in body
     assert "__HERMES_SCRIPTS_DIR__/hqa-market-foresight.sh" in body
     assert "__HERMES_SCRIPTS_DIR__/hqa-artifacts.sh" in body
     assert "artifacts/hermes-feed/manifest.v1.json" in body
@@ -2443,7 +2071,7 @@ def test_skill_card_documents_opportunity_ledger_contract() -> None:
     body = SKILL_SRC.read_text(encoding="utf-8")
     lower = body.lower()
 
-    assert "version: 1.19.0" in body
+    assert "version: 1.22.0" in body
     assert "__HERMES_SCRIPTS_DIR__/hqa-opportunities.sh" in body
     assert "opportunities/entries.jsonl" in body
     assert "sync-signals" in lower and "record-action" in lower
@@ -2457,7 +2085,7 @@ def test_skill_card_documents_full_9h_automation_contract() -> None:
     body = SKILL_SRC.read_text(encoding="utf-8")
     lower = body.lower()
 
-    assert "version: 1.19.0" in body
+    assert "version: 1.22.0" in body
     for wrapper in (
         "hqa-full-9h-daily-close.sh",
         "hqa-full-9h-freshness.sh",
@@ -2518,13 +2146,12 @@ def test_skill_card_has_no_compound_operators_on_gate_lines():
             assert "$(" not in cell, f"cmd-subst breaks allowlist: {ln!r}"
 
 
-def test_skill_card_write_templates_name_real_modules():
-    # Read-write op templates must invoke real hqa modules via `python3 -m`.
+def test_skill_card_write_templates_use_installed_bounded_wrappers():
     body = SKILL_SRC.read_text(encoding="utf-8")
-    module_hits = re.findall(r"python3 -m (hqa\.[\w_]+)", body)
-    assert module_hits, "no `python3 -m hqa.<mod>` write templates found"
-    for mod in module_hits:
-        assert mod in _WRITE_PATH_MODULES, f"unknown/invented module: {mod}"
+    assert "__HERMES_SCRIPTS_DIR__/hqa-paper-research.sh chat-research" in body
+    assert "hqa-paper-research.sh verify-from-registered" in body
+    assert "python3 -m hqa.factor_repro_cli" not in body
+    assert "quant-system agent promote-candidate" not in body
 
 
 def test_skill_card_covers_required_sections():
@@ -2552,6 +2179,15 @@ def test_skill_card_documents_json_status_honestly():
             assert "--json" not in cell, (
                 f"gate/platform template must not invent --json on unknown leaves: {ln!r}"
             )
+
+
+def test_skill_card_documents_official_book_first() -> None:
+    body = SKILL_SRC.read_text(encoding="utf-8")
+    assert "hqa-quant-readonly.sh book" in body
+    assert "hung_count" in body
+    assert "127.0.0.1:8765/api/assistant/remote/book" in body
+    assert ":8642" in body
+    assert "ops-status" in body
 
 
 def test_skill_card_does_not_list_scan_as_readonly():
@@ -2692,3 +2328,58 @@ def test_notify_source_uses_repo_placeholder_and_discord_target():
     assert "logs/notify_fallback.jsonl" in body
     assert "hermes send" in body
     assert "discord" in body
+
+
+def test_install_deploys_v3_research_authority_skill_and_wrapper(tmp_path) -> None:
+    scripts_dest = _install(tmp_path)
+    wrapper = scripts_dest / "hqa-research-task.sh"
+    skill = scripts_dest.parent / "skills" / "hqa-research-task" / "SKILL.md"
+
+    assert wrapper.is_file()
+    assert wrapper.stat().st_mode & 0o111
+    assert skill.is_file()
+    body = skill.read_text(encoding="utf-8")
+    assert str(wrapper) in body
+    assert "__HERMES_SCRIPTS_DIR__" not in body
+    assert "__HQA_REPO_DIR__" not in body
+
+
+def test_installed_wrapper_freezes_canonical_v3_authority_environment(
+    tmp_path,
+) -> None:
+    scripts_dest = _install(tmp_path)
+    wrapper = scripts_dest / "hqa-research-task.sh"
+    stub_dir = tmp_path / "stub-bin"
+    stub_dir.mkdir()
+    stub = stub_dir / "python3"
+    stub.write_text(
+        "#!/bin/bash\n"
+        "printf '%s\\n' \"$HQA_INTENT_PAYLOAD_DIR\"\n"
+        "printf '%s\\n' \"$HQA_WORKFLOW_AUTHORITY_DIR\"\n"
+        "printf '%s\\n' \"$HQA_INTENT_PAYLOAD_CRYPTO_HELPER\"\n"
+        "printf '%s\\n' \"$HQA_WORKFLOW_OWNER_USER_ID\"\n",
+        encoding="utf-8",
+    )
+    stub.chmod(0o700)
+
+    result = subprocess.run(
+        [str(wrapper), "audit"],
+        env=dict(
+            os.environ,
+            PATH=f"{stub_dir}:/usr/bin:/bin",
+            HQA_INTENT_PAYLOAD_DIR="/tmp/escaped-intent",
+            HQA_WORKFLOW_AUTHORITY_DIR="/tmp/escaped-workflow",
+            HQA_INTENT_PAYLOAD_CRYPTO_HELPER="/tmp/escaped-helper",
+            HQA_WORKFLOW_OWNER_USER_ID="escaped-owner",
+        ),
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines() == [
+        str(REPO / "data" / "_runtime" / "intent-payloads-v2"),
+        str(REPO / "data" / "_runtime" / "workflow-authority-v2"),
+        str(scripts_dest.parent / "bin" / "hqa-intent-payload-crypto"),
+        "local-owner-v1",
+    ]

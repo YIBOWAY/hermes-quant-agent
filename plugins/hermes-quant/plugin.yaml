@@ -1,0 +1,7 @@
+name: hermes-quant
+version: 1.0.0
+description: 本机量化工具与可信会话研究入口，独立于 Hermes 内核。
+provides_tools:
+  - quant_account
+  - quant_research
+  - quant_research_status

@@ -196,6 +196,84 @@ def test_main_loads_thresholds_and_can_fire(tmp_path, monkeypatch, capsys):
     assert record["thresholds"]["min_iv_rank"] is None
 
 
+def test_main_cli_min_score_above_scale_logs_refused(tmp_path, monkeypatch, capsys):
+    thr = tmp_path / "signal_thresholds.json"
+    thr.write_text(
+        json.dumps(
+            {
+                "min_score": 71,
+                "min_iv_rank": None,
+                "scoring_model": "radar.global_score.seller_composite_v1",
+                "score_scale": [0, 100],
+            }
+        ),
+        encoding="utf-8",
+    )
+    old_rows = [
+        {
+            "ticker": "ADSK",
+            "strategy": "covered_call",
+            "global_score": 200.0,
+            "run_date": "2026-08-13",
+            "candidate": {"symbol": "US.ADSK260918C100000"},
+        }
+    ]
+    monkeypatch.setattr(sw.quant_cli, "run_options_scan", lambda *a, **k: (0, ""))
+    monkeypatch.setattr(sw.signals, "load_scan_candidates", lambda *a, **k: old_rows)
+    rc = sw.main(
+        [
+            "--log",
+            str(tmp_path / "sw.jsonl"),
+            "--thresholds",
+            str(thr),
+            "--min-score",
+            "150",
+            "--date",
+            "2026-08-13",
+            "--opportunity-dir",
+            str(tmp_path / "opportunities"),
+        ]
+    )
+    assert rc == 0
+    assert capsys.readouterr().out == ""
+    record = json.loads((tmp_path / "sw.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    assert record["thresholds"] == {"min_score": None, "min_iv_rank": None}
+    assert record["scale_gate"]["refused"] is True
+    assert record["scale_gate"]["reason"] == "min_score_above_score_scale"
+    assert record["signal_records"] == []
+    assert record["opportunity_recorded_count"] == 0
+
+
+def test_run_refuses_old_scale_scan_and_logs_reason(tmp_path):
+    log_path = tmp_path / "sw.jsonl"
+    old_rows = [
+        {
+            "ticker": "ADSK",
+            "strategy": "covered_call",
+            "global_score": 200.0,
+            "run_date": "2026-08-13",
+            "candidate": {"symbol": "US.ADSK260918C100000"},
+        }
+    ]
+    has_signal, message = sw.run(
+        run_scan=lambda: (0, ""),
+        load_candidates=lambda: old_rows,
+        run_factor_lab=lambda: (0, ""),
+        now_iso=lambda: "2026-08-13T16:00:00Z",
+        log_path=log_path,
+        min_score=71.0,
+        score_scale=(0.0, 100.0),
+        run_date="2026-08-13",
+    )
+    assert has_signal is False
+    assert message == ""
+    record = json.loads(log_path.read_text(encoding="utf-8").splitlines()[0])
+    assert record["n_candidates"] == 1
+    assert record["signal_records"] == []
+    assert record["scale_gate"]["refused"] is True
+    assert record["scale_gate"]["reason"] == "scan_score_above_scale"
+
+
 def test_main_default_consumes_artifacts_never_scans(tmp_path, monkeypatch):
     def boom(*a, **k):
         raise AssertionError("must not scan in artifact mode (D-15)")
@@ -221,6 +299,41 @@ def test_main_default_consumes_artifacts_never_scans(tmp_path, monkeypatch):
     assert record["factor_lab_skipped"] is True
 
 
+def test_main_default_consumes_the_latest_completed_scan_date(
+    tmp_path, monkeypatch
+):
+    seen = {}
+    monkeypatch.setattr(sw, "latest_scan_date", lambda *_args: "2026-08-28")
+    monkeypatch.setattr(
+        sw.signals,
+        "load_scan_candidates",
+        lambda scan_dir, run_date: seen.update(
+            scan_dir=scan_dir,
+            run_date=run_date,
+        )
+        or [],
+    )
+
+    rc = sw.main(
+        [
+            "--scan-dir",
+            str(tmp_path / "scans"),
+            "--log",
+            str(tmp_path / "sw.jsonl"),
+            "--thresholds",
+            str(tmp_path / "missing.json"),
+            "--opportunity-dir",
+            str(tmp_path / "opportunities"),
+        ]
+    )
+
+    assert rc == 0
+    assert seen == {
+        "scan_dir": tmp_path / "scans",
+        "run_date": "2026-08-28",
+    }
+
+
 def test_main_survives_exception_and_returns_zero(tmp_path, monkeypatch):
     def boom(*a, **k):
         raise RuntimeError("scan blew up")
@@ -238,3 +351,26 @@ def test_main_survives_exception_and_returns_zero(tmp_path, monkeypatch):
         ]
     )
     assert rc == 0
+
+
+def test_main_surfaces_nonzero_scan_exit_instead_of_staying_silent(
+    tmp_path, monkeypatch, capsys
+):
+    monkeypatch.setattr(sw.quant_cli, "run_options_scan", lambda *a, **k: (7, SCAN_OUT))
+
+    rc = sw.main(
+        [
+            "--scan",
+            "--log",
+            str(tmp_path / "sw.jsonl"),
+            "--thresholds",
+            str(tmp_path / "x.json"),
+            "--opportunity-dir",
+            str(tmp_path / "opportunities"),
+        ]
+    )
+
+    assert rc == 0
+    assert "options scan exited 7" in capsys.readouterr().out
+    record = json.loads((tmp_path / "sw.jsonl").read_text(encoding="utf-8"))
+    assert "options scan exited 7" in record["error"]

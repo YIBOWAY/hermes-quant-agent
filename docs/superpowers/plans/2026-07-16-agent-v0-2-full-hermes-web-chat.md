@@ -1,7 +1,7 @@
 # Agent v0.2 — 完整 `/hermes` Web Chat 实施计划
 
-> **历史文件，不是现行计划。** 2026-08-13 起只按
-> [`../../plans/2026-08-13-personal-quant-assistant.md`](../../plans/2026-08-13-personal-quant-assistant.md)
+> **历史文件，不是现行计划。** 现只按
+> [`../../plans/2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)
 > 施工。公开 Web Chat / 发布 Gate 明确不是 NEXT。
 
 > **OPERATOR-WINDOW ADDENDUM（2026-08-01）：RUNTIME SUBPATHS PASS / PAPER
@@ -18,7 +18,7 @@
 > `669c247f8b0d33c8a90e6381c3f0828519304816`、Platform
 > `53f7280dbd66ecb79add9fc377db2de8a3d22edd`；其
 > sealed manifest 位于
-> `/Users/sunyibo/programs/Hermes-quant-agent/artifacts/alphazerobeta-websearch-retest-20260801.pEDa3x/preflight/agent-v0.2-candidate-evidence.json`，
+> `${HOME}/programs/Hermes-quant-agent/artifacts/alphazerobeta-websearch-retest-20260801.pEDa3x/preflight/agent-v0.2-candidate-evidence.json`，
 > SHA-256 为 `eba8099bf3801927f3d93b40d1e133546d7cbcc4eece4c58b416bf52bd29a136`；
 > Platform/HQA/Hermes-focused/frontend 合计 `5632 passed / 272 skipped / 0 failed`。套件
 > 通过不覆盖 live paper-intake semantic failure。
@@ -31,22 +31,22 @@
 > `reconcile_only`，composer 只读，public cutover OFF，`kill_switch=true`，zero orders。
 >
 > 第一轮中的最初 AlphaZeroBeta 尝试（Session
-> `web_211e8ec3eb6944bcc5c83f1eaae535e9a3964b6f` / Command
-> `2f6d48f5-7a18-458c-bfc5-28c9923ae0e8` / Run
-> `run_ac253949311b47929d445f50f963456a`）因缺失 durable approval snapshot 投影而
+> `private-identifier-002` / Command
+> `private-identifier-003` / Run
+> `private-chat-identity-001`）因缺失 durable approval snapshot 投影而
 > **FAIL**。修复后第一轮 Platform Session
-> `wm_fb5f44086e3c059ce65cf0f314a9222f`、Hermes Session
-> `web_fb5f44086e3c059ce65cf0f314a9222fb0a1bee5`、Command
-> `3176607c-4202-4646-8781-4bf7dcb1dab2`（version 13 / attempt 1）和 Run
-> `run_f62837e8fda84cd7a04a37239f258e2d` 均 succeeded；provider、5 个 durable
+> `private-chat-identity-002`、Hermes Session
+> `private-identifier-004`、Command
+> `private-identifier-005`（version 13 / attempt 1）和 Run
+> `private-chat-identity-003` 均 succeeded；provider、5 个 durable
 > allow-once approval、直接 PDF/全文读取和数据库持久化有证据。但该轮没有运行时强制的
 > paper-intake contract/receipts/verifier，因此 **paper intake FAIL（追溯纠正）**。
 >
 > 2026-08-01 retest 为 Platform Session
-> `wm_39f4577b534c9a9bca8eb5c634339408`、Hermes Session
-> `web_39f4577b534c9a9bca8eb5c634339408cd82dd74`、Command
-> `850d34cd-6286-4fdb-9151-4c6b333ef895`（version 11 / attempt 1）与 Run
-> `run_7cf82203191743ff85cb373285579ab6`，外层均 succeeded。tool trace 却是
+> `private-chat-identity-004`、Hermes Session
+> `private-identifier-006`、Command
+> `private-identifier-007`（version 11 / attempt 1）与 Run
+> `private-chat-identity-005`，外层均 succeeded。tool trace 却是
 > `web_search=0`、`web_extract=1` 且失败、`terminal=5`（一次 exit 124）、
 > `read_file=5`、`skill_view=2`；模型 prose 声称 web search，trace 反证。因此
 > reproducibility 与 non-actionable verdict 为 `UNVERIFIED / NOT ACCEPTED`，
@@ -56,7 +56,7 @@
 > `execution_contract=hqa.paper_intake/v1`，生成 typed no-body tool receipts，调用 HQA
 > subprocess verifier，并在合同未满足时于 `mark_succeeded` 前 fail closed。skill 1.18.5
 > hardening 单独没有做到 enforcement。详见
-> [`../../audits/2026-07-31-alphazerobeta-paper-research-web-e2e.md`](../../audits/2026-07-31-alphazerobeta-paper-research-web-e2e.md)。
+> [`../../audits/2026-07-31-alphazerobeta-paper-research-web-e2e.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/audits/2026-07-31-alphazerobeta-paper-research-web-e2e.md)。
 > 此 docs-only commit 会改变 HQA runtime identity；若继续 candidate/release，必须重新冻结
 > clean HEAD 和 sealed evidence，不得复用两轮已 revoke candidate 或旧 manifest。本文不授权
 > release stamp、public write/cutover 或 trading。

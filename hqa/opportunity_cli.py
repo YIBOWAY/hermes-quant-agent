@@ -127,6 +127,22 @@ def _sync_signals(args: argparse.Namespace) -> dict[str, Any]:
         candidates = signals.load_scan_candidates(Path(args.scan_dir), args.date)
         thresholds = config.load_signal_thresholds(Path(args.thresholds))
         observed_at = runlog.utc_now_iso()
+        refuse_reason = thresholds["refuse_reason"] if thresholds["refused"] else None
+        if refuse_reason is None:
+            refuse_reason = signals.admit_scan_candidates(
+                candidates,
+                score_scale=thresholds["score_scale"],
+            )
+        if refuse_reason is not None:
+            return {
+                "schema_version": "1.0",
+                "status": "refused",
+                "refuse_reason": refuse_reason,
+                "source_date": args.date,
+                "candidate_count": len(candidates),
+                "signal_count": 0,
+                "signals": [],
+            }
         records = signals.build_signal_records(
             candidates,
             min_score=thresholds["min_score"],

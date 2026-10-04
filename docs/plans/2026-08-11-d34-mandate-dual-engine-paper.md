@@ -1,7 +1,7 @@
 # D-34：Mandate 驱动的双引擎自主 Paper 研究助手
 
-> **历史文件，不是现行计划。** 2026-08-13 起只按
-> [`2026-08-13-personal-quant-assistant.md`](2026-08-13-personal-quant-assistant.md)
+> **历史文件，不是现行计划。** 现只按
+> [`2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)
 > 施工。本文是研究账「双引擎作业」来源的实现记录。不要按 soak 方框或 D-34 默认入口续写。
 
 ## 1. 目标
@@ -35,7 +35,7 @@ paper 限额、emergency stop、审计和恢复所需的约束。
 ## 3. 仓库与部署边界
 
 - 两个本地 `main` 仍是唯一集成与 GitHub 发布基线；D-34 后续切片在
-  `/Users/sunyibo/programs/.worktrees/d34/{Hermes-quant-agent,ai-quant-platform}` 的
+  `${HOME}/programs/.worktrees/d34/{Hermes-quant-agent,ai-quant-platform}` 的
   purpose worktree 上开发，按 Slice 验收后再 fast-forward 合回 `main`。
 - D-34 Platform 当前集成 tip 为 `a15eb44`；HQA 的 D-34 功能 tip 为 `9496c7a`，其后只有
   本计划与运行口径的 docs-only receipts。两个主 checkout 与各自 runtime mirror 完全一致。

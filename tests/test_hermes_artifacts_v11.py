@@ -160,3 +160,21 @@ def test_v11_requires_all_projection_paths_or_none(tmp_path) -> None:
             weekly_review_path=tmp_path / "weekly.json",
             now=lambda: AS_OF,
         )
+
+
+def test_v11_read_rejects_a_silently_downgraded_v10_manifest(tmp_path) -> None:
+    legacy = hermes_artifacts.HermesArtifactFeed(
+        tmp_path / "feed" / "manifest.v1.json",
+        portfolio_risk_path=tmp_path / "missing-risk.jsonl",
+        prediction_ledger=EmptySource(),
+        foresight_publisher=EmptySource(),
+        now=lambda: AS_OF,
+    )
+    assert legacy.rebuild()["schema_version"] == "1.0"
+    current, _, _, _ = _feed(tmp_path)
+
+    with pytest.raises(
+        hermes_artifacts.HermesArtifactFeedError,
+        match="unreadable or unsupported",
+    ):
+        current.read()

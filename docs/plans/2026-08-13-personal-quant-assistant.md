@@ -1,6 +1,8 @@
 # 个人量化助手收口计划
 
-状态：**唯一现行计划**（2026-08-13）。  
+状态：**已被接班**。唯一现行计划是
+[`2026-09-14-alpha-research-reset.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/plans/2026-09-14-alpha-research-reset.md)；本文只保留
+2026-08-13 当时的收口事实与产品合同来源，不按未完成方框续写。
 产品名：个人量化助手。编排层是 Hermes-quant-agent，领域后端是 ai-quant-platform。
 
 `D-31` / `D-32` / `D-33` / `D-34` **不再是产品线、不再是默认入口、不再是下一切片名**。  
@@ -83,7 +85,7 @@
 
 ## 5. 施工顺序（通过本文之后才许动代码）
 
-隔离施工：`/Users/sunyibo/programs/.worktrees/coo-unify/` 的 `refactor/coo-unify`，空库 `quantplatform_coo`。  
+隔离施工：`${HOME}/programs/.worktrees/coo-unify/` 的 `refactor/coo-unify`，空库 `quantplatform_coo`。\
 live `:3001` / 正式 `quantplatform` / 已有试运行仓观察，没有单独授权不要切。
 
 | 步 | 开不开 | 做什么 | 完成的样子 |
@@ -92,8 +94,49 @@ live `:3001` / 正式 `quantplatform` / 已有试运行仓观察，没有单独�
 | 1 | **已完成（隔离语义）** | 解冻纸面观察 | 隔离栈上，已挂上的 `automation_managed + paper_only + allocated` 仓能在 `kill_switch=true` 时成交并记账；live 仍关。预览种子成交不是每日观察，种子市值差不是策略效果 |
 | 2 | **已完成（隔离语义）** | 聊天当遥控 | 派研究和挂仓是两条命令；双引擎默认停在已验证候选。`:3002`「聊天遥控」可核对。**不是** Discord / Hermes 网页已经遥控同一本正式账；隔离 `hang` 仍是文件账演示仓，不是 Artifact CAS 正式挂仓 |
 | 3 | **已完成（隔离语义）** | 一本模拟账 | 隔离 `hang` 只收带源码/artifact digest + 宇宙 + factor 的候选，开出来的仓绑定该 digest，不再 mint AAPL/MSFT/momentum。无 digest 的旧演示仓拒新挂。本分支 D-33 `run_once` 默认停在已验证候选，不再自动落地。**不是** Artifact Registry 正式挂仓，也不是 live LaunchAgent / `:3001` 已切；第 2 步那条无 digest 演示仓仍是化石 |
-| 4 | **已完成（隔离语义 + 正式桌面，2026-08-15）** | 一本研究账 | 派研究接真作业。隔离第二条双引擎通过后，GET `/assistant/remote/book` 会自动收成已验证候选。材料 intake 缺公式或缺股票池失败，不会发明宇宙。挂上是另一条命令，必须绑 digest。隔离已挂上 `artifact-447141c1b769e8ee`（`sleeve-6dc471756791`）。种子/无 digest 仓标化石，不计官方观察 P&L。视频只抽规则、多数停问；持续方向最多 1 作业且停在候选。正式桌面是三本账，`:3002` 默认首页接线远程账，不是 `/desk-preview` 假数据 |
-| 5 | **路径已落地，等真观察日** | 评价进摘要 | `hqa ops digest` 拒收种子市值差；只收已挂仓观察收据或诚实失败。还没有足够的真观察日日历，禁止用预览种子或空仓顶上 |
+| 4 | **已完成（隔离语义 + 正式桌面，2026-08-15）** | 一本研究账 | 派研究接真作业。隔离第二条双引擎通过后，GET `/assistant/remote/book` 会自动收成已验证候选。材料 intake 缺公式或缺股票池失败，不会发明宇宙。挂上是另一条命令，必须绑 digest。隔离已挂上 `artifact-447141c1b769e8ee`（`private-identifier-020`）。种子/无 digest 仓标化石，不计官方观察 P&L。视频只抽规则、多数停问；持续方向最多 1 作业且停在候选。正式桌面是三本账，`:3002` 默认首页接线远程账，不是 `/desk-preview` 假数据 |
+| 5 | **路径已落地，等真观察日** | 评价进摘要 | `hqa ops digest` 拒收种子市值差（含未自报 `price_kind` 的种子与全同 hex 假 digest，可选 `HQA_OPS_DIGEST_BOOK_URL` 回调账本核 sleeve↔digest，fail closed）；只收已挂仓观察收据或诚实失败。还没有足够的真观察日日历，禁止用预览种子或空仓顶上。**观察日只能由 live 已挂仓产生，驱动见下面「每日观察驱动」** |
+
+### 每日观察驱动（2026-08-16 增补，H2 收口后）
+
+live 旧 D-33/D-34 自动厂已停：`agent-v0.2-backend.env` 里
+`QS_D34_WORKER_ENABLED=false`、`QS_FACTOR_AUTOMATION_MODE=false`、
+`QS_FACTOR_AUTOMATION_AUTO_LAND=false`（原值备份在 `*.pre-h2-backup`）；
+live mandate `mandate-51e37fae…` 已 revoke（version 7）。停厂后旧车道再无新作业、
+再无自动落地；4 个旧 D-34 canary 仓已停（stopped）并标化石
+（`fossil_reason=not_book_bound`），在 `/assistant/remote/book` 的 `fossils`
+里可见，不计 `hung_count`、不计官方观察 P&L。
+
+**已挂仓每天跑的唯一正式驱动**是独立的观察 LaunchAgent
+`com.aiquant.d34-paper-cycle`（脚本 `scripts/run_d34_paper_cycle.sh`，调用
+`quant-system d34 paper-cycle`；模板默认**不加载**）。当你明文挂上一条绑
+digest 的候选后：
+
+1. 先书面核对 mandate 仍是 revoked、`QS_D34_WORKER_ENABLED` 仍是 false
+   （研究厂不随观察一起醒）；
+2. `launchctl load -w ~/Library/LaunchAgents/com.aiquant.d34-paper-cycle.plist`
+   开始观察日；停止观察用 `unload -w`，与研究厂无关。
+
+**禁止**把 `QS_D34_WORKER_ENABLED=true` 当观察开关——worker-once 本体是旧研究厂
+（会排队研究作业、激活 canary），mandate 若再被激活会整套醒来。paper-cycle 命令
+不碰 mandate/job/registry/docker/LLM（有测试锁死）。这条路径不会误跑无 digest /
+未挂上的仓，闸门链条：
+
+1. `reconcile_remote_book` 每次都 `quarantine_fossil_sleeves`：凡是
+   `automation_managed` 且不在远程账 candidates 里的仓一律标化石
+   （无 digest → `digest_less`，种子 → `preview_seed`，有 digest 但未经账本挂上
+   → `not_book_bound`）。
+2. 成交闸 `hung_sleeve_eligible`（`execution/paper_observation.py`）要求
+   `allocated + running + automation_managed + paper_only + 64-hex 源码 digest
+   + fossil≠true + official_observation≠false`；化石/已停/无 digest 仓一律拒。
+   测试锁定：`test_paper_observation.py` 的 stopped / not_book_bound /
+   digest_less / manual / preview_seed 用例。
+3. factor-automation 的自动落地开关保持关；`QS_PAPER_ACCOUNT_AUTO_PROCESS_PENDING_ORDERS_ENABLED=false` 不变。
+
+在 live 官方已挂数（`/assistant/remote/book` 的 `hung_count`）为 0 的日子里，
+不制造观察日：不给隔离 `:3002` 挂 cron、不拿种子或空仓顶第 5 步。
+隔离 `private-identifier-020` 是语义证明，不是正式观察日来源；隔离栈保持手动预览
+（`coo_unify_preview.sh start/stop`），不绑终端当生产。
 
 每做完一步：neat-freak 只改**现行**文档（本文、README、指南、运维），不要往历史计划里追加「现已上线」。
 
@@ -135,7 +178,7 @@ live `:3001` / 正式 `quantplatform` / 已有试运行仓观察，没有单独�
 
 ## 9. 前端信息架构（设计可并行，编码跟第 3 步）
 
-现在的壳是「研究平台侧栏」：Hermes 工作台、晨报、行情、策略目录、模拟交易、持仓地图，再加一整组期权、亚洲雷达、横截面、AI 新闻、Polymarket。因子实验室 / 回测器 / 实验在导航里藏了，路由还在。模拟交易页把遥控、运维、开仓表单、手动下单、历史回放堆在一页。
+现在的默认侧栏是：Hermes 工作台、晨报、盯盘、模拟交易、持仓地图、期权筛选器、期权雷达、买方期权、AI 新闻、设置。盯盘一页里是行情浏览、市场横截面、亚洲雷达；旧 URL 仍进同一页。期权工具、Polymarket、Agent Studio、策略目录、因子实验室 / 回测器 / 实验不进默认栏，路由还在，设置页有实验室深页入口。Hermes 默认顶栏只留三本账，会话/任务/审批是深页。模拟交易页仍把遥控、运维、开仓表单、手动下单、历史回放堆在一页。
 
 视觉大改若要做，桌面按三本账收，不要按旧产品线收：
 

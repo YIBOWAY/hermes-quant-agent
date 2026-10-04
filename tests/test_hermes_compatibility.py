@@ -238,9 +238,7 @@ def _platform_contract() -> dict[str, object]:
         ],
         "required_exact_features": {
             "managed_run_history_authority": "hermes_session_db",
-            "managed_session_fork_mode": (
-                "preserve_source_exact_message_cursor"
-            ),
+            "managed_session_fork_mode": ("preserve_source_exact_message_cursor"),
         },
         "required_durable": [
             "idempotency",
@@ -286,7 +284,6 @@ def _platform_contract() -> dict[str, object]:
                 "input",
                 "session_id",
                 "metadata",
-                "instructions",
             ],
             "platform_must_not_send": [
                 "conversation_history",
@@ -317,8 +314,6 @@ def _canonical_local_ledger(**changes: object) -> dict[str, object]:
         "admission_mode": "closed",
         "admission_workspace_id": "ws-local-main",
         "configured_release_workspace_id": "ws-local-main",
-        "candidate_admission_id": None,
-        "candidate_admission_digest": None,
         "connector_liveness_ready": False,
         "connector_liveness_reason": "connector_liveness_unavailable",
         "connector_worker_id": None,
@@ -329,24 +324,6 @@ def _canonical_local_ledger(**changes: object) -> dict[str, object]:
         "public_cutover_id": None,
         "release_event_cursor": 0,
     }
-    ledger.update(changes)
-    return ledger
-
-
-def _candidate_ready_ledger(**changes: object) -> dict[str, object]:
-    ledger = _canonical_local_ledger(
-        mutation_enabled=True,
-        composer_write_ready=True,
-        chat_write_ready=True,
-        admission_mode="candidate",
-        candidate_admission_id="candidate_0123456789abcdef0123456789abcdef",
-        candidate_admission_digest="a" * 64,
-        connector_liveness_ready=True,
-        connector_liveness_reason="ready",
-        connector_worker_id="connector-worker-1",
-        connector_mode="supervised_dispatch",
-        connector_heartbeat_age_seconds=0.25,
-    )
     ledger.update(changes)
     return ledger
 
@@ -362,6 +339,26 @@ def _local_trust_ready_ledger(**changes: object) -> dict[str, object]:
         connector_worker_id="connector-worker-1",
         connector_mode="supervised_dispatch",
         connector_heartbeat_age_seconds=0.25,
+    )
+    ledger.update(changes)
+    return ledger
+
+
+def _release_ready_ledger(**changes: object) -> dict[str, object]:
+    ledger = _canonical_local_ledger(
+        mutation_enabled=True,
+        composer_write_ready=True,
+        chat_write_ready=True,
+        admission_mode="release",
+        connector_liveness_ready=True,
+        connector_liveness_reason="ready",
+        connector_worker_id="connector-worker-1",
+        connector_mode="supervised_dispatch",
+        connector_heartbeat_age_seconds=0.25,
+        release_authorized=True,
+        release_stamp_id="release_0123456789abcdef0123456789abcdef",
+        public_cutover_id="cutover_0123456789abcdef0123456789abcdef",
+        release_event_cursor=27,
     )
     ledger.update(changes)
     return ledger
@@ -450,7 +447,7 @@ def _local_agent_config(tmp_path: Path, base_url: str):
         encoding="utf-8",
     )
     health = dict(_ProbeHandler.responses["/api/health"])
-    health["hermes_command_ledger"] = _candidate_ready_ledger()
+    health["hermes_command_ledger"] = _release_ready_ledger()
     _ProbeHandler.responses["/api/health"] = health
     gateway = dict(_ProbeHandler.responses["/api/hermes/gateway"])
     gateway["chat_write_ready"] = True
@@ -526,7 +523,7 @@ def test_local_agent_accepts_maximum_ready_connector_age(tmp_path: Path) -> None
     with _probe_server() as base_url:
         config = _local_agent_config(tmp_path, base_url)
         health = dict(_ProbeHandler.responses["/api/health"])
-        health["hermes_command_ledger"] = _candidate_ready_ledger(
+        health["hermes_command_ledger"] = _release_ready_ledger(
             connector_heartbeat_age_seconds=300.0
         )
         _ProbeHandler.responses["/api/health"] = health
@@ -626,7 +623,7 @@ def test_current_health_accepts_a_bounded_future_heartbeat_projection() -> None:
 
 
 @pytest.mark.parametrize("heartbeat_age", [45.0, -0.5])
-def test_current_health_accepts_retained_candidate_connector_observation(
+def test_current_health_accepts_closed_connector_observation(
     heartbeat_age: float,
 ) -> None:
     from hqa.hermes_compatibility import _validate_platform_health
@@ -643,8 +640,6 @@ def test_current_health_accepts_retained_candidate_connector_observation(
         "database": {"enabled": False},
         "hermes_command_ledger": _canonical_local_ledger(
             mutation_enabled=True,
-            candidate_admission_id="candidate_1",
-            candidate_admission_digest="a" * 64,
             connector_worker_id="worker-1",
             connector_heartbeat_age_seconds=heartbeat_age,
         ),
@@ -723,8 +718,6 @@ def test_local_agent_accepts_fresh_supervised_release_health(
             composer_write_ready=True,
             chat_write_ready=True,
             admission_mode="release",
-            candidate_admission_id="candidate_0123456789abcdef0123456789abcdef",
-            candidate_admission_digest="b" * 64,
             connector_liveness_ready=True,
             connector_liveness_reason="ready",
             connector_worker_id="connector-worker-1",
@@ -753,8 +746,6 @@ def test_local_agent_accepts_release_waiting_for_supervised_connector(
         health["hermes_command_ledger"] = _canonical_local_ledger(
             mutation_enabled=True,
             admission_mode="release",
-            candidate_admission_id="candidate_0123456789abcdef0123456789abcdef",
-            candidate_admission_digest="b" * 64,
             release_authorized=True,
             release_stamp_id="release_0123456789abcdef0123456789abcdef",
             public_cutover_id="cutover_0123456789abcdef0123456789abcdef",
@@ -834,9 +825,7 @@ def _set_ledger_field(field: str, value: object):
         _set_ledger_field("connector_liveness_ready", "true"),
         _set_ledger_field("connector_liveness_reason", ""),
         _set_ledger_field("connector_liveness_reason", "unknown_reason"),
-        _set_ledger_field(
-            "connector_liveness_reason", "connector_heartbeat_in_future"
-        ),
+        _set_ledger_field("connector_liveness_reason", "connector_heartbeat_in_future"),
         lambda ledger: ledger.update(
             connector_liveness_reason="connector_generation_missing",
             connector_worker_id="worker-1",
@@ -898,7 +887,7 @@ def _set_ledger_field(field: str, value: object):
         _set_ledger_field("connector_heartbeat_age_seconds", float("nan")),
         _set_ledger_field("connector_heartbeat_age_seconds", 10**309),
         lambda ledger: ledger.update(
-            _candidate_ready_ledger(connector_heartbeat_age_seconds=301.0)
+            _release_ready_ledger(connector_heartbeat_age_seconds=301.0)
         ),
         _set_ledger_field("release_authorized", 1),
         _set_ledger_field("release_stamp_id", "release id"),
@@ -1055,9 +1044,7 @@ def test_current_health_ledger_rejects_schema_and_combination_drift(
             "bool_feature_drift",
         ),
         (
-            lambda payload: payload["durable"]["event_replay"].update(
-                grounded=False
-            ),
+            lambda payload: payload["durable"]["event_replay"].update(grounded=False),
             "durable_event_replay_drift",
         ),
         (

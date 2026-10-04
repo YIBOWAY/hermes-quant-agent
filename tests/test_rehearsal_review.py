@@ -138,6 +138,8 @@ def test_canonical_loader_rejects_duplicate_noncanonical_nonfinite(
         (b'{"a":1,"a":2}', "duplicate_key"),
         (b'{"b":2, "a":1}', "not_canonical"),
         (b'{"a":NaN}', "nonfinite"),
+        (b'{"a":1e309}', "nonfinite"),
+        (b'{"a":"\\ud800"}', "invalid_json"),
     ):
         review.write_bytes(content)
         review.chmod(0o600)

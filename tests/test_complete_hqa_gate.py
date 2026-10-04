@@ -608,3 +608,7 @@ def test_pytest_argv_is_full_tree_and_json_artifacts_are_canonical(
         gate.load_canonical_json(b'{"b":2, "a":1}', field="fixture")
     with pytest.raises(gate.GateError, match="fixture_duplicate_key"):
         gate.load_canonical_json(b'{"a":1,"a":2}', field="fixture")
+    with pytest.raises(gate.GateError, match="fixture_nonfinite"):
+        gate.load_canonical_json(b'{"a":1e309}', field="fixture")
+    with pytest.raises(gate.GateError, match="fixture_not_utf8"):
+        gate.load_canonical_json(b'{"a":"\\ud800"}', field="fixture")

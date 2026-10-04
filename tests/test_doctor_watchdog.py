@@ -66,6 +66,20 @@ def test_parse_safety_json_first_prefers_trailing_json_over_stale_text():
     assert safety["live_trading_enabled"] == "false"
 
 
+def test_parse_safety_finds_json_before_trailing_stderr_diagnostic():
+    safety = dw.parse_safety(
+        DOCTOR_JSON_ONLY
+        + '\nstderr warning after stdout\n{"level":"warning","message":"late"}\n'
+    )
+
+    assert safety == {
+        "dry_run": "true",
+        "paper_trading": "true",
+        "live_trading_enabled": "false",
+        "kill_switch": "true",
+    }
+
+
 def test_evaluate_nominal_is_silent():
     safety = dw.parse_safety(DOCTOR_SAMPLE)
     alert, deviations, channel = dw.evaluate(safety, exit_code=0)

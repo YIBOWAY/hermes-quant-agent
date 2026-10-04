@@ -1408,6 +1408,50 @@ def test_failed_rehearsal_finalizes_a_truthful_false_receipt(
     assert child_terminated is True
 
 
+def test_timeout_probe_permission_error_is_treated_as_group_exit(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    repository = _repository(tmp_path, build_timeout_child=True)
+    (repository / ".gitignore").write_text(".venv/\n", encoding="utf-8")
+    _git(repository, "add", ".gitignore")
+    _git(repository, "commit", "-m", "ignore environment")
+    monkeypatch.setattr(
+        repository_recovery,
+        "_CLOSED_REBUILD_COMMAND_TIMEOUT_SECONDS",
+        2,
+    )
+    real_killpg = os.killpg
+
+    def denied_probe_killpg(process_group_id: int, signal_number: int) -> None:
+        if signal_number == 0:
+            raise PermissionError(1, "Operation not permitted")
+        real_killpg(process_group_id, signal_number)
+
+    monkeypatch.setattr(os, "killpg", denied_probe_killpg)
+    package = tmp_path / "evidence" / "package"
+    first = tmp_path / "restore-first"
+
+    result = capture_and_drill_closure_repository(
+        repository,
+        package,
+        first,
+        tmp_path / "restore-second",
+        None,
+        rehearsal_patch_sha256=None,
+        rehearsal_rebuild=True,
+        repository_id="hqa",
+        publication_url="https://github.com/example/closure.git",
+        publication_remote_name="github",
+        operator_identity="attempt5-test-operator",
+    )
+
+    assert result["restore_verified"] is False
+    receipt = json.loads((package / "restore-receipt.json").read_bytes())
+    assert receipt["rehearsal"]["command_exit_code"] == 124
+    assert receipt["rehearsal"]["command_timed_out"] is True
+
+
 def test_timeout_refuses_when_process_group_survives_term(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

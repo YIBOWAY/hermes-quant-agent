@@ -1,0 +1,30 @@
+{
+  "captured_at": "2026-10-03T19:11:19.235077+00:00",
+  "formal_account": {
+    "signature": "2293d66a05c59d89e8be3a68febe357149d0b707674efb91d3e2a2e8674377fc",
+    "baseline_signature": "2293d66a05c59d89e8be3a68febe357149d0b707674efb91d3e2a2e8674377fc",
+    "snapshot_equal_to_release": true,
+    "reconciliation": "in_sync",
+    "transaction_read_only": true
+  },
+  "protected_current": {
+    "trials/trials.jsonl": "bd4a21b2f3cf6ea5fc01c2baa77528715288b677de9e43642815c31077597f50",
+    "assistant_remote/book.json": "677229c79edeaa5abd028b288cb69a53711398ab6b99d698965a94d161020cba",
+    "research_intake/policy.json": "c39d76243ef862c018f2a2fe77d0deaa5a4326701d718da7769d461d21f81dab",
+    "research_intake/admission_v2/recipes.json": "2f9e89417ba13edb19fe0283c59a2c01177fa4ef7c7ba33816847ffa6c9e05eb"
+  },
+  "changed_from_release": [
+    "trials/trials.jsonl"
+  ],
+  "changed_since_midrun": [],
+  "trials": {
+    "total": 91,
+    "kinds": {
+      "d34_experiment": 1,
+      "platform_backtest": 89,
+      "factor_lab": 1
+    },
+    "scope_change": "One exploratory factor_lab GET observation; original 90 unchanged; existing family89"
+  },
+  "paper_sleeve_changed_since_midrun": []
+}

@@ -143,7 +143,7 @@ The JSON CLI returns one UTF-8 document. <code>show</code> may inspect a custom 
 
 - [ ] **Preflight: Reconfirm the frozen installation without mutation**
 
-Run <code>hermes --version</code>, <code>git -C /Users/sunyibo/.hermes/hermes-agent rev-parse HEAD</code>, tracked-only <code>git status --porcelain --untracked-files=no</code>, and the <code>server.py</code> SHA-256 command from Task 3. Expected: the exact 2026-07-13 values above and empty tracked status. If any value differs, stop; update the dated source facts, snapshot, tests, and evidence through a new source review before implementation. Never edit expected values merely to make <code>verify-chat</code> green.
+Run <code>hermes --version</code>, <code>git -C ${HOME}/.hermes/hermes-agent rev-parse HEAD</code>, tracked-only <code>git status --porcelain --untracked-files=no</code>, and the <code>server.py</code> SHA-256 command from Task 3. Expected: the exact 2026-07-13 values above and empty tracked status. If any value differs, stop; update the dated source facts, snapshot, tests, and evidence through a new source review before implementation. Never edit expected values merely to make <code>verify-chat</code> green.
 
 - [ ] **Step 1: Write the failing parser and gate tests**
 
@@ -391,7 +391,7 @@ def test_unsafe_or_unknown_contract_is_rejected(tmp_path, field, value) -> None:
 Run:
 
 ~~~bash
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 ./.venv/bin/pytest -q tests/test_hermes_capabilities.py
 ~~~
 
@@ -646,12 +646,12 @@ HERMES_GATEWAY_REVIEW_PATH = (
     REPO_DIR / "config" / "hermes-gateway-capabilities.v1.review.json"
 )
 HERMES_BIN_PATH = Path(
-    os.environ.get("HQA_HERMES_BIN_PATH", "/Users/sunyibo/.local/bin/hermes")
+    os.environ.get("HQA_HERMES_BIN_PATH", "${HOME}/.local/bin/hermes")
 )
 HERMES_SOURCE_DIR = Path(
     os.environ.get(
         "HQA_HERMES_SOURCE_DIR",
-        "/Users/sunyibo/.hermes/hermes-agent",
+        "${HOME}/.hermes/hermes-agent",
     )
 )
 ~~~
@@ -1292,34 +1292,34 @@ promise about newer Hermes versions.
 
     hermes --version
     hermes serve --help
-    git -C /Users/sunyibo/.hermes/hermes-agent rev-parse HEAD
-    git -C /Users/sunyibo/.hermes/hermes-agent status \
+    git -C ${HOME}/.hermes/hermes-agent rev-parse HEAD
+    git -C ${HOME}/.hermes/hermes-agent status \
       --porcelain --untracked-files=no
     shasum -a 256 \
-      /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+      ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
     rg -n '^@method\("(session|prompt|approval|config)' \
-      /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+      ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
     rg -n \
       -e 'client_request|idempoten|request_correlation|request_lookup' \
       -e 'run_id|event_id|event_cursor' \
       -e 'requested_provider|actual_provider|fallback' \
       -e 'approval.*(digest|ttl|expir|single)' \
       -e 'interrupt.*(idempoten|reconcil)' \
-      /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+      ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
     sed -n '1138,1152p' \
-      /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+      ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
     sed -n '4515,4610p' \
-      /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+      ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
     sed -n '5161,5304p' \
-      /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+      ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
     sed -n '5528,5680p' \
-      /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+      ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
     sed -n '8420,8525p' \
-      /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+      ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
     sed -n '8114,8170p' \
-      /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+      ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
     sed -n '10199,10315p' \
-      /Users/sunyibo/.hermes/hermes-agent/tui_gateway/server.py
+      ${HOME}/.hermes/hermes-agent/tui_gateway/server.py
 
 Record both matching and zero-result searches. A false capability means the
 specific create/submit/event/interrupt/approval/Run contract lacks the required
@@ -1431,7 +1431,7 @@ git commit -m "docs(hermes): freeze gateway contract and chat admission gate"
 
 First run <code>git status --short</code> and retain the exact pre-existing worktree baseline in the review notes; do not clean, stage, revert, or reinterpret any baseline entry.
 
-Stage A uses <code>superpowers:requesting-code-review</code> for plan/spec compliance. Stage B invokes the user's professional <code>[@Code Reviewer](subagent://Code Reviewer)</code> against the committed Task-3 code and evidence, without sharing Stage A's conclusion. Both reviewers must independently return no unresolved P0/P1 before the review record is written. Require both to verify:
+Stage A uses <code>superpowers:requesting-code-review</code> for plan/spec compliance. Stage B invokes the user's professional <code>@Code Reviewer（本地审查会话未公开）</code> against the committed Task-3 code and evidence, without sharing Stage A's conclusion. Both reviewers must independently return no unresolved P0/P1 before the review record is written. Require both to verify:
 
 ~~~text
 1. Every true capability is supported by an exact Hermes source/help reference.

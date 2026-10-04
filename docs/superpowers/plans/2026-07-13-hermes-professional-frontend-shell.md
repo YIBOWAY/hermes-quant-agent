@@ -38,7 +38,7 @@
 - Do not run <code>--update-snapshots</code> as part of ordinary verification. Snapshot updates are a separate human-reviewed action.
 - Preserve existing platform dirty files and HQA <code>.superpowers/</code>.
 - F0/F1 may run in parallel with the safety plans, but Task 3 production work waits until candidate-integrity Task 5 has shipped its digest-aware API types; never invent a temporary candidate contract.
-- Tasks 1-8 execute from <code>/Users/sunyibo/programs/ai-quant-platform</code> unless a command explicitly changes directory. Task 9 names each repository before staging or verification.
+- Tasks 1-8 execute from <code>${HOME}/programs/ai-quant-platform</code> unless a command explicitly changes directory. Task 9 names each repository before staging or verification.
 
 ---
 
@@ -304,7 +304,7 @@ Add active/approval/result toggles inside each file using local JavaScript and s
 Serve the platform repository read-only:
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 python3 -m http.server 4173 --directory docs/design/hermes-workbench
 ~~~
 
@@ -787,7 +787,7 @@ expect(externalRequests).toEqual([]);
 Run:
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 npm --prefix src/frontend test -- lib/design-tokens.test.ts \
   lib/hermes/featureFlags.test.ts
 
@@ -1181,10 +1181,10 @@ Run the exact five-fixture loop from Step 4 once with <code>--update-snapshots</
 - [ ] **Step 4: Run ordinary visual verification without update**
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform/src/frontend
+cd ${HOME}/programs/ai-quant-platform/src/frontend
 env -u PW_HERMES_WORKBENCH_FIXTURE -u PW_HERMES_ROLLBACK_E2E \
 PW_E2E=1 PW_BACKEND_PORT=8766 PW_FRONTEND_PORT=3002 \
-QUANT_API_COMMAND="/Users/sunyibo/programs/ai-quant-platform/ai-quant/bin/python -m uvicorn quant_system.api.server:create_app --factory --host 127.0.0.1 --port 8766" \
+QUANT_API_COMMAND="${HOME}/programs/ai-quant-platform/ai-quant/bin/python -m uvicorn quant_system.api.server:create_app --factory --host 127.0.0.1 --port 8766" \
 npx playwright test tests/e2e/hermes-workbench.spec.ts \
   --config playwright.config.ts --workers=1 --grep @real-backend-smoke
 
@@ -1331,7 +1331,7 @@ Remove the two root cases from <code>visual.spec.ts</code> and their two old sna
 - [ ] **Step 4: Run old-consumer protection and cutover E2E**
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform/src/frontend
+cd ${HOME}/programs/ai-quant-platform/src/frontend
 env -u QUANT_API_COMMAND -u PW_REUSE_SERVER \
 PW_E2E=1 PW_BACKEND_PORT=8766 PW_FRONTEND_PORT=3002 \
 PW_HERMES_WORKBENCH_FIXTURE=normal \
@@ -1345,7 +1345,7 @@ npx playwright test \
 
 env -u PW_HERMES_WORKBENCH_FIXTURE -u PW_HERMES_ROLLBACK_E2E \
 PW_E2E=1 PW_BACKEND_PORT=8766 PW_FRONTEND_PORT=3002 \
-QUANT_API_COMMAND="/Users/sunyibo/programs/ai-quant-platform/ai-quant/bin/python -m uvicorn quant_system.api.server:create_app --factory --host 127.0.0.1 --port 8766" \
+QUANT_API_COMMAND="${HOME}/programs/ai-quant-platform/ai-quant/bin/python -m uvicorn quant_system.api.server:create_app --factory --host 127.0.0.1 --port 8766" \
 npx playwright test \
   tests/e2e/run-detail-routes.spec.ts \
   tests/e2e/experiments-workbench.spec.ts \
@@ -1390,7 +1390,7 @@ git commit -m "feat(frontend): make Hermes the reversible default research home"
 - [ ] **Step 1: Run all frontend static gates**
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 npm --prefix src/frontend run test
 npm --prefix src/frontend run type-check
 npm --prefix src/frontend run lint
@@ -1407,10 +1407,10 @@ Expected: all commands pass and both searches return no matches. The full unit s
 - [ ] **Step 2: Run complete hermetic E2E**
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform/src/frontend
+cd ${HOME}/programs/ai-quant-platform/src/frontend
 env -u PW_HERMES_WORKBENCH_FIXTURE -u PW_HERMES_ROLLBACK_E2E \
 PW_E2E=1 PW_BACKEND_PORT=8766 PW_FRONTEND_PORT=3002 \
-QUANT_API_COMMAND="/Users/sunyibo/programs/ai-quant-platform/ai-quant/bin/python -m uvicorn quant_system.api.server:create_app --factory --host 127.0.0.1 --port 8766" \
+QUANT_API_COMMAND="${HOME}/programs/ai-quant-platform/ai-quant/bin/python -m uvicorn quant_system.api.server:create_app --factory --host 127.0.0.1 --port 8766" \
 npx playwright test --config playwright.config.ts --workers=1 \
   --grep-invert "@combined-fixture|@rollback"
 
@@ -1479,11 +1479,11 @@ Then rerun Task 8's <code>PW_HERMES_ROLLBACK_E2E=1</code> command so Playwright 
 Before editing either shared status surface, verify the cross-plan barrier:
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 git status --short --branch
 git log --oneline -n 12
 
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 git status --short --branch
 git log --oneline -n 12
 ~~~
@@ -1506,14 +1506,14 @@ Document:
 Commit the two repositories separately and stage only the named status files:
 
 ~~~bash
-cd /Users/sunyibo/programs/ai-quant-platform
+cd ${HOME}/programs/ai-quant-platform
 git diff --check -- docs/INDEX.md docs/design/hermes-workbench/README.md
 git add docs/INDEX.md docs/design/hermes-workbench/README.md
 git diff --cached --check
 git commit -m "docs(frontend): record Hermes read-only shell delivery"
 git status --short --branch
 
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 git diff --check -- docs/README.md \
   docs/superpowers/specs/2026-07-13-hermes-unified-research-workbench-design.md
 git add docs/README.md \

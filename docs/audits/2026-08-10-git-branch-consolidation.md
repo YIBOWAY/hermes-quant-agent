@@ -1,5 +1,9 @@
 # Git branch consolidation — 2026-08-10
 
+> **历史 Git 决策收据。** 下文 publish/remote-main 文字记录当时的 consolidation，
+> 不是当前 push、branch mutation 或发布授权。现役入口见
+> [`../README.md`](https://github.com/YIBOWAY/hermes-quant-agent/blob/main/docs/README.md)。
+
 ## Decision
 
 Use `codex/agent-v0-2-release@10a2402b4559` as the consolidation base because
@@ -13,10 +17,10 @@ candidate, human-gate, connector, or public-release authorization.
 ## Pre-mutation runtime check
 
 - Runtime HQA clone:
-  `/Users/sunyibo/programs/Hermes-quant-agent/data/_runtime/agent-v02-work/Hermes-quant-agent`
+  `${HOME}/programs/Hermes-quant-agent/data/_runtime/agent-v02-work/Hermes-quant-agent`
   was clean on `codex/agent-v0-2-release@10a2402b4559`.
 - Runtime Platform clone:
-  `/Users/sunyibo/programs/Hermes-quant-agent/data/_runtime/agent-v02-work/ai-quant-platform`
+  `${HOME}/programs/Hermes-quant-agent/data/_runtime/agent-v02-work/ai-quant-platform`
   was on its own repository's `codex/agent-v0-2-release@f3b346babddd`, contained
   the separate full-stack remediation worktree changes, and continued to own the
   backend, frontend, and connector processes. Its Git state is outside this
@@ -35,7 +39,7 @@ Every pre-consolidation head is retained by a pushed annotated tag:
 - `archive/pre-consolidation-agent-v0-2-limited-device-20260810`
 
 The complete local Git bundle is
-`/Users/sunyibo/programs/.git-backups/Hermes-quant-agent-pre-consolidation-20260810.bundle`;
+`${HOME}/programs/.git-backups/Hermes-quant-agent-pre-consolidation-20260810.bundle`;
 `git bundle verify` reports a complete history.
 
 ## Salvage audit

@@ -1,21 +1,18 @@
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import multiprocessing
 import os
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-import re
 
 import pytest
 
 import hqa.intent_payloads as payloads_module
 from hqa.intent_payload_crypto import CryptoFailure, DeterministicCryptoFake
 from hqa.intent_payloads import IntentPayloadError, IntentPayloadStore
-from hqa.paper_intake import build_execution_contract
-from hqa.research_claim import build_research_claim
 
 
 class Clock:
@@ -88,6 +85,60 @@ def scope() -> dict[str, str]:
         "workspace_id": "workspace:main",
         "session_id": "session:managed-1",
     }
+
+
+def _write_expired_historical_intent(
+    root: Path,
+    *,
+    kind: str,
+    consumer_ref: str,
+    clock: Clock,
+    crypto: DeterministicCryptoFake,
+    monkeypatch: pytest.MonkeyPatch,
+) -> str:
+    """Create an expired journal through the formerly admitted public path."""
+
+    def accept_fixture_consumer(value: object, _kind: str) -> str:
+        assert isinstance(value, str)
+        return value
+
+    with monkeypatch.context() as legacy:
+        legacy.setattr(
+            payloads_module,
+            "_INTENT_KINDS",
+            payloads_module._INTENT_KINDS | frozenset({kind}),
+        )
+        legacy.setattr(
+            payloads_module,
+            "_STORED_INTENT_KINDS",
+            payloads_module._STORED_INTENT_KINDS | frozenset({kind}),
+        )
+        legacy.setattr(
+            payloads_module,
+            "_validate_consumer_for_kind",
+            accept_fixture_consumer,
+        )
+        legacy.setattr(
+            payloads_module,
+            "_validate_stored_consumer_for_kind",
+            accept_fixture_consumer,
+        )
+        store = IntentPayloadStore(root, crypto=crypto, now=clock)
+        receipt = store.put(
+            request(
+                kind=kind,
+                client_intent_id=f"historical-{kind}",
+                ttl_days=1,
+            )
+        )
+        store.bind_consumer(
+            payload_ref=receipt["payload_ref"],
+            consumer_ref=consumer_ref,
+            **scope(),
+        )
+        clock.advance(days=1)
+        assert store.reconcile_expired()["expired"] == [receipt["payload_ref"]]
+    return receipt["payload_ref"]
 
 
 def put_in_process(root: str, queue: object) -> None:
@@ -171,60 +222,6 @@ def test_put_resolve_and_exact_replay_are_content_addressed_and_private(
     assert b'"provider":"openai"' not in disk
 
 
-def test_claimed_research_start_round_trips_closed_paper_intake_contract(
-    tmp_path: Path,
-    clock: Clock,
-    crypto: DeterministicCryptoFake,
-) -> None:
-    store = IntentPayloadStore(tmp_path / "payload-authority", crypto=crypto, now=clock)
-    source = (tmp_path / "paper-intake" / "factor.py").resolve()
-    contract = build_execution_contract(source_file_ref=source)
-    research = request(
-        kind="paper_intake",
-        research_claim=build_research_claim("Momentum Paper", ["SPY", "QQQ"]),
-        execution_contract=contract,
-    )
-
-    receipt = store.put(research)
-    envelope = store.resolve(receipt["payload_ref"], **scope())
-
-    assert envelope["execution_contract"] == contract
-    assert envelope["research_claim"]["paper_title"] == "Momentum Paper"
-
-
-@pytest.mark.parametrize(
-    "overrides",
-    [
-        {"kind": "conversation_turn"},
-        {"kind": "research_start"},
-        {"kind": "research_continue"},
-        {"kind": "paper_intake", "research_claim": None},
-    ],
-)
-def test_paper_intake_contract_is_only_valid_for_claimed_research_start(
-    tmp_path: Path,
-    clock: Clock,
-    crypto: DeterministicCryptoFake,
-    overrides: dict[str, object],
-) -> None:
-    store = IntentPayloadStore(tmp_path / "payload-authority", crypto=crypto, now=clock)
-    body = request(
-        kind="paper_intake",
-        research_claim=build_research_claim("Momentum Paper", ["SPY"]),
-        execution_contract=build_execution_contract(
-            source_file_ref=(tmp_path / "factor.py").resolve()
-        ),
-    )
-    body.update(overrides)
-    if body.get("research_claim") is None:
-        body.pop("research_claim", None)
-
-    with pytest.raises(IntentPayloadError) as captured:
-        store.put(body)
-
-    assert captured.value.code == "intent_invalid_request"
-
-
 def test_same_client_identity_with_different_intent_conflicts_without_plaintext(
     tmp_path: Path,
     clock: Clock,
@@ -242,7 +239,7 @@ def test_same_client_identity_with_different_intent_conflicts_without_plaintext(
 
 @pytest.mark.parametrize(
     "kind",
-    ["conversation_turn", "research_start", "research_continue"],
+    ["conversation_turn"],
 )
 def test_closed_intent_kinds_share_the_same_store(
     tmp_path: Path,
@@ -253,6 +250,84 @@ def test_closed_intent_kinds_share_the_same_store(
     store = IntentPayloadStore(tmp_path / kind, crypto=crypto, now=clock)
     receipt = store.put(request(kind=kind))
     assert receipt["kind"] == kind
+
+
+@pytest.mark.parametrize(
+    ("kind", "consumer_ref"),
+    [
+        ("paper_intake", "command:historical-paper-intake"),
+        ("research_start", "attempt:" + "a" * 64),
+        ("research_continue", "attempt:" + "b" * 64),
+    ],
+)
+def test_current_conversation_put_replays_expired_retired_history(
+    tmp_path: Path,
+    clock: Clock,
+    crypto: DeterministicCryptoFake,
+    monkeypatch: pytest.MonkeyPatch,
+    kind: str,
+    consumer_ref: str,
+) -> None:
+    root = tmp_path / "payload-authority"
+    historical_ref = _write_expired_historical_intent(
+        root,
+        kind=kind,
+        consumer_ref=consumer_ref,
+        clock=clock,
+        crypto=crypto,
+        monkeypatch=monkeypatch,
+    )
+    store = IntentPayloadStore(root, crypto=crypto, now=clock)
+
+    receipt = store.put(request(client_intent_id="current-conversation"))
+
+    assert receipt["kind"] == "conversation_turn"
+    assert store.status(historical_ref, **scope())["status"] == "expired"
+    assert store.reverse_audit()["event_count"] == 4
+
+
+@pytest.mark.parametrize(
+    "kind",
+    ["paper_intake", "research_start", "research_continue"],
+)
+def test_retired_intent_kinds_cannot_be_written_as_new_intents(
+    tmp_path: Path,
+    clock: Clock,
+    crypto: DeterministicCryptoFake,
+    kind: str,
+) -> None:
+    store = IntentPayloadStore(tmp_path / "payload-authority", crypto=crypto, now=clock)
+
+    with pytest.raises(IntentPayloadError, match="intent kind is unsupported"):
+        store.put(request(kind=kind))
+
+
+def test_historical_intent_consumer_shape_still_fails_closed(
+    tmp_path: Path,
+    clock: Clock,
+    crypto: DeterministicCryptoFake,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    root = tmp_path / "payload-authority"
+    _write_expired_historical_intent(
+        root,
+        kind="paper_intake",
+        consumer_ref="attempt:" + "c" * 64,
+        clock=clock,
+        crypto=crypto,
+        monkeypatch=monkeypatch,
+    )
+    journal = root / "events.v2.jsonl"
+    before = journal.read_bytes()
+    store = IntentPayloadStore(root, crypto=crypto, now=clock)
+
+    with pytest.raises(
+        IntentPayloadError,
+        match="consumer binding kind does not match the payload",
+    ):
+        store.put(request(client_intent_id="current-conversation"))
+
+    assert journal.read_bytes() == before
 
 
 @pytest.mark.parametrize("ttl", [0, 31, True, 1.5])
@@ -329,44 +404,29 @@ def test_consumer_binding_is_exact_idempotent_and_required_for_resolution(
     assert resolved["prompt"].startswith("请分析")
 
 
-def test_consumer_kind_and_owner_scope_are_closed(
+def test_conversation_consumer_kind_and_owner_scope_remain_closed(
     tmp_path: Path,
     clock: Clock,
     crypto: DeterministicCryptoFake,
 ) -> None:
-    conversation = IntentPayloadStore(tmp_path / "conversation", crypto=crypto, now=clock)
-    conversation_receipt = conversation.put(request())
+    store = IntentPayloadStore(tmp_path / "conversation", crypto=crypto, now=clock)
+    receipt = store.put(request(kind="conversation_turn"))
+
     with pytest.raises(IntentPayloadError, match="command:"):
-        conversation.bind_consumer(
-            payload_ref=conversation_receipt["payload_ref"],
+        store.bind_consumer(
+            payload_ref=receipt["payload_ref"],
             consumer_ref="attempt:" + "a" * 64,
             **scope(),
         )
     with pytest.raises(IntentPayloadError) as forbidden:
-        conversation.status(
-            conversation_receipt["payload_ref"],
+        store.status(
+            receipt["payload_ref"],
             owner_id="owner-other",
             workspace_id="workspace:main",
             session_id="session:managed-1",
         )
-    assert forbidden.value.code == "intent_payload_forbidden"
 
-    research = IntentPayloadStore(tmp_path / "research", crypto=crypto, now=clock)
-    research_receipt = research.put(
-        request(kind="research_start", client_intent_id="research-1")
-    )
-    with pytest.raises(IntentPayloadError, match="attempt:"):
-        research.bind_consumer(
-            payload_ref=research_receipt["payload_ref"],
-            consumer_ref="command:cmd-1",
-            **scope(),
-        )
-    bound = research.bind_consumer(
-        payload_ref=research_receipt["payload_ref"],
-        consumer_ref="attempt:" + "b" * 64,
-        **scope(),
-    )
-    assert bound["consumer_ref"] == "attempt:" + "b" * 64
+    assert forbidden.value.code == "intent_payload_forbidden"
 
 
 def test_workspace_and_session_must_be_canonical_scoped_refs(
@@ -379,69 +439,6 @@ def test_workspace_and_session_must_be_canonical_scoped_refs(
         store.put(request(workspace_id="workspace-main"))
     with pytest.raises(IntentPayloadError, match="session_id"):
         store.put(request(session_id="session-main"))
-
-
-def test_expiry_deletes_ciphertext_leaves_tombstone_and_prevents_revival(
-    tmp_path: Path,
-    clock: Clock,
-    crypto: DeterministicCryptoFake,
-) -> None:
-    store = IntentPayloadStore(tmp_path / "payload-authority", crypto=crypto, now=clock)
-    expiring_request = request(
-        kind="research_start",
-        client_intent_id="research-expiry-1",
-        ttl_days=1,
-    )
-    receipt = store.put(expiring_request)
-    consumer_ref = "attempt:" + "a" * 64
-    store.bind_consumer(
-        payload_ref=receipt["payload_ref"],
-        consumer_ref=consumer_ref,
-        **scope(),
-    )
-    blob = tmp_path / "payload-authority" / "blobs" / (
-        receipt["payload_digest"] + ".blob"
-    )
-    assert blob.exists()
-    clock.advance(days=1)
-
-    report = store.reconcile_expired()
-
-    assert report["expired"] == [receipt["payload_ref"]]
-    assert len(report["tombstones"]) == 1
-    tombstone = report["tombstones"][0]
-    assert tombstone == {
-        "schema_version": "2.0",
-        "payload_ref": receipt["payload_ref"],
-        "payload_digest": receipt["payload_digest"],
-        "kind": "research_start",
-        "owner_id": "owner-local",
-        "workspace_id": "workspace:main",
-        "session_id": "session:managed-1",
-        "consumer_ref": consumer_ref,
-        "expires_at": "2026-07-20T12:00:00.000000Z",
-        "expired_at": "2026-07-20T12:00:00.000000Z",
-        "tombstone_event_ref": tombstone["tombstone_event_ref"],
-        "tombstone_digest": tombstone["tombstone_digest"],
-    }
-    assert re.fullmatch(r"event:[0-9a-f]{64}", tombstone["tombstone_event_ref"])
-    assert re.fullmatch(r"[0-9a-f]{64}", tombstone["tombstone_digest"])
-    replay = store.reconcile_expired()
-    assert replay["expired"] == []
-    assert replay["tombstones"] == [tombstone]
-    assert not blob.exists()
-    assert store.status(receipt["payload_ref"], **scope())["status"] == "expired"
-    with pytest.raises(IntentPayloadError) as caught:
-        store.resolve(
-            receipt["payload_ref"],
-            owner_id="owner-local",
-            workspace_id="workspace:main",
-            session_id="session:managed-1",
-        )
-    assert caught.value.code == "intent_payload_expired"
-    with pytest.raises(IntentPayloadError) as replay:
-        store.put(expiring_request)
-    assert replay.value.code == "intent_payload_expired"
 
 
 def test_expiry_reconcile_is_bounded_and_reports_remaining_work(
@@ -466,29 +463,64 @@ def test_expiry_reconcile_is_bounded_and_reports_remaining_work(
         store.reconcile_expired(limit=0)
 
 
-def test_expiry_acknowledgement_is_exact_idempotent_and_stops_replay(
+def test_bound_conversation_expiry_deletes_ciphertext_without_downstream_tombstone(
     tmp_path: Path,
     clock: Clock,
     crypto: DeterministicCryptoFake,
 ) -> None:
-    store = IntentPayloadStore(tmp_path / "payload-authority", crypto=crypto, now=clock)
-    receipt = store.put(
-        request(
-            kind="research_start",
-            client_intent_id="research-expiry-ack-1",
-            ttl_days=1,
-        )
+    store = IntentPayloadStore(
+        tmp_path / "conversation-expiry", crypto=crypto, now=clock
     )
-    consumer_ref = "attempt:" + "a" * 64
+    expiring_request = request(
+        kind="conversation_turn",
+        client_intent_id="conversation-expiry-1",
+        ttl_days=1,
+    )
+    receipt = store.put(expiring_request)
     store.bind_consumer(
         payload_ref=receipt["payload_ref"],
-        consumer_ref=consumer_ref,
+        consumer_ref="command:conversation-expiry-1",
         **scope(),
     )
+    blob = store.root / "blobs" / f"{receipt['payload_digest']}.blob"
+    assert blob.exists()
     clock.advance(days=1)
+
+    report = store.reconcile_expired()
+
+    assert report["expired"] == [receipt["payload_ref"]]
+    assert report["tombstones"] == []
+    assert report["pending_tombstone_count"] == 0
+    assert not blob.exists()
+    assert store.status(receipt["payload_ref"], **scope())["status"] == "expired"
+    with pytest.raises(IntentPayloadError) as resolved:
+        store.resolve(receipt["payload_ref"], **scope())
+    assert resolved.value.code == "intent_payload_expired"
+    with pytest.raises(IntentPayloadError) as replayed:
+        store.put(expiring_request)
+    assert replayed.value.code == "intent_payload_expired"
+
+
+def test_expired_historical_research_tombstone_can_still_be_acknowledged(
+    tmp_path: Path,
+    clock: Clock,
+    crypto: DeterministicCryptoFake,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    root = tmp_path / "payload-authority"
+    consumer_ref = "attempt:" + "a" * 64
+    payload_ref = _write_expired_historical_intent(
+        root,
+        kind="research_start",
+        consumer_ref=consumer_ref,
+        clock=clock,
+        crypto=crypto,
+        monkeypatch=monkeypatch,
+    )
+    store = IntentPayloadStore(root, crypto=crypto, now=clock)
     tombstone = store.reconcile_expired()["tombstones"][0]
     arguments = {
-        "payload_ref": receipt["payload_ref"],
+        "payload_ref": payload_ref,
         "tombstone_event_ref": tombstone["tombstone_event_ref"],
         "tombstone_digest": tombstone["tombstone_digest"],
         "consumer_ref": consumer_ref,
@@ -499,60 +531,9 @@ def test_expiry_acknowledgement_is_exact_idempotent_and_stops_replay(
 
     acknowledgement = store.acknowledge_expiry(**arguments)
 
-    assert acknowledgement == store.acknowledge_expiry(**arguments)
-    assert acknowledgement == {
-        "schema_version": "2.0",
-        "payload_ref": receipt["payload_ref"],
-        "tombstone_event_ref": tombstone["tombstone_event_ref"],
-        "tombstone_digest": tombstone["tombstone_digest"],
-        "consumer_ref": consumer_ref,
-        "consumer_event_ref": "event:" + "b" * 64,
-        "consumer_operation_digest": "c" * 64,
-        "acknowledgement_event_ref": acknowledgement["acknowledgement_event_ref"],
-        "status": "acknowledged",
-    }
-    assert re.fullmatch(
-        r"event:[0-9a-f]{64}", acknowledgement["acknowledgement_event_ref"]
-    )
-    report = store.reconcile_expired()
-    assert report["tombstones"] == []
-    assert report["pending_tombstone_count"] == 0
-    with pytest.raises(IntentPayloadError) as conflict:
-        store.acknowledge_expiry(
-            **{**arguments, "consumer_event_ref": "event:" + "d" * 64}
-        )
-    assert conflict.value.code == "intent_expiry_acknowledgement_conflict"
-
-
-@pytest.mark.parametrize(
-    ("kind", "consumer_ref"),
-    (("conversation_turn", "command:conversation-1"), ("research_start", None)),
-)
-def test_expiry_without_a_bound_research_attempt_needs_no_downstream_ack(
-    tmp_path: Path,
-    clock: Clock,
-    crypto: DeterministicCryptoFake,
-    kind: str,
-    consumer_ref: str | None,
-) -> None:
-    store = IntentPayloadStore(tmp_path / kind, crypto=crypto, now=clock)
-    receipt = store.put(
-        request(kind=kind, client_intent_id="unbound-{}".format(kind), ttl_days=1)
-    )
-    if consumer_ref is not None:
-        store.bind_consumer(
-            payload_ref=receipt["payload_ref"],
-            consumer_ref=consumer_ref,
-            **scope(),
-        )
-    clock.advance(days=1)
-
-    report = store.reconcile_expired()
-
-    assert report["expired"] == [receipt["payload_ref"]]
-    assert report["tombstones"] == []
-    assert report["pending_tombstone_count"] == 0
-    assert store.reconcile_expired()["tombstones"] == []
+    assert store.acknowledge_expiry(**arguments) == acknowledgement
+    assert acknowledgement["status"] == "acknowledged"
+    assert store.reconcile_expired()["pending_tombstone_count"] == 0
 
 
 def test_resolve_enforces_owner_workspace_and_session_identity(
@@ -636,8 +617,10 @@ def test_recovery_closes_the_atomic_blob_publish_link_window(
     store = IntentPayloadStore(root, crypto=crypto, now=clock)
     receipt = store.put(request())
     blob = root / "blobs" / (receipt["payload_digest"] + ".blob")
-    temporary = root / "blobs" / (
-        ".blob." + receipt["payload_digest"] + "." + "a" * 24 + ".tmp"
+    temporary = (
+        root
+        / "blobs"
+        / (".blob." + receipt["payload_digest"] + "." + "a" * 24 + ".tmp")
     )
     os.link(blob, temporary)
     assert blob.stat().st_nlink == 2
@@ -709,9 +692,7 @@ def test_unknown_journal_durability_is_retryable_and_exact_retry_converges(
     crypto: DeterministicCryptoFake,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    store = IntentPayloadStore(
-        tmp_path / "payload-authority", crypto=crypto, now=clock
-    )
+    store = IntentPayloadStore(tmp_path / "payload-authority", crypto=crypto, now=clock)
     receipt = store.put(request())
     journal_identity = (
         store.root.joinpath("events.v2.jsonl").stat().st_dev,
@@ -790,15 +771,19 @@ def test_backup_contains_only_ciphertext_and_restore_preserves_expiry(
     target = IntentPayloadStore(tmp_path / "restored", crypto=crypto, now=clock)
     restored = target.restore(backup)
     assert restored["restored_payloads"] == 1
-    assert target.status(receipt["payload_ref"], **scope())["expires_at"] == receipt[
-        "expires_at"
-    ]
-    assert target.resolve(
-        receipt["payload_ref"],
-        owner_id="owner-local",
-        workspace_id="workspace:main",
-        session_id="session:managed-1",
-    )["prompt"] == "backup secret marker"
+    assert (
+        target.status(receipt["payload_ref"], **scope())["expires_at"]
+        == receipt["expires_at"]
+    )
+    assert (
+        target.resolve(
+            receipt["payload_ref"],
+            owner_id="owner-local",
+            workspace_id="workspace:main",
+            session_id="session:managed-1",
+        )["prompt"]
+        == "backup secret marker"
+    )
 
 
 def test_backup_aggregate_ciphertext_limit_fails_before_destination_publish(
@@ -963,7 +948,9 @@ def test_restore_requires_same_key_and_empty_authority(
     backup = tmp_path / "backup"
     source.backup(backup)
 
-    wrong_crypto = DeterministicCryptoFake(key=b"other".ljust(32, b"!"), key_id="other-key")
+    wrong_crypto = DeterministicCryptoFake(
+        key=b"other".ljust(32, b"!"), key_id="other-key"
+    )
     wrong = IntentPayloadStore(tmp_path / "wrong", crypto=wrong_crypto, now=clock)
     with pytest.raises(IntentPayloadError) as key_error:
         wrong.restore(backup)
@@ -1034,6 +1021,9 @@ def test_two_processes_converge_on_one_content_addressed_acceptance(
     assert all(process.exitcode == 0 for process in processes)
     assert [result[0] for result in results] == ["ok", "ok"]
     assert len({result[1] for result in results}) == 1
-    assert IntentPayloadStore(root, crypto=crypto, now=clock).reverse_audit()[
-        "event_count"
-    ] == 1
+    assert (
+        IntentPayloadStore(root, crypto=crypto, now=clock).reverse_audit()[
+            "event_count"
+        ]
+        == 1
+    )

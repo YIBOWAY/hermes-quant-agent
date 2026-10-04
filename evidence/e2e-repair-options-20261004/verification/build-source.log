@@ -1,0 +1,69 @@
+
+> ai-quant-platform-frontend@0.1.0 build
+> node -e "require('node:fs').rmSync('.next',{recursive:true,force:true})" && next build
+
+   ▲ Next.js 15.5.15
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ Compiled successfully in 6.7s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/28) ...
+   Generating static pages (7/28) 
+   Generating static pages (14/28) 
+   Generating static pages (21/28) 
+ ✓ Generating static pages (28/28)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ƒ /                                    2.05 kB         107 kB
+├ ƒ /_not-found                             1 kB         103 kB
+├ ƒ /agent-studio                        2.05 kB         107 kB
+├ ƒ /ai-news                             9.74 kB         139 kB
+├ ƒ /backtest                            14.4 kB         265 kB
+├ ƒ /backtest/[runId]                    6.47 kB         254 kB
+├ ƒ /brief                                 183 B         124 kB
+├ ƒ /brief/[publicId]                      187 B         124 kB
+├ ƒ /brief/rollup/[publicId]               187 B         124 kB
+├ ƒ /collection                          9.07 kB         186 kB
+├ ƒ /company-research                    16.4 kB         129 kB
+├ ƒ /docs/reversal-momentum                166 B         105 kB
+├ ƒ /experiments                         13.5 kB         266 kB
+├ ƒ /factor-lab                          16.2 kB         163 kB
+├ ƒ /factor-lab/[runId]                  5.72 kB         227 kB
+├ ƒ /hermes                              29.5 kB         188 kB
+├ ƒ /hermes/results                      2.05 kB         107 kB
+├ ƒ /hermes/results/[kind]/[resourceId]  2.05 kB         107 kB
+├ ƒ /hermes/sessions/[sessionId]         10.1 kB         123 kB
+├ ○ /icon.svg                                0 B            0 B
+├ ƒ /library                             11.4 kB         131 kB
+├ ƒ /options-buyside                       16 kB         163 kB
+├ ƒ /options-radar                       15.8 kB         157 kB
+├ ƒ /options-radar/[symbol]              5.93 kB         121 kB
+├ ƒ /options-screener                      19 kB         166 kB
+├ ƒ /options-tools                       15.7 kB         126 kB
+├ ƒ /paper-trading                       35.4 kB         202 kB
+├ ƒ /paper-trading/[runId]               2.05 kB         107 kB
+├ ƒ /polymarket                          15.4 kB         154 kB
+├ ƒ /research-evaluation                   179 B         177 kB
+├ ƒ /settings                            2.93 kB         108 kB
+├ ƒ /strategies                            147 B         255 kB
+├ ƒ /strategies/[runId]                    147 B         255 kB
+├ ƒ /strategy-library                     1.2 kB         140 kB
+└ ƒ /watch                                 82 kB         219 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/1255-55f5611cfd370a3f.js      45.7 kB
+  ├ chunks/4bd1b696-100b9d70ed4e49c1.js  54.2 kB
+  └ other shared chunks (total)          1.96 kB
+
+
+ƒ Middleware                             34.3 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "as_of": "2026-10-02T13:30:00Z",
+    "candidate_count": 20,
+    "contract_version": "options_recommendations/v3",
+    "data_file": "2026-10-02.3261b97b6f41475199e936f0f6d08a40.jsonl",
+    "data_line_count": 20,
+    "data_sha256": "85c07fe74ea160588c43155d222cc57912745f8f6186b03a207d5eb23966123b",
+    "equity_risk_premium": 0.04,
+    "expected_universe_size": 34,
+    "failed_tickers": [
+      [
+        "XLY",
+        "ValueError"
+      ]
+    ],
+    "finished_at": "2026-10-03T14:24:05Z",
+    "iv_unit": "ratio",
+    "provider": "futu",
+    "risk_free_rate": 0.0387,
+    "run_date": "2026-10-02",
+    "scanned_tickers": 33,
+    "shortfall_count": 0,
+    "shortfall_reasons": {
+      "covered_call_extrinsic_not_above_dividend": 600,
+      "delta_outside_range": 54066,
+      "earnings_data_missing": 6166,
+      "earnings_within_dte": 13402,
+      "ex_dividend_data_missing": 11297,
+      "ex_dividend_date_past": 9115,
+      "extrinsic_value_invalid": 4113,
+      "implied_volatility_missing": 8218,
+      "mid_below_minimum": 1427,
+      "mid_missing": 10896,
+      "non_positive_excess_ev": 68,
+      "open_interest_below_minimum": 42783,
+      "quote_stale": 1711,
+      "spread_above_maximum": 27921,
+      "spread_missing": 10896,
+      "ticker_concentration_limit": 469,
+      "ticker_scan_failed": 1,
+      "universe_scan_incomplete": 1
+    },
+    "snapshot_generation": "3261b97b6f41475199e936f0f6d08a40",
+    "started_at": "2026-10-03T14:01:24Z",
+    "status": "available",
+    "universe_digest": "46fb63aefabf9e923de550ef7bcec53c6bb9a7cfebf89cb7ce4d2e7e383e557c",
+    "universe_size": 34
+  },
+  "rows": [
+    {
+      "symbol": "US.TSLA261023P355000",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.NVDA261016P227500",
+      "valid": false,
+      "failures": [
+        "option.seller_score == expected_seller_score"
+      ]
+    },
+    {
+      "symbol": "US.GOOGL261030P330000",
+      "valid": false,
+      "failures": [
+        "option.seller_score == expected_seller_score"
+      ]
+    },
+    {
+      "symbol": "US.NVDA261023P225000",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.ORCL261120P135000",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.AMZN261016P245000",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.TSLA261023P350000",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.MSFT261030C540000",
+      "valid": false,
+      "failures": [
+        "option.seller_score == expected_seller_score"
+      ]
+    },
+    {
+      "symbol": "US.QQQ261106P730000",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.QQQ261030P735000",
+      "valid": false,
+      "failures": [
+        "option.seller_score == expected_seller_score"
+      ]
+    },
+    {
+      "symbol": "US.ORCL261030P135000",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.AMZN261016P242500",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.SPY261106P760000",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.AVGO261120P340000",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.SPY261030P760000",
+      "valid": false,
+      "failures": [
+        "option.seller_score == expected_seller_score"
+      ]
+    },
+    {
+      "symbol": "US.XLE261120P60000",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.AVGO261120P330000",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.GOOGL261016P330000",
+      "valid": true,
+      "failures": []
+    },
+    {
+      "symbol": "US.META261030P700000",
+      "valid": false,
+      "failures": [
+        "option.seller_score == expected_seller_score"
+      ]
+    },
+    {
+      "symbol": "US.META261030P690000",
+      "valid": false,
+      "failures": [
+        "option.seller_score == expected_seller_score"
+      ]
+    }
+  ]
+}

@@ -740,9 +740,14 @@ def test_main_uses_snapshot_adapter_and_default_artifact(monkeypatch, capsys, tm
     seen = []
     payload = _snapshot(account_exists=False)
     monkeypatch.setattr(
+        portfolio_risk.paper_account_source,
+        "fetch_backend_snapshot",
+        lambda account_id: seen.append(account_id) or (0, json.dumps(payload)),
+    )
+    monkeypatch.setattr(
         portfolio_risk.quant_cli,
         "run_paper_account_snapshot",
-        lambda account_id: seen.append(account_id) or (0, json.dumps(payload)),
+        lambda account_id: (1, "legacy probe intentionally unavailable"),
     )
     monkeypatch.setattr(
         portfolio_risk.runlog,
@@ -758,4 +763,186 @@ def test_main_uses_snapshot_adapter_and_default_artifact(monkeypatch, capsys, tm
     assert "NOT APPLICABLE" in capsys.readouterr().out
     assert json.loads(log_path.read_text(encoding="utf-8"))["status"] == (
         "not_applicable"
+    )
+
+
+def _backend_snapshot() -> dict:
+    return _snapshot(
+        [
+            _position("SNDK", 40_000.0, equity=100_000.0),
+            _position("MU", 20_000.0, equity=100_000.0),
+        ],
+        cash=40_000.0,
+        equity=100_000.0,
+    )
+
+
+def _legacy_file_snapshot() -> dict:
+    return _snapshot(
+        [_position("AAPL", 305.93, equity=999_997.30, price_kind="last_close")],
+        cash=999_691.37,
+        equity=999_997.30,
+        reconciliation_status="in_sync",
+    )
+
+
+def test_run_ledger_probe_flags_split_between_backend_and_cli(tmp_path) -> None:
+    log_path = tmp_path / "portfolio_risk.jsonl"
+
+    report = portfolio_risk.run(
+        lambda _account_id: (0, json.dumps(_backend_snapshot())),
+        lambda: "2026-08-16T00:15:00+00:00",
+        log_path,
+        run_snapshot_legacy=lambda _account_id: (
+            0,
+            json.dumps(_legacy_file_snapshot()),
+        ),
+        snapshot_source={"primary": "backend_api"},
+    )
+
+    artifact = json.loads(log_path.read_text(encoding="utf-8"))
+    assert artifact["status"] == "degraded"
+    assert "paper_account_ledger_split" in artifact["reason_codes"]
+    assert artifact["concentration"]["largest_symbol"] == "SNDK"
+    assert artifact["account"]["equity"] == 100_000.0
+    assert artifact["account_source"]["primary"] == "backend_api"
+    assert artifact["account_source"]["legacy_cli"]["status"] == "split"
+    assert artifact["account_source"]["legacy_cli"]["equity"] == 999_997.30
+    assert "Ledger split" in report
+
+
+def test_run_ledger_probe_in_sync_stays_available(tmp_path) -> None:
+    log_path = tmp_path / "portfolio_risk.jsonl"
+
+    portfolio_risk.run(
+        lambda _account_id: (0, json.dumps(_backend_snapshot())),
+        lambda: "2026-08-16T00:15:00+00:00",
+        log_path,
+        run_snapshot_legacy=lambda _account_id: (0, json.dumps(_backend_snapshot())),
+        snapshot_source={"primary": "backend_api"},
+    )
+
+    artifact = json.loads(log_path.read_text(encoding="utf-8"))
+    assert artifact["status"] == "available"
+    assert "paper_account_ledger_split" not in artifact["reason_codes"]
+    assert artifact["account_source"]["legacy_cli"]["status"] == "in_sync"
+
+
+def test_run_ledger_probe_does_not_hide_cash_split_inside_equity_tolerance(
+    tmp_path,
+) -> None:
+    legacy = _snapshot(
+        [
+            _position("SNDK", 39_990.0, equity=100_000.0),
+            _position("MU", 20_000.0, equity=100_000.0),
+        ],
+        cash=40_010.0,
+        equity=100_000.0,
+    )
+    log_path = tmp_path / "portfolio_risk.jsonl"
+
+    portfolio_risk.run(
+        lambda _account_id: (0, json.dumps(_backend_snapshot())),
+        lambda: "2026-08-16T00:15:00+00:00",
+        log_path,
+        run_snapshot_legacy=lambda _account_id: (0, json.dumps(legacy)),
+        snapshot_source={"primary": "backend_api"},
+    )
+
+    artifact = json.loads(log_path.read_text(encoding="utf-8"))
+    assert artifact["status"] == "degraded"
+    assert artifact["account_source"]["legacy_cli"]["status"] == "split"
+    assert "paper_account_ledger_split" in artifact["reason_codes"]
+
+
+def test_run_ledger_probe_accepts_exactly_one_cent_of_float_noise(tmp_path) -> None:
+    legacy = _backend_snapshot()
+    legacy["account"]["cash"] = 39_999.99
+    legacy["account"]["available_cash"] = 39_999.99
+    legacy["account"]["equity"] = 99_999.99
+    log_path = tmp_path / "portfolio_risk.jsonl"
+
+    portfolio_risk.run(
+        lambda _account_id: (0, json.dumps(_backend_snapshot())),
+        lambda: "2026-08-16T00:15:00+00:00",
+        log_path,
+        run_snapshot_legacy=lambda _account_id: (0, json.dumps(legacy)),
+        snapshot_source={"primary": "backend_api"},
+    )
+
+    artifact = json.loads(log_path.read_text(encoding="utf-8"))
+    assert artifact["account_source"]["legacy_cli"]["status"] == "in_sync"
+
+
+def test_run_ledger_probe_rejects_a_different_account_identity(tmp_path) -> None:
+    legacy = _backend_snapshot()
+    legacy["account_id"] = "other"
+    legacy["account"]["account_id"] = "other"
+    legacy["account"]["reconciliation"]["account_id"] = "other"
+    log_path = tmp_path / "portfolio_risk.jsonl"
+
+    portfolio_risk.run(
+        lambda _account_id: (0, json.dumps(_backend_snapshot())),
+        lambda: "2026-08-16T00:15:00+00:00",
+        log_path,
+        run_snapshot_legacy=lambda _account_id: (0, json.dumps(legacy)),
+        snapshot_source={"primary": "backend_api"},
+    )
+
+    artifact = json.loads(log_path.read_text(encoding="utf-8"))
+    assert artifact["account_source"]["legacy_cli"] == {
+        "status": "unavailable",
+        "error": "portfolio_risk_snapshot_invalid",
+    }
+    assert "legacy_snapshot_probe_unavailable" in artifact["limitations"]
+
+
+def test_run_ledger_probe_unavailable_is_limitation_not_degradation(tmp_path) -> None:
+    log_path = tmp_path / "portfolio_risk.jsonl"
+
+    portfolio_risk.run(
+        lambda _account_id: (0, json.dumps(_backend_snapshot())),
+        lambda: "2026-08-16T00:15:00+00:00",
+        log_path,
+        run_snapshot_legacy=lambda _account_id: (1, "cli failed"),
+        snapshot_source={"primary": "backend_api"},
+    )
+
+    artifact = json.loads(log_path.read_text(encoding="utf-8"))
+    assert artifact["status"] == "available"
+    assert "paper_account_ledger_split" not in artifact["reason_codes"]
+    assert "legacy_snapshot_probe_unavailable" in artifact["limitations"]
+    assert artifact["account_source"]["legacy_cli"]["status"] == "unavailable"
+
+
+def test_run_backend_failure_does_not_substitute_cli_ledger(tmp_path) -> None:
+    log_path = tmp_path / "portfolio_risk.jsonl"
+
+    portfolio_risk.run(
+        lambda _account_id: (
+            1,
+            json.dumps(
+                {
+                    "error": {
+                        "code": "paper_account_snapshot_http_503",
+                        "message": "backend unavailable",
+                    }
+                }
+            ),
+        ),
+        lambda: "2026-08-16T00:15:00+00:00",
+        log_path,
+        run_snapshot_legacy=lambda _account_id: (
+            0,
+            json.dumps(_legacy_file_snapshot()),
+        ),
+        snapshot_source={"primary": "backend_api"},
+    )
+
+    artifact = json.loads(log_path.read_text(encoding="utf-8"))
+    assert artifact["status"] == "unavailable"
+    assert artifact["error"]["code"] == "paper_account_snapshot_http_503"
+    assert artifact["account"]["equity"] is None
+    assert "account_source" not in artifact or "legacy_cli" not in artifact.get(
+        "account_source", {}
     )

@@ -20,7 +20,9 @@ from hqa.hermes_run_adapter import HermesRunError, UrllibLoopbackHttpTransport
 
 _DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
 _SESSION_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,254}$")
-_FORK_POINT_RE = re.compile(r"^message:([1-9][0-9]*)$")
+# Message cursors are row ids, so they fit in int64; the 18-digit cap also keeps
+# int() bounded even when a caller disables sys int_max_str_digits.
+_FORK_POINT_RE = re.compile(r"^message:([1-9][0-9]{0,17})$")
 _TITLE_MAX = 500
 _MODEL_MAX = 500
 
@@ -198,6 +200,14 @@ class OfficialHermesManagedSessionPort:
                 "fork_point must be an exact message:<id> cursor",
                 http_status=400,
             )
+        try:
+            message_id = int(match.group(1))
+        except ValueError:
+            raise HermesRunError(
+                "managed_session_invalid_request",
+                "fork_point must be an exact message:<id> cursor",
+                http_status=400,
+            ) from None
         normalized_title = _optional_bounded_string(
             title,
             field="title",
@@ -208,8 +218,14 @@ class OfficialHermesManagedSessionPort:
         # compressed source to the active Hermes lineage tip, which is the
         # exact parent the upstream fork implementation records.
         source_before = self._get_session(source_id)
+        if source_before.get("id") != source_id:
+            raise HermesRunError(
+                "managed_session_identity_mismatch",
+                "Hermes source Session receipt substituted immutable identity",
+                http_status=409,
+            )
         resolved_source_id, message_ids = self._get_resolved_messages(source_id)
-        if int(match.group(1)) not in message_ids:
+        if message_id not in message_ids:
             raise HermesRunError(
                 "fork_point_not_found",
                 "fork_point does not identify an active source message",
@@ -338,10 +354,7 @@ class OfficialHermesManagedSessionPort:
         if (
             session.get("id") != expected_id
             or session.get("source") != "api_server"
-            or (
-                parent_session_id is not None
-                and session.get("parent_session_id") != parent_session_id
-            )
+            or session.get("parent_session_id") != parent_session_id
         ):
             raise HermesRunError(
                 "managed_session_identity_mismatch",

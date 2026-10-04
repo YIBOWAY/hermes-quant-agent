@@ -1,6 +1,6 @@
 # Hermes 全阶段落地后 · 日常使用全景推演
 
-> **状态：历史推演笔记（2026-07-02 初稿，2026-07-03 按 D-16~D-24 修订）。其中论文因子的手工 Gate 场景仍适用于手工路径；D-33 已另行实现“自动 paper、人工 live”，当前操作以 `../runbooks/full-automation-paper.md` 为准。**
+> **状态：历史推演笔记（2026-07-02 初稿，2026-07-03 按 D-16~D-24 修订）。旧自动-paper runbook 已删除；当前产品与操作边界只看 `../plans/2026-09-14-alpha-research-reset.md`。**
 > 本文是对"如果所有阶段都按当前设计落地，用户日常会如何与 Hermes 量化 agent 协作"的一次想象实验。它不是 spec，不是承诺，不约束后续设计决策。它存在的意义是：让团队（目前就是你）在埋头实现具体模块时，有一个"这玩意儿最终是给人怎么用的"的直觉锚点。
 > 随着项目演进，本文可能与实际路线产生偏差——届时以 `docs/design/hermes_quant_agent_plan.md` 和 `docs/design/2026-07-01-roadmap-phases-0b-4.md` 为准。
 
@@ -31,7 +31,7 @@ Scope: read-only research digest. No trading action taken.
 
 你花 2 分钟扫一眼。NOMINAL，没有异常。AI 新闻看起来没有直接影响你的持仓的东西。你喝咖啡去了。
 
-**这背后发生了什么：** `hqa.premarket_digest` 在 cron 触发后，调用 `quant-system doctor` 检查安全基线，读取 23:00 collect 任务留下的 Futu 期权雷达 meta artifact，调 AI HOT API 拉取精选头条，组装成结构化简报，推送到 Discord。默认不现场重跑全量 Futu scan，因此可以快速完成；若 artifact 缺失或新闻源不可用，会明确标注 DEGRADED。
+**这背后发生了什么：** `hqa.premarket_digest` 在 cron 触发后，调用 `quant-system doctor` 检查安全基线，读取 22:00 collect 任务留下的 Futu 期权推荐 meta artifact，调 AI HOT API 拉取精选头条，组装成结构化简报，推送到 Discord。默认不现场重跑全量 Futu scan，因此可以快速完成；若 artifact 缺失或新闻源不可用，会明确标注 DEGRADED。
 
 ---
 
@@ -122,7 +122,7 @@ python3 -m hqa.factor_repro_cli backtest \
 HOLDOUT: last 183 days reserved; run --final ONCE before promotion (D-21)
 experiment_id=factor-repro-factor-amihud_liquidity-a1b2c3d4e5-20260714T120000123456Z-<12hex> best_run_id=run-001
 sharpe=1.18 total_return=0.42 max_drawdown=0.14
-report=/Users/.../reports/factor_repro_.../experiment_comparison_report.md
+report=${HOME}/reports/factor_repro_.../experiment_comparison_report.md
 Results are research evidence; a successful --final receipt is required before the separate Gate 3 code-review workspace.
 ```
 
@@ -138,12 +138,12 @@ python3 -m hqa.factor_repro_cli backtest \
 # stdout: final_backtest_receipt=backtest-<content-address>
 
 # Gate 3：在隔离 review worktree 生成 scoped patch（绝不自动 commit）
-cd /Users/sunyibo/programs/Hermes-quant-agent
+cd ${HOME}/programs/Hermes-quant-agent
 python3 -m hqa.factor_repro_cli promote \
   --candidate-id factor-amihud_liquidity-a1b2c3d4e5 \
   --expected-digest <sha256-from-verified-detail> \
   --final-backtest-receipt backtest-<content-address> \
-  --base-commit "$(git -C /Users/sunyibo/programs/ai-quant-platform rev-parse HEAD)"
+  --base-commit "$(git -C ${HOME}/programs/ai-quant-platform rev-parse HEAD)"
 # stdout: {promotion_id, worktree, patch, manifest}
 # 在返回的 worktree 中审查 scoped patch，人工 git switch/commit 完成 Gate 3
 ```

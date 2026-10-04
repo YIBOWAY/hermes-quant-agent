@@ -1,0 +1,775 @@
+{
+  "total": 33,
+  "visited": 33,
+  "routes": [
+    {
+      "route": "/agent-studio",
+      "source": "app/agent-studio/page.tsx",
+      "title": "旧智能体工作室",
+      "entry": "设置→实验室深页→智能体工作室",
+      "entry_source": "app/settings/page.tsx:13",
+      "write_scope": "只读候选/源码/审计",
+      "coverage_owner_or_status": "secondary_tested",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/agent-studio",
+          "evidence": "browser-secondary/57-agent-studio.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/ai-news",
+      "source": "app/ai-news/page.tsx",
+      "title": "AI新闻",
+      "entry": "侧栏→动态/日报；筛选/搜索/日期",
+      "entry_source": "components/forms/AiNewsView.tsx:220",
+      "write_scope": "读源/cache，无研究/账户作业",
+      "coverage_owner_or_status": "secondary_tested",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/ai-news",
+          "evidence": "browser-secondary/30-news-feed.txt"
+        },
+        {
+          "url": "<local-service>/zh/ai-news",
+          "evidence": "browser-secondary/31-news-no-results.txt"
+        },
+        {
+          "url": "<local-service>/zh/ai-news",
+          "evidence": "browser-secondary/32-news-daily.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/backtest/[runId]",
+      "source": "app/backtest/[runId]/page.tsx",
+      "title": "单次回测详情",
+      "entry": "回测器最近/历史记录；目录回测型结果",
+      "entry_source": "app/backtest/page.tsx:172",
+      "write_scope": "只读",
+      "coverage_owner_or_status": "not_tested_secondary",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/backtest/backtest-20260809T194031Z-2f374376",
+          "evidence": "browser/053-backtest-detail.txt"
+        },
+        {
+          "url": "<local-service>/zh/backtest/backtest-20261003T184837Z-051e69b4",
+          "evidence": "browser/isolated/004-backtest-finished.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/backtest",
+      "source": "app/backtest/page.tsx",
+      "title": "回测器",
+      "entry": "策略与因子→回测工具；设置深页",
+      "entry_source": "app/backtest/page.tsx:150",
+      "write_scope": "提交写研究回测产物",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/backtest",
+          "evidence": "browser/049-backtest.txt"
+        },
+        {
+          "url": "<local-service>/zh/backtest",
+          "evidence": "browser/051-backtest-draft-selection.txt"
+        },
+        {
+          "url": "<local-service>/zh/backtest?include_sample=1",
+          "evidence": "browser/052-backtest-sample-history.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/brief/[publicId]",
+      "source": "app/brief/[publicId]/page.tsx",
+      "title": "历史日报",
+      "entry": "日报左侧具体日期，周月报来源日报",
+      "entry_source": "components/brief/BriefArchiveSidebar.tsx:301",
+      "write_scope": "只读",
+      "coverage_owner_or_status": "secondary_tested",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/brief/brf_20260930_prg44r",
+          "evidence": "browser-secondary/63-brief-day-detail.txt"
+        },
+        {
+          "url": "<local-service>/zh/brief/brf_20260930_prg44r",
+          "evidence": "browser-secondary/64-mobile-brief.txt"
+        },
+        {
+          "url": "<local-service>/zh/brief/brf_20260930_prg44r",
+          "evidence": "browser-secondary/65-mobile-nav.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/brief",
+      "source": "app/brief/page.tsx",
+      "title": "今日日报",
+      "entry": "侧栏日报；历史日周月、收益区间",
+      "entry_source": "app/brief/page.tsx:734",
+      "write_scope": "读取；不手工归档",
+      "coverage_owner_or_status": "secondary_tested",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/brief",
+          "evidence": "browser-secondary/16-brief-today.txt"
+        },
+        {
+          "url": "<local-service>/zh/brief?range=7d",
+          "evidence": "browser-secondary/17-brief-range.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/brief/rollup/[publicId]",
+      "source": "app/brief/rollup/[publicId]/page.tsx",
+      "title": "历史周月报",
+      "entry": "日报历史→周报/月报→具体篇目",
+      "entry_source": "app/brief/rollup/[publicId]/page.tsx:19",
+      "write_scope": "只读",
+      "coverage_owner_or_status": "secondary_tested",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/brief/rollup/brw_20260921_5g0k9f",
+          "evidence": "browser-secondary/18-brief-week-detail.txt"
+        },
+        {
+          "url": "<local-service>/zh/brief/rollup/brw_20260921_5g0k9f",
+          "evidence": "browser-secondary/19-brief-month-index.txt"
+        },
+        {
+          "url": "<local-service>/zh/brief/rollup/brm_20260801_nv46ih",
+          "evidence": "browser-secondary/20-brief-month-detail.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/collection",
+      "source": "app/collection/page.tsx",
+      "title": "策略与因子",
+      "entry": "侧栏；研究/策略/因子分类+搜索+详情",
+      "entry_source": "components/collection/CollectionWorkbench.tsx:480",
+      "write_scope": "只读",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/collection",
+          "evidence": "browser/006-collection.txt"
+        },
+        {
+          "url": "<local-service>/zh/collection",
+          "evidence": "browser/007-collection-loaded.txt"
+        },
+        {
+          "url": "<local-service>/zh/collection",
+          "evidence": "browser/008-collection-empty-search.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/company-research",
+      "source": "app/company-research/page.tsx",
+      "title": "公司研究",
+      "entry": "侧栏→输入symbol→快照；4tab/同业对比/更新/权限",
+      "entry_source": "components/research/CompanyResearchView.tsx:400",
+      "write_scope": "刷新保存公司快照/权限结果，无账户或研究作业",
+      "coverage_owner_or_status": "secondary_tested",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/company-research",
+          "evidence": "browser-secondary/10-company-empty.txt"
+        },
+        {
+          "url": "<local-service>/zh/company-research?symbol=NVDA",
+          "evidence": "browser-secondary/11-company-nvda.txt"
+        },
+        {
+          "url": "<local-service>/zh/company-research?symbol=NVDA",
+          "evidence": "browser-secondary/12-company-financials.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/docs/reversal-momentum",
+      "source": "app/docs/reversal-momentum/page.tsx",
+      "title": "反转动量方法文档",
+      "entry": "策略目录方法文档；手机导航文档",
+      "entry_source": "components/forms/StrategyCatalogWorkbench.tsx:331",
+      "write_scope": "只读",
+      "coverage_owner_or_status": "not_tested_secondary",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/docs/reversal-momentum",
+          "evidence": "browser/060-strategy-method-doc.txt"
+        },
+        {
+          "url": "<local-service>/zh/docs/reversal-momentum",
+          "evidence": "browser-secondary-isolated/19-strategy-method-doc.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/experiments",
+      "source": "app/experiments/page.tsx",
+      "title": "实验管理",
+      "entry": "设置→实验管理→实验选择，sweep/folds/runs/summary",
+      "entry_source": "components/forms/ExperimentTabs.tsx:161",
+      "write_scope": "运行写研究产物；最佳参数转回测只填表",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/experiments",
+          "evidence": "browser/061-experiments.txt"
+        },
+        {
+          "url": "<local-service>/zh/experiments",
+          "evidence": "browser-secondary-isolated/05-experiment-sweep.txt"
+        },
+        {
+          "url": "<local-service>/zh/experiments",
+          "evidence": "browser-secondary-isolated/6-experiment-tab-0.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/factor-lab/[runId]",
+      "source": "app/factor-lab/[runId]/page.tsx",
+      "title": "因子运行详情",
+      "entry": "因子实验室最近记录ID链接",
+      "entry_source": "components/forms/FactorLabDashboard.tsx:340",
+      "write_scope": "只读",
+      "coverage_owner_or_status": "not_tested_secondary",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/factor-lab/factor-20261003T185122Z-14b39cdb",
+          "evidence": "browser-secondary-isolated/02-factor-run-detail.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/factor-lab",
+      "source": "app/factor-lab/page.tsx",
+      "title": "因子实验室",
+      "entry": "策略与因子→因子实验室；设置深页",
+      "entry_source": "components/forms/FactorLabDashboard.tsx:420",
+      "write_scope": "cross/timing只读，运行写研究",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/factor-lab",
+          "evidence": "browser/054-factor-lab.txt"
+        },
+        {
+          "url": "<local-service>/zh/factor-lab",
+          "evidence": "browser/055-factor-timing.txt"
+        },
+        {
+          "url": "<local-service>/zh/factor-lab?provider=sample&universe_id=etf&symbol=QQQ&benchmark_symbol=QQQ&start=2024-01-02&end=2024-12-31&lookback=20",
+          "evidence": "browser-secondary-isolated/01-factor-dashboard-sample.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/hermes",
+      "source": "app/hermes/page.tsx",
+      "title": "Hermes助手",
+      "entry": "侧栏Hermes助手；今日/研究/模拟；近期会话",
+      "entry_source": "components/hermes/desk/HermesDeskChatRail.tsx:319",
+      "write_scope": "聊天/分叉/停止/批准会写会话，研究消息可创建研究",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/hermes",
+          "evidence": "browser/001-hermes-home.txt"
+        },
+        {
+          "url": "<local-service>/zh/hermes",
+          "evidence": "browser/002-hermes-research.txt"
+        },
+        {
+          "url": "<local-service>/zh/hermes",
+          "evidence": "browser/003-hermes-paper.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/hermes/results/[kind]/[resourceId]",
+      "source": "app/hermes/results/[kind]/[resourceId]/page.tsx",
+      "title": "统一结果详情",
+      "entry": "结果目录卡片→确切kind/resourceId；原始记录链接",
+      "entry_source": "components/hermes/results/UnifiedResultsIndex.tsx:417",
+      "write_scope": "只读",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/hermes/results/portfolio_risk/portfolio-risk%3A99801128b23c464d63b1ff2b",
+          "evidence": "browser/069-risk-unavailable-detail.txt"
+        },
+        {
+          "url": "<local-service>/zh/hermes/results/opportunity_summary/opportunity_summary%3Af43be0bb21c2ac1b5e80e5e2",
+          "evidence": "browser/071-opportunity-result-detail.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/hermes/results",
+      "source": "app/hermes/results/page.tsx",
+      "title": "统一结果目录",
+      "entry": "Hermes结果/源码保留路由；筛选/分页",
+      "entry_source": "components/hermes/results/UnifiedResultsIndex.tsx:353",
+      "write_scope": "只读",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/hermes/results",
+          "evidence": "browser/067-hermes-results.txt"
+        },
+        {
+          "url": "<local-service>/zh/hermes/results?kind=portfolio_risk",
+          "evidence": "browser/068-result-kind-filter.txt"
+        },
+        {
+          "url": "<local-service>/zh/hermes/results?search=E2E_NO_MATCH_20261004",
+          "evidence": "browser/070-results-empty-search.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/hermes/sessions/[sessionId]",
+      "source": "app/hermes/sessions/[sessionId]/page.tsx",
+      "title": "保存会话详情",
+      "entry": "当前近期会话链接实际为 /hermes?hermes_session_id=；没有找到面向用户的详情深链入口，保留直达路由",
+      "entry_source": "components/hermes/desk/HermesDeskChatRail.tsx:319",
+      "write_scope": "读历史；显式fork会建新会话",
+      "coverage_owner_or_status": "not_tested_secondary",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/hermes/sessions/opaque-session-or-run-b07fa53cccf7",
+          "evidence": "browser/076-session-detail.txt"
+        },
+        {
+          "url": "<local-service>/zh/hermes/sessions/20260909_030238_71fc0fee",
+          "evidence": "browser/077-external-session.txt"
+        },
+        {
+          "url": "<local-service>/zh/hermes/sessions/20260909_030238_71fc0fee",
+          "evidence": "browser/078-external-fork-request.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/library",
+      "source": "app/library/page.tsx",
+      "title": "候选库",
+      "entry": "Hermes研究/模拟账→候选库；不在默认侧栏",
+      "entry_source": "components/hermes/desk/HermesDeskToday.tsx:392",
+      "write_scope": "启用候选正式配资，隔离验",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/library",
+          "evidence": "browser/042-library.txt"
+        },
+        {
+          "url": "<local-service>/zh/library",
+          "evidence": "browser/043-library-empty.txt"
+        },
+        {
+          "url": "<local-service>/zh/library",
+          "evidence": "browser/044-library-filter-identity.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/options-buyside",
+      "source": "app/options-buyside/page.tsx",
+      "title": "买方期权",
+      "entry": "侧栏→看涨假设→运行分析",
+      "entry_source": "components/forms/BuySideOptionsAssistant.tsx:436",
+      "write_scope": "行情读取与情景计算，无订单",
+      "coverage_owner_or_status": "secondary_blocked_stale_quotes",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/options-buyside",
+          "evidence": "browser-secondary/27-buyside-invalid-target.txt"
+        },
+        {
+          "url": "<local-service>/zh/options-buyside",
+          "evidence": "browser-secondary/28-buyside-result.txt"
+        },
+        {
+          "url": "<local-service>/zh/options-buyside",
+          "evidence": "browser-secondary/29-buyside-glossary.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/options-radar/[symbol]",
+      "source": "app/options-radar/[symbol]/page.tsx",
+      "title": "期权标的详情",
+      "entry": "推荐候选行跳转；本轮无受支持候选，UI无可点入口",
+      "entry_source": "components/forms/OptionsRadarView.tsx:737",
+      "write_scope": "只读",
+      "coverage_owner_or_status": "blocked_no_candidate_link",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/options-radar/SPY",
+          "evidence": "browser/084-radar-symbol-no-supported-data.txt"
+        },
+        {
+          "url": "<local-service>/zh/options-radar/SPY",
+          "evidence": "browser/085-radar-symbol-live-chain.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/options-radar",
+      "source": "app/options-radar/page.tsx",
+      "title": "期权推荐",
+      "entry": "侧栏→历史/策略/行业/DTE；扫描详情",
+      "entry_source": "components/forms/OptionsRadarView.tsx:442",
+      "write_scope": "立即更新会重生成canonical推荐，未触发",
+      "coverage_owner_or_status": "secondary_blocked_latest_snapshot",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/options-radar",
+          "evidence": "browser-secondary/24-radar-stale.txt"
+        },
+        {
+          "url": "<local-service>/zh/options-radar",
+          "evidence": "browser-secondary/25-radar-history-filter.txt"
+        },
+        {
+          "url": "<local-service>/zh/options-radar",
+          "evidence": "browser-secondary/26-radar-empty-filters.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/options-screener",
+      "source": "app/options-screener/page.tsx",
+      "title": "卖方期权筛选",
+      "entry": "侧栏→预设/条件→开始分析→详情",
+      "entry_source": "components/forms/OptionsScreenerForm.tsx:244",
+      "write_scope": "行情读取/本地评分，无订单",
+      "coverage_owner_or_status": "secondary_tested_with_finding",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/options-screener",
+          "evidence": "browser-secondary/21-options-screen-start.txt"
+        },
+        {
+          "url": "<local-service>/zh/options-screener",
+          "evidence": "browser-secondary/22-options-screen-result.txt"
+        },
+        {
+          "url": "<local-service>/zh/options-screener",
+          "evidence": "browser-secondary/23-options-screen-detail.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/options-tools",
+      "source": "app/options-tools/page.tsx",
+      "title": "期权工具8页",
+      "entry": "默认侧栏隐藏；本轮按源码一次直达，8tab实测",
+      "entry_source": "components/forms/OptionsToolsWorkbench.tsx:69",
+      "write_scope": "大多只读计算；加入自选会写研究清单未触发",
+      "coverage_owner_or_status": "secondary_tested_partial_inputs",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/options-tools",
+          "evidence": "browser-secondary/38-tools-greeks.txt"
+        },
+        {
+          "url": "<local-service>/zh/options-tools",
+          "evidence": "browser-secondary/39-tools-rank.txt"
+        },
+        {
+          "url": "<local-service>/zh/options-tools",
+          "evidence": "browser-secondary/40-tools-score.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/",
+      "source": "app/page.tsx",
+      "title": "默认首页",
+      "entry": "浏览器访问 /zh，shell开启则转Hermes",
+      "entry_source": "app/page.tsx:14",
+      "write_scope": "只读",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh",
+          "evidence": "browser/redirects.json"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/paper-trading/[runId]",
+      "source": "app/paper-trading/[runId]/page.tsx",
+      "title": "历史模拟回放详情",
+      "entry": "模拟账户→历史回放tab→最近/历史记录ID",
+      "entry_source": "app/paper-trading/page.tsx:415",
+      "write_scope": "详情只读，回放创建研究产物",
+      "coverage_owner_or_status": "not_tested_secondary",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/paper-trading/paper-20261003T190110Z-dc461574",
+          "evidence": "browser/isolated/031-paper-replay-detail.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/paper-trading",
+      "source": "app/paper-trading/page.tsx",
+      "title": "模拟账户及持仓地图",
+      "entry": "侧栏；live/replay；打开持仓地图(view=map)",
+      "entry_source": "app/paper-trading/page.tsx:481",
+      "write_scope": "账户订单/冻结/撤单/调仓/策略信号执行均正式写，须隔离",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/paper-trading",
+          "evidence": "browser/029-paper-account.txt"
+        },
+        {
+          "url": "<local-service>/zh/paper-trading",
+          "evidence": "browser/030-paper-sleeves-expanded.txt"
+        },
+        {
+          "url": "<local-service>/zh/paper-trading",
+          "evidence": "browser/031-grok-sleeve-details.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/polymarket",
+      "source": "app/polymarket/page.tsx",
+      "title": "预测市场",
+      "entry": "设置→实验室深页→Polymarket",
+      "entry_source": "app/settings/page.tsx:12",
+      "write_scope": "scan读公共市场；collect/backtest写研究产物未触发",
+      "coverage_owner_or_status": "secondary_blocked_provider_timeout",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/polymarket",
+          "evidence": "browser-secondary/36-polymarket.txt"
+        },
+        {
+          "url": "<local-service>/zh/polymarket",
+          "evidence": "browser-secondary/37-polymarket-scan.txt"
+        },
+        {
+          "url": "<local-service>/zh/polymarket?provider=sample&cache_mode=prefer_cache&limit=6",
+          "evidence": "browser-secondary-isolated/12-polymarket-sample-books.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/research-evaluation",
+      "source": "app/research-evaluation/page.tsx",
+      "title": "策略研究与回测",
+      "entry": "策略与因子→策略研究与回测，模拟账户→模拟运行复盘",
+      "entry_source": "components/collection/CollectionWorkbench.tsx:529",
+      "write_scope": "更新/提案/计算会写研究或复盘产物",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/research-evaluation",
+          "evidence": "browser/013-research-evaluation.txt"
+        },
+        {
+          "url": "<local-service>/zh/research-evaluation",
+          "evidence": "browser/014-research-studies-loaded.txt"
+        },
+        {
+          "url": "<local-service>/zh/research-evaluation",
+          "evidence": "browser/016-studies-date-rule-source.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/settings",
+      "source": "app/settings/page.tsx",
+      "title": "设置",
+      "entry": "侧栏；语言/只读脱敏配置/六深页",
+      "entry_source": "app/settings/page.tsx:12",
+      "write_scope": "仅语言cookie，无安全写入",
+      "coverage_owner_or_status": "secondary_tested",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/settings",
+          "evidence": "browser-secondary/34-settings.txt"
+        },
+        {
+          "url": "<local-service>/en/settings",
+          "evidence": "browser-secondary/35-settings-en.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/strategies/[runId]",
+      "source": "app/strategies/[runId]/page.tsx",
+      "title": "策略复现详情",
+      "entry": "策略目录仅result_type=replication结果的查看链接",
+      "entry_source": "components/forms/StrategyCatalogWorkbench.tsx:410",
+      "write_scope": "只读",
+      "coverage_owner_or_status": "not_tested_secondary",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/strategies/replication-20261003T185311Z-ab915d70",
+          "evidence": "browser/isolated/034-replication-alias.txt"
+        },
+        {
+          "url": "<local-service>/zh/strategies/replication-20261003T185311Z-ab915d70",
+          "evidence": "browser-secondary-isolated/18-monthly-detail-stable.txt"
+        },
+        {
+          "url": "<local-service>/zh/strategies/replication-20261003T185311Z-ab915d70",
+          "evidence": "browser-secondary-isolated/20-monthly-detail-hydrated.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/strategies",
+      "source": "app/strategies/page.tsx",
+      "title": "策略目录",
+      "entry": "设置→策略目录",
+      "entry_source": "components/forms/StrategyCatalogWorkbench.tsx:298",
+      "write_scope": "运行生成研究产物",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/strategies",
+          "evidence": "browser/057-strategies.txt"
+        },
+        {
+          "url": "<local-service>/zh/strategies",
+          "evidence": "browser/058-strategy-draft.txt"
+        },
+        {
+          "url": "<local-service>/zh/strategies",
+          "evidence": "browser/059-strategy-reversal.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/strategy-library",
+      "source": "app/strategy-library/page.tsx",
+      "title": "我的策略",
+      "entry": "策略与因子页右上我的策略",
+      "entry_source": "components/collection/CollectionWorkbench.tsx:481",
+      "write_scope": "保存/validate写研究；enable可能$10000配资",
+      "coverage_owner_or_status": "main_agent",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/strategy-library",
+          "evidence": "browser/045-strategy-library.txt"
+        },
+        {
+          "url": "<local-service>/zh/strategy-library",
+          "evidence": "browser/046-strategy-compose-form.txt"
+        },
+        {
+          "url": "<local-service>/zh/strategy-library",
+          "evidence": "browser/047-strategy-compose-valid.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    },
+    {
+      "route": "/watch",
+      "source": "app/watch/page.tsx",
+      "title": "市场研判",
+      "entry": "侧栏→美股风险/亚洲泡沫/个股行情",
+      "entry_source": "components/watch/WatchMonitor.tsx:48",
+      "write_scope": "行情读取与cache；更新Grok按钮会写研判",
+      "coverage_owner_or_status": "secondary_tested",
+      "surface_visited": true,
+      "evidence": [
+        {
+          "url": "<local-service>/zh/watch",
+          "evidence": "browser-secondary/01-watch-cross.txt"
+        },
+        {
+          "url": "<local-service>/zh/watch",
+          "evidence": "browser-secondary/02-watch-macro.txt"
+        },
+        {
+          "url": "<local-service>/zh/watch",
+          "evidence": "browser-secondary/03-watch-month.txt"
+        }
+      ],
+      "scope_note": "页面/路由覆盖，不等于所有成功、失败和写入分支通过；细项以case-matrix为准"
+    }
+  ]
+}

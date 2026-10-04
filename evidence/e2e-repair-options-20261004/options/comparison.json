@@ -1,0 +1,14 @@
+{
+  "label": "Frozen-input before/after comparison; not randomized A/B or strategy performance",
+  "run_date": "2026-10-02",
+  "scanned": 1042,
+  "before_displayed_eligible": 50,
+  "before_displayed_below_apr": 50,
+  "after_eligible": 0,
+  "after_hard_gate_rejected": 980,
+  "after_preference_rejected": 62,
+  "observation_rows_shown": 10,
+  "highest_apr_otherwise_eligible": 11.828905039914211,
+  "all_hard_gate_reasons_unchanged": true,
+  "account_or_history_write": false
+}

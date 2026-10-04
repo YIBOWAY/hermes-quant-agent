@@ -146,7 +146,12 @@ def test_weekly_projection_degrades_malformed_rows_without_nonfinite_output() ->
         as_of=AS_OF,
         reviews=[{"ts": "not-a-time", "status": "draft"}],
         safety_runs=[{"ts": None, "alert": True}],
-        signal_runs=[{"ts": AS_OF, "signal_records": "not-a-list"}],
+        signal_runs=[
+            {
+                "ts": "2026-07-10T00:00:00Z",
+                "signal_records": [{"signal_id": "sig_partial"}, {}],
+            }
+        ],
         predictions=[
             {
                 "created_at": "2026-07-06T00:00:00Z",
@@ -156,11 +161,23 @@ def test_weekly_projection_degrades_malformed_rows_without_nonfinite_output() ->
                 "direction_brier": math.nan,
             }
         ],
-        opportunities=[{"signal_id": "bad"}],
+        opportunities=[
+            _opportunity(
+                "sig_bad_missed",
+                observed_at="2026-07-10T00:00:00Z",
+                resolution="missed",
+                missed_reason="invalid_reason",
+                assessed_at="2026-07-10T01:00:00Z",
+            )
+        ],
     )
 
     assert artifact["status"] == "degraded"
     assert artifact["reason_codes"]
+    assert artifact["data"]["unique_signal_count"] == 0
+    assert artifact["data"]["prediction_created_count"] == 0
+    assert artifact["data"]["opportunity_observed_count"] == 0
+    assert artifact["data"]["opportunity_missed_count"] == 0
     assert artifact["data"]["limitations"] == artifact["reason_codes"]
     json.dumps(artifact, allow_nan=False)
 
@@ -228,3 +245,47 @@ def test_projection_write_is_atomic_private_and_round_trips(tmp_path) -> None:
     assert path.stat().st_mode & 0o777 == 0o600
     assert json.loads(path.read_text(encoding="utf-8")) == artifact
     assert not list(path.parent.glob("*.tmp"))
+
+
+def test_opportunity_summary_degrades_when_nothing_is_actionable() -> None:
+    rows = [
+        _opportunity(
+            f"sig_noise_{index}",
+            observed_at="2026-07-07T00:00:00Z",
+            resolution="not_actionable",
+        )
+        for index in range(5)
+    ]
+
+    artifact = weekly_review.build_opportunity_summary(
+        as_of=AS_OF,
+        opportunities=rows,
+    )
+
+    assert artifact["status"] == "degraded"
+    assert "no_actionable_opportunities" in artifact["reason_codes"]
+    assert artifact["data"]["total_count"] == 5
+    assert artifact["data"]["resolution_counts"]["not_actionable"] == 5
+
+
+def test_opportunity_summary_stays_available_with_real_outcomes() -> None:
+    rows = [
+        _opportunity(
+            "sig_mixed_a",
+            observed_at="2026-07-07T00:00:00Z",
+            resolution="not_actionable",
+        ),
+        _opportunity(
+            "sig_mixed_b",
+            observed_at="2026-07-07T00:00:00Z",
+            resolution="declined",
+        ),
+    ]
+
+    artifact = weekly_review.build_opportunity_summary(
+        as_of=AS_OF,
+        opportunities=rows,
+    )
+
+    assert artifact["status"] == "available"
+    assert artifact["reason_codes"] == []

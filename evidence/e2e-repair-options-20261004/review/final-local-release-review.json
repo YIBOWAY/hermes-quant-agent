@@ -1,0 +1,291 @@
+{
+  "schema": "hqa.final_local_release_review/v1",
+  "reviewed_at": "2026-10-04T00:54:37.419916+00:00",
+  "status": "approved_for_local_release",
+  "source_root": "<platform-repository>",
+  "source_base_sha": "ef022b724b25dabf6719b5dccc7da9c802bbc488",
+  "reviewer": "runtime_claims independent read-only reviewer",
+  "skill": "<local-home>/.agents/skills/engineering-code-reviewer/SKILL.md",
+  "reviewed_files": [
+    "docs/guides/backtester.md",
+    "docs/guides/hermes-sessions.md",
+    "docs/guides/options-recommendations.md",
+    "docs/guides/paper-trading.md",
+    "docs/options/options_screener_api.md",
+    "docs/options/options_screener_learning.md",
+    "src/frontend/app/paper-trading/page.tsx",
+    "src/frontend/app/strategies/[runId]/page.tsx",
+    "src/frontend/components/collection/CollectionWorkbench.tsx",
+    "src/frontend/components/forms/BacktestForm.tsx",
+    "src/frontend/components/forms/OptionsScreenerForm.tsx",
+    "src/frontend/components/forms/OptionsScreenerResults.test.tsx",
+    "src/frontend/components/forms/OptionsScreenerResults.tsx",
+    "src/frontend/components/forms/PaperStrategySleevesPanel.tsx",
+    "src/frontend/components/forms/StrategyCatalogWorkbench.test.tsx",
+    "src/frontend/components/forms/StrategyCatalogWorkbench.tsx",
+    "src/frontend/components/forms/formValidationMessages.test.ts",
+    "src/frontend/components/hermes/ComposerSubmitController.tsx",
+    "src/frontend/components/hermes/results/UnifiedResultDetail.tsx",
+    "src/frontend/components/hermes/sessions/HermesSessionDeepLinkBinder.tsx",
+    "src/frontend/components/hermes/sessions/HermesSessionForkController.tsx",
+    "src/frontend/lib/api.generated.ts",
+    "src/frontend/lib/api.ts",
+    "src/frontend/lib/hermes/resultsReadModel.test.ts",
+    "src/frontend/lib/hermes/resultsReadModel.ts",
+    "src/frontend/lib/hermes/sessionForkUi.test.ts",
+    "src/frontend/tests/e2e/collection-source-switch.spec.ts",
+    "src/frontend/tests/e2e/hermes-session-switch.spec.ts",
+    "src/quant_system/api/routes/hermes.py",
+    "src/quant_system/api/routes/paper.py",
+    "src/quant_system/api/schemas/backtest.py",
+    "src/quant_system/api/schemas/paper.py",
+    "src/quant_system/execution/paper_strategy_sleeve_storage.py",
+    "src/quant_system/options/models.py",
+    "src/quant_system/options/radar_storage.py",
+    "src/quant_system/options/screener.py",
+    "src/quant_system/options/seller_score.py",
+    "tests/test_api_backtest.py",
+    "tests/test_api_hermes_gateway.py",
+    "tests/test_api_paper_config_catalog.py",
+    "tests/test_options_radar_storage_op1.py",
+    "tests/test_options_screener.py"
+  ],
+  "changed_product_file_count": 24,
+  "code_sha256": {
+    "src/frontend/app/paper-trading/page.tsx": "05536c4ee41c9108474c0222a553a009c83a15009f157ebdbc4ff7a13eb5ad5a",
+    "src/frontend/app/strategies/[runId]/page.tsx": "c08a34032a006927c6b2ddc72e0dfd33f9b35004df8de1a2691ed1898d13dffc",
+    "src/frontend/components/collection/CollectionWorkbench.tsx": "22e55b69bb75e5438b4585498b2a7d0615cfca21b0407a58cc3fa468e9f0ffd0",
+    "src/frontend/components/forms/BacktestForm.tsx": "a0c46197ab29258932771e77b6c29295ee23ddd3390ca4c43a3ca3a08e22e61f",
+    "src/frontend/components/forms/OptionsScreenerForm.tsx": "b59d274c629a5657da6282f4c2de85d0e79a23bc4b4f2b9029a9d40730c1961f",
+    "src/frontend/components/forms/OptionsScreenerResults.tsx": "ae450db9ac9550a97b574d37c2e59e5249d7efd57a7ead537a608e9fcd60555b",
+    "src/frontend/components/forms/PaperStrategySleevesPanel.tsx": "d96cd50996cc317caf57751c44164da3f0f83b8b79c4b83e9df66615772887ea",
+    "src/frontend/components/forms/StrategyCatalogWorkbench.tsx": "a0c585e84ebd5c35e88eb8df696b92fd039bdeb309723b6c56553e33e18632e7",
+    "src/frontend/components/hermes/ComposerSubmitController.tsx": "03a9528ca15026625ecbb50d67c300137a0fc15032885971cf170f81fecc75ae",
+    "src/frontend/components/hermes/results/UnifiedResultDetail.tsx": "4aa0fbbeb5db1e9e7b712354d010f239b008090cd6700093b563ed6f17449948",
+    "src/frontend/components/hermes/sessions/HermesSessionDeepLinkBinder.tsx": "c6dcbe16a08034905030ae1ef174f5f93d342074da99400a73e99d0f76363ff5",
+    "src/frontend/components/hermes/sessions/HermesSessionForkController.tsx": "8f79b9ba73b70f704a8fbfe73a7055f02e23454d5a97504b8bc978e0a69022e4",
+    "src/frontend/lib/api.generated.ts": "c0d97fd2e027007b5173a91ffe00115540e8df3885e921ca401ddefc3c6f1dc9",
+    "src/frontend/lib/api.ts": "301e475542db5d91b22ab747b52505dd9a5739d96a633e38642b4d9a5ed6f862",
+    "src/frontend/lib/hermes/resultsReadModel.ts": "3aa7ab70212256f46c5a2728e03f45ced6d7d2fa2debb2a3fd842e816a5986c4",
+    "src/quant_system/api/routes/hermes.py": "234118b0f102c3ec5d114e40cd38e71237f483742e7c10c5d7bc1d588c005e4c",
+    "src/quant_system/api/routes/paper.py": "b44c3a1cb77bd8612ea831c5afbb0a38f39a70bd9c8c4e878215c867e3f55b11",
+    "src/quant_system/api/schemas/backtest.py": "7dd9099f60f016aa5e2ef2e1445a21be01b0081066bef95d215fc5c8b03b940e",
+    "src/quant_system/api/schemas/paper.py": "ec330e73286987ec2776df76af9e79036123fe4666df5d5a19f394b3739faa95",
+    "src/quant_system/execution/paper_strategy_sleeve_storage.py": "9c3047b1f6c3d40403d13bf1ffd9df4342c48491950196a49939261039a9158b",
+    "src/quant_system/options/models.py": "c2bc51d3841c88ee5fa7b90beb0dfb45ec8ace8d01f631d1387630c76f99af1c",
+    "src/quant_system/options/radar_storage.py": "a56852406445b3505df794541afe88b9534d516e6141bc7d2974746eb4a9169e",
+    "src/quant_system/options/screener.py": "01b50bfb651edc9c6dc060b51dc8671a14660317f591e8a59c4df7fb91ce978a",
+    "src/quant_system/options/seller_score.py": "1e8d18d8cc362e5a6662e9c0bf4f58694e47714817757633b0eaea3427786023"
+  },
+  "code_manifest_sha256": "e4cc0d718d84bc89dd4a5a58c618337cc95492c5a63fbe9439caa272d5cd08fd",
+  "code_manifest_hash_rule": "sha256 of UTF-8 json.dumps(code_sha256,sort_keys=True,separators=(comma,colon)); no trailing newline",
+  "all_changed_file_sha256": {
+    "docs/guides/backtester.md": "d61b6ed762467d9894d6d20c1235cb14d66b0634012e8f9bb3654eaa14708b2d",
+    "docs/guides/hermes-sessions.md": "9c44aed2ed73aa0246e2eaabf1e7d99bcfb674b8837968ff1da859029b3ff6d7",
+    "docs/guides/options-recommendations.md": "c711639b6be064baf659138630af7984aefe35fee3652d5fa592d1c92e047d61",
+    "docs/guides/paper-trading.md": "eac32f2e6cd34c55212546cc5440828f45be5f140862771b71bfa5d95736a856",
+    "docs/options/options_screener_api.md": "4521853d6b2499561f5a21d64d9be5b4810581d26b0cdfe3f848474c857187c1",
+    "docs/options/options_screener_learning.md": "2237ca688702a3c3bb1491b0f9379ac6e58767246728320e3bf9352bce11466b",
+    "src/frontend/app/paper-trading/page.tsx": "05536c4ee41c9108474c0222a553a009c83a15009f157ebdbc4ff7a13eb5ad5a",
+    "src/frontend/app/strategies/[runId]/page.tsx": "c08a34032a006927c6b2ddc72e0dfd33f9b35004df8de1a2691ed1898d13dffc",
+    "src/frontend/components/collection/CollectionWorkbench.tsx": "22e55b69bb75e5438b4585498b2a7d0615cfca21b0407a58cc3fa468e9f0ffd0",
+    "src/frontend/components/forms/BacktestForm.tsx": "a0c46197ab29258932771e77b6c29295ee23ddd3390ca4c43a3ca3a08e22e61f",
+    "src/frontend/components/forms/OptionsScreenerForm.tsx": "b59d274c629a5657da6282f4c2de85d0e79a23bc4b4f2b9029a9d40730c1961f",
+    "src/frontend/components/forms/OptionsScreenerResults.test.tsx": "e543586e562ff69406b8dda90df315e9a3d3e591e688ed88891f3caead92b71a",
+    "src/frontend/components/forms/OptionsScreenerResults.tsx": "ae450db9ac9550a97b574d37c2e59e5249d7efd57a7ead537a608e9fcd60555b",
+    "src/frontend/components/forms/PaperStrategySleevesPanel.tsx": "d96cd50996cc317caf57751c44164da3f0f83b8b79c4b83e9df66615772887ea",
+    "src/frontend/components/forms/StrategyCatalogWorkbench.test.tsx": "5133b6bf7ed91a1c4185467b4df7eee790a3adc41cd781384876dc8831ee74e3",
+    "src/frontend/components/forms/StrategyCatalogWorkbench.tsx": "a0c585e84ebd5c35e88eb8df696b92fd039bdeb309723b6c56553e33e18632e7",
+    "src/frontend/components/forms/formValidationMessages.test.ts": "fffeea5edc2d50fdac67bf7bc74dd932843b2e16c5ff46a9ccf7ea54dda06d72",
+    "src/frontend/components/hermes/ComposerSubmitController.tsx": "03a9528ca15026625ecbb50d67c300137a0fc15032885971cf170f81fecc75ae",
+    "src/frontend/components/hermes/results/UnifiedResultDetail.tsx": "4aa0fbbeb5db1e9e7b712354d010f239b008090cd6700093b563ed6f17449948",
+    "src/frontend/components/hermes/sessions/HermesSessionDeepLinkBinder.tsx": "c6dcbe16a08034905030ae1ef174f5f93d342074da99400a73e99d0f76363ff5",
+    "src/frontend/components/hermes/sessions/HermesSessionForkController.tsx": "8f79b9ba73b70f704a8fbfe73a7055f02e23454d5a97504b8bc978e0a69022e4",
+    "src/frontend/lib/api.generated.ts": "c0d97fd2e027007b5173a91ffe00115540e8df3885e921ca401ddefc3c6f1dc9",
+    "src/frontend/lib/api.ts": "301e475542db5d91b22ab747b52505dd9a5739d96a633e38642b4d9a5ed6f862",
+    "src/frontend/lib/hermes/resultsReadModel.test.ts": "8ad0bc15f1da817cb2326d75e670ecf65e9e15c7efc2882ca9a469a61c18b05e",
+    "src/frontend/lib/hermes/resultsReadModel.ts": "3aa7ab70212256f46c5a2728e03f45ced6d7d2fa2debb2a3fd842e816a5986c4",
+    "src/frontend/lib/hermes/sessionForkUi.test.ts": "43070dc6cd4139c37946dc469ed547a4e14ad0078d7578b5adf17a1a6d2502ce",
+    "src/frontend/tests/e2e/collection-source-switch.spec.ts": "c503536720a0cc6c09926f50683c7267a408d6f54f8106e701feb230c2c3d915",
+    "src/frontend/tests/e2e/hermes-session-switch.spec.ts": "c8294f4e774e0975cb93786d08978b546d2cdefc0f685d2ee18738a1ef8b94d6",
+    "src/quant_system/api/routes/hermes.py": "234118b0f102c3ec5d114e40cd38e71237f483742e7c10c5d7bc1d588c005e4c",
+    "src/quant_system/api/routes/paper.py": "b44c3a1cb77bd8612ea831c5afbb0a38f39a70bd9c8c4e878215c867e3f55b11",
+    "src/quant_system/api/schemas/backtest.py": "7dd9099f60f016aa5e2ef2e1445a21be01b0081066bef95d215fc5c8b03b940e",
+    "src/quant_system/api/schemas/paper.py": "ec330e73286987ec2776df76af9e79036123fe4666df5d5a19f394b3739faa95",
+    "src/quant_system/execution/paper_strategy_sleeve_storage.py": "9c3047b1f6c3d40403d13bf1ffd9df4342c48491950196a49939261039a9158b",
+    "src/quant_system/options/models.py": "c2bc51d3841c88ee5fa7b90beb0dfb45ec8ace8d01f631d1387630c76f99af1c",
+    "src/quant_system/options/radar_storage.py": "a56852406445b3505df794541afe88b9534d516e6141bc7d2974746eb4a9169e",
+    "src/quant_system/options/screener.py": "01b50bfb651edc9c6dc060b51dc8671a14660317f591e8a59c4df7fb91ce978a",
+    "src/quant_system/options/seller_score.py": "1e8d18d8cc362e5a6662e9c0bf4f58694e47714817757633b0eaea3427786023",
+    "tests/test_api_backtest.py": "316fb32ce00082e6a320d0c463bf64f5d10cf4198d9b9b56457b9ff0ada7d10a",
+    "tests/test_api_hermes_gateway.py": "110be4cfea6fe3e05a523c158b489813dfe8739155cc0d785f7eaaa923bb13fd",
+    "tests/test_api_paper_config_catalog.py": "6ad3f0c4b901ac7570fe310128c8aaabc93fc9f24c1e5754f56106843eb239c0",
+    "tests/test_options_radar_storage_op1.py": "f3bbb35b7b6346ebb47766edefccf02c3da291d63ac6259eb4a40eb7191a8d49",
+    "tests/test_options_screener.py": "c33849645d6d9bc384fe58e80f0bda21dd31474001660e447e2459a50d4463c2"
+  },
+  "blockers": [],
+  "findings": [
+    {
+      "id": "E02",
+      "status": "closed_for_local_release",
+      "assessment": "Catalog-only projection tolerates precisely source mismatch using the sealed historical loader; other corrupt/missing/identity failures remain unavailable entries. Strict load_strategy_config/list_strategy_configs and sleeve create/signal/execution consumers remain strict. Name checking retains historical names and fails explicitly when originals are unreadable. No stored recipe rewrite or funding path added.",
+      "source": [
+        "src/quant_system/execution/paper_strategy_sleeve_storage.py:165",
+        "src/quant_system/execution/paper_strategy_sleeve_storage.py:206",
+        "src/quant_system/api/routes/paper.py:665",
+        "src/quant_system/api/routes/paper.py:1353",
+        "src/quant_system/execution/paper_strategy_operations.py:415"
+      ],
+      "evidence": [
+        "tests/test_api_paper_config_catalog.py",
+        "evidence/e2e-repair-options-20261004/paper-forms/browser/api-config-catalog.json",
+        "evidence/e2e-repair-options-20261004/paper-forms/browser/originals-after.json"
+      ]
+    },
+    {
+      "id": "E09",
+      "status": "closed_for_local_release",
+      "assessment": "Date format and ordering validate in BacktestRunRequest before either synchronous provider execution or asynchronous submission. Frontend rejects reversed dates on the end field. Browser network evidence contains no backtest POST and direct API returns 422.",
+      "source": [
+        "src/quant_system/api/schemas/backtest.py:155",
+        "src/frontend/components/forms/BacktestForm.tsx:183"
+      ],
+      "evidence": [
+        "tests/test_api_backtest.py",
+        "evidence/e2e-repair-options-20261004/paper-forms/browser/date-submit-network.json",
+        "evidence/e2e-repair-options-20261004/paper-forms/browser/api-reversed-dates.json"
+      ]
+    },
+    {
+      "id": "E08",
+      "status": "closed_for_local_release",
+      "assessment": "Map entry uses a localized native anchor to force a document navigation. Browser receipt has three exact target document requests/responses at HTTP 200. This closes the observed route-switch symptom without changing account behavior.",
+      "source": [
+        "src/frontend/app/paper-trading/page.tsx:487"
+      ],
+      "evidence": [
+        "evidence/e2e-repair-options-20261004/paper-forms/browser/map-document-navigation.json"
+      ]
+    },
+    {
+      "id": "E01_E05_E07",
+      "status": "closed_for_local_release",
+      "assessment": "Prior URL binder no longer restores stale session when active selection changes; composer submission waits for navigation and writable assessment. Isolated delayed-navigation test binds request to exact new session and proves old history unchanged. Unavailable results preserve bounded identity-checked failure resource while corrupt payload stays hidden. Official HTTP advertises exact-cursor fork as unavailable, matching execution capability. Current 11-file session manifest matches.",
+      "evidence": [
+        "evidence/e2e-repair-options-20261004/sessions/source-manifest.json",
+        "evidence/e2e-repair-options-20261004/sessions/green-session-switch-artifacts/exact-session-binding.json",
+        "evidence/e2e-repair-options-20261004/sessions/green-exact-binding.log",
+        "evidence/e2e-repair-options-20261004/sessions/green-backend.log"
+      ]
+    },
+    {
+      "id": "E04_E06",
+      "status": "closed_for_local_release",
+      "assessment": "Collection detail/source keys bind to selected item. Saved strategy form restores saved request, blocks missing fields or absent strategy, and runId key resets local state. Both independent RUI findings are closed and all three reviewed file hashes still match.",
+      "evidence": [
+        "evidence/e2e-repair-options-20261004/sessions/root-ui-recheck.json",
+        "evidence/e2e-repair-options-20261004/sessions/root-ui-recheck-diagnostic.json",
+        "evidence/e2e-repair-options-20261004/frontend/collection-e2e.log"
+      ]
+    },
+    {
+      "id": "E03_OPTIONS",
+      "status": "closed_for_local_release",
+      "assessment": "Personal filter failures no longer pass as eligible. Observation rows are explicitly separate from candidates and do not relax hard quote/event/EV checks. Fee estimates and bid quotes remain transparent estimates; unknown fees remain null. Float tolerance is confined to score/weights arithmetic, with finite/key/hash checks preserved. Independent 1042-row invariant review and 101-test receipt match current nine-file hash manifest.",
+      "evidence": [
+        "evidence/e2e-repair-options-20261004/review/options-review.json",
+        "evidence/e2e-repair-options-20261004/review/options-independent-invariants.json",
+        "evidence/e2e-repair-options-20261004/review/options-independent-tests.log"
+      ]
+    }
+  ],
+  "prior_review_code_binding": [
+    {
+      "receipt": "evidence/e2e-repair-options-20261004/sessions/root-ui-recheck.json",
+      "matched_files": [
+        "src/frontend/components/forms/StrategyCatalogWorkbench.tsx",
+        "src/frontend/components/forms/StrategyCatalogWorkbench.test.tsx",
+        "src/frontend/app/strategies/[runId]/page.tsx"
+      ],
+      "mismatched_files": []
+    },
+    {
+      "receipt": "evidence/e2e-repair-options-20261004/review/options-review.json",
+      "matched_files": [
+        "src/quant_system/options/models.py",
+        "src/quant_system/options/screener.py",
+        "src/quant_system/options/seller_score.py",
+        "src/quant_system/options/radar_storage.py",
+        "src/frontend/components/forms/OptionsScreenerForm.tsx",
+        "src/frontend/components/forms/OptionsScreenerResults.tsx",
+        "src/frontend/lib/api.ts",
+        "tests/test_options_screener.py",
+        "tests/test_options_radar_storage_op1.py"
+      ],
+      "mismatched_files": []
+    },
+    {
+      "receipt": "evidence/e2e-repair-options-20261004/sessions/source-manifest.json",
+      "matched_files": [
+        "docs/guides/hermes-sessions.md",
+        "src/frontend/components/hermes/ComposerSubmitController.tsx",
+        "src/frontend/components/hermes/sessions/HermesSessionDeepLinkBinder.tsx",
+        "src/frontend/components/hermes/sessions/HermesSessionForkController.tsx",
+        "src/frontend/components/hermes/results/UnifiedResultDetail.tsx",
+        "src/frontend/lib/hermes/resultsReadModel.ts",
+        "src/frontend/lib/hermes/resultsReadModel.test.ts",
+        "src/frontend/lib/hermes/sessionForkUi.test.ts",
+        "src/frontend/tests/e2e/hermes-session-switch.spec.ts",
+        "src/quant_system/api/routes/hermes.py",
+        "tests/test_api_hermes_gateway.py"
+      ],
+      "mismatched_files": []
+    }
+  ],
+  "verified_existing_batch_evidence": {
+    "frontend": {
+      "log": "evidence/e2e-repair-options-20261004/verification/frontend-final.log",
+      "result": "45 files / 357 tests passed"
+    },
+    "typecheck": {
+      "log": "evidence/e2e-repair-options-20261004/verification/type-check.log",
+      "result": "tsc completed; main-agent exit 0 receipt/observation"
+    },
+    "build": {
+      "log": "evidence/e2e-repair-options-20261004/verification/build-source.log",
+      "result": "source production build completed with route table"
+    },
+    "generated_types_match_verified_export": true,
+    "counts_are_overlapping_do_not_sum": true
+  },
+  "checks_run_this_review": [
+    {
+      "name": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "name": "sha256 independent review bindings",
+      "result": "matched"
+    },
+    {
+      "name": "generated API file equality",
+      "result": true
+    }
+  ],
+  "scope": {
+    "allowed_next_action": "local Platform source commit binding, deployment mirror fast-forward, successful frontend build then backend/frontend reload under existing authorization; verify actual runtime afterward",
+    "excluded": [
+      "live trading",
+      "remote push",
+      "production migration",
+      "manual paper cycle",
+      "policy or account changes",
+      "claiming alpha or realized option-strategy returns"
+    ]
+  },
+  "limitations": [
+    "This is a pre-deployment source/evidence review, not proof that the formal runtime has adopted the change.",
+    "No tests were rerun, no product files edited, no runtime restarted. Existing targeted results were reviewed rather than summed or represented as a fresh full suite.",
+    "Approval binds to the code hashes above; material code changes require scoped re-review."
+  ]
+}

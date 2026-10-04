@@ -1,0 +1,26 @@
+{
+  "removed": [
+    {
+      "path": "<platform-repository>/src/frontend/.tmp/e2e-frontend-14644",
+      "entries": 482,
+      "reason": "task-generated isolated test workspace or copied temporary evidence"
+    },
+    {
+      "path": "<platform-repository>/src/frontend/test-results/hermes-session-switch-new--e8591-route-navigation-is-delayed-chromium",
+      "entries": 4,
+      "reason": "task-generated isolated test workspace or copied temporary evidence"
+    },
+    {
+      "path": "<temporary-path>",
+      "entries": 1,
+      "reason": "task-generated isolated test workspace or copied temporary evidence"
+    },
+    {
+      "path": "<temporary-path>",
+      "entries": 1,
+      "reason": "task-generated isolated test workspace or copied temporary evidence"
+    }
+  ],
+  "ports_14644_19644": "no LISTEN before cleanup",
+  "formal_services_restarted": false
+}
